@@ -74,7 +74,6 @@ export const fr = {
       other: "{count} projets affichés",
     },
     card: {
-      readMore: "Voir le projet",
       technologiesLabel: "Technologies utilisées",
     },
     detail: {

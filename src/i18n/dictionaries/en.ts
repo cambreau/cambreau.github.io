@@ -68,7 +68,6 @@ export const en: Dictionary = {
       other: "{count} projects shown",
     },
     card: {
-      readMore: "View project",
       technologiesLabel: "Technologies used",
     },
     detail: {

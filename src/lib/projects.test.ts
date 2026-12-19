@@ -5,6 +5,7 @@ import {
   findProjectBySlug,
   getCompanies,
   getFeaturedProjects,
+  getProjectOrganization,
   getSchools,
   getTechnologies,
   hasActiveFilters,
@@ -202,5 +203,13 @@ describe("hasActiveFilters", () => {
   it("detects at least one criterion", () => {
     expect(hasActiveFilters({})).toBe(false);
     expect(hasActiveFilters({ technology: "React" })).toBe(true);
+  });
+});
+
+describe("getProjectOrganization", () => {
+  it("describes the company or the school and program", () => {
+    expect(getProjectOrganization(professional, "fr")).toBe("Acme");
+    expect(getProjectOrganization(academic, "en")).toBe("École A — Text");
+    expect(getProjectOrganization(personal, "en")).toBeUndefined();
   });
 });

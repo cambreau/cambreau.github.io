@@ -5,6 +5,8 @@
  * content) so it can be tested with fixtures and reused on any subset.
  */
 
+import type { Locale } from "@/i18n/config";
+import { localize } from "@/lib/i18n";
 import type { Project, ProjectType } from "@/types/project";
 
 /** Every project type, in display order (filters, badges). */
@@ -51,6 +53,31 @@ export type SearchParamsReader = {
  */
 export function isProjectType(value: unknown): value is ProjectType {
   return (PROJECT_TYPES as readonly unknown[]).includes(value);
+}
+
+/**
+ * Describes where a project was made: the company for a professional
+ * project, "school — program" for an academic one.
+ *
+ * @param project Project to describe.
+ * @param locale Display locale (for the program name).
+ * @returns The organization text, or `undefined` for a personal project.
+ *
+ * @example
+ * getProjectOrganization(academicProject, "en"); // "Some College — Web Development"
+ */
+export function getProjectOrganization(
+  project: Project,
+  locale: Locale,
+): string | undefined {
+  switch (project.type) {
+    case "professional":
+      return project.company;
+    case "academic":
+      return `${project.school} — ${localize(project.program, locale)}`;
+    case "personal":
+      return undefined;
+  }
 }
 
 /**
