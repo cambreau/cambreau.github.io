@@ -52,12 +52,13 @@ TypeScript strict + Tailwind CSS v4. Aucun backend (`output: "export"`).
 
 ```
 src/
-├── app/            # Routes. Tout est sous app/[locale]/ ; app/page.tsx redirige vers la langue
+├── app/            # Routes. Le site est sous app/[locale]/ ; app/(language-choice)/ redirige vers la langue du navigateur
 ├── components/
 │   ├── ui/         # Primitives réutilisables (Badge, Button, Card, Link…)
 │   ├── layout/     # Header, Footer, navigation, sélecteur de langue
 │   ├── projects/   # Cartes, grille, filtres de projets
 │   └── recommendations/
+├── config/         # Configuration du site (URL publique via NEXT_PUBLIC_SITE_URL)
 ├── content/        # Données : projets, recommandations, profil
 ├── i18n/           # Config des langues + dictionnaires
 ├── lib/            # Helpers partagés (fonctions pures + tests *.test.ts)

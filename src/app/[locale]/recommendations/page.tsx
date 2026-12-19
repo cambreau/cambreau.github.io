@@ -7,20 +7,25 @@ import { profile } from "@/content/profile";
 import { recommendations } from "@/content/recommendations";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
+import { routes } from "@/lib/routes";
+import { buildAlternates } from "@/lib/seo";
 
 /**
  * Metadata of the recommendation list.
  *
  * @param props.params Route params containing the locale.
- * @returns Translated title and description.
+ * @returns Translated title, description and alternate URLs.
  */
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/recommendations">): Promise<Metadata> {
-  const { recommendations: labels } = getDictionary(
-    await resolveLocale(params),
-  );
-  return { title: labels.title, description: labels.intro };
+  const locale = await resolveLocale(params);
+  const { recommendations: labels } = getDictionary(locale);
+  return {
+    title: labels.title,
+    description: labels.intro,
+    alternates: buildAlternates(routes.recommendations, locale),
+  };
 }
 
 /**

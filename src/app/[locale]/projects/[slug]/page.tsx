@@ -15,6 +15,7 @@ import { formatDateRange } from "@/lib/format";
 import { localize } from "@/lib/i18n";
 import { findProjectBySlug } from "@/lib/projects";
 import { routes } from "@/lib/routes";
+import { buildAlternates } from "@/lib/seo";
 import type { ProjectLinks } from "@/types/project";
 
 /** Only the listed projects exist: any other slug is a 404. */
@@ -49,7 +50,7 @@ async function resolveProject(
  * Metadata of a project page: its title and summary.
  *
  * @param props.params Route params containing the locale and the slug.
- * @returns Translated title and description.
+ * @returns Translated title, description and alternate URLs.
  */
 export async function generateMetadata({
   params,
@@ -58,6 +59,10 @@ export async function generateMetadata({
   return {
     title: localize(project.title, locale),
     description: localize(project.summary, locale),
+    alternates: buildAlternates(
+      (target) => routes.project(target, project.slug),
+      locale,
+    ),
   };
 }
 

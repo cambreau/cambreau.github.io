@@ -7,18 +7,25 @@ import { projects } from "@/content/projects";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { pluralize } from "@/lib/i18n";
+import { routes } from "@/lib/routes";
+import { buildAlternates } from "@/lib/seo";
 
 /**
  * Metadata of the project list.
  *
  * @param props.params Route params containing the locale.
- * @returns Translated title and description.
+ * @returns Translated title, description and alternate URLs.
  */
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/projects">): Promise<Metadata> {
-  const { projects: labels } = getDictionary(await resolveLocale(params));
-  return { title: labels.title, description: labels.intro };
+  const locale = await resolveLocale(params);
+  const { projects: labels } = getDictionary(locale);
+  return {
+    title: labels.title,
+    description: labels.intro,
+    alternates: buildAlternates(routes.projects, locale),
+  };
 }
 
 /**

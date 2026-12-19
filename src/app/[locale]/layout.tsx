@@ -5,7 +5,9 @@ import { resolveLocale } from "@/i18n/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/ui/SkipLink";
+import { siteUrl } from "@/config/site";
 import { profile } from "@/content/profile";
+import { toOpenGraphLocale } from "@/lib/seo";
 import { geistSans } from "../fonts";
 import "../globals.css";
 
@@ -25,8 +27,8 @@ export function generateStaticParams() {
 }
 
 /**
- * Default metadata of every page of a locale: title template and
- * description, translated.
+ * Default metadata of every page of a locale: base URL, translated title
+ * template and description, Open Graph defaults.
  *
  * @param props.params Route params containing the locale.
  * @returns The locale's default metadata.
@@ -34,10 +36,17 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { meta } = getDictionary(await resolveLocale(params));
+  const locale = await resolveLocale(params);
+  const { meta } = getDictionary(locale);
   return {
+    metadataBase: new URL(siteUrl),
     title: { template: meta.titleTemplate, default: meta.defaultTitle },
     description: meta.description,
+    openGraph: {
+      type: "website",
+      siteName: profile.name,
+      locale: toOpenGraphLocale(locale),
+    },
   };
 }
 
