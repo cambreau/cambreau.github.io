@@ -2,6 +2,7 @@ import Link from "next/link";
 import { localeNames, locales, localeSwitchLabels } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
+import { buttonStyles } from "@/components/ui/button-styles";
 
 /** Props of {@link LocaleLinks}. */
 export type LocaleLinksProps = {
@@ -26,7 +27,7 @@ export function LocaleLinks({ className }: LocaleLinksProps) {
             lang={locale}
             hrefLang={locale}
             aria-label={localeSwitchLabels[locale]}
-            className="inline-flex min-h-11 items-center rounded-md border border-current px-4 font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+            className={buttonStyles({ variant: "secondary" })}
           >
             {localeNames[locale]}
           </Link>

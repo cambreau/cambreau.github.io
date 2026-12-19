@@ -15,6 +15,11 @@ describe("switchLocalePath", () => {
     );
   });
 
+  it("adds the trailing slash when the current path has none", () => {
+    expect(switchLocalePath("/fr", "en")).toBe("/en/");
+    expect(switchLocalePath("/fr/projects", "en")).toBe("/en/projects/");
+  });
+
   it("returns the target home page when the path has no locale", () => {
     expect(switchLocalePath("/", "en")).toBe("/en/");
     expect(switchLocalePath("/inconnu/", "fr")).toBe("/fr/");

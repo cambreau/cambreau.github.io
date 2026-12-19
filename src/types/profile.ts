@@ -1,0 +1,27 @@
+import type { Localized } from "@/types/i18n";
+
+/** An external profile (LinkedIn, GitHub…) shown in the footer. */
+export type SocialLink = {
+  /** Platform name, shown as the link text (proper noun, not translated). */
+  label: string;
+  /** Profile URL. */
+  url: string;
+};
+
+/** Owner of the portfolio. */
+export type Profile = {
+  /** Full name. */
+  name: string;
+  /** Job title shown under the name. */
+  role: Localized<string>;
+  /** Short introduction paragraph for the home page. */
+  intro: Localized<string>;
+  /** Contact email; when omitted, the contact button links to LinkedIn. */
+  email?: string;
+  /** LinkedIn profile URL. */
+  linkedinUrl: string;
+  /** URL of the "Recommendations" section of the LinkedIn profile. */
+  linkedinRecommendationsUrl: string;
+  /** External profiles listed in the footer. */
+  socialLinks: SocialLink[];
+};

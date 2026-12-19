@@ -24,9 +24,6 @@ export const fr = {
     present: "aujourd'hui",
   },
   skipLink: "Aller au contenu principal",
-  header: {
-    homeLinkLabel: "{name}, retour à l'accueil",
-  },
   nav: {
     label: "Navigation principale",
     home: "Accueil",

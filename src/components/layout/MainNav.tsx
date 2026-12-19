@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/cn";
+import { isActivePath } from "@/lib/routes";
+
+/** A link of the main navigation. */
+export type NavItem = {
+  /** Destination path. */
+  href: string;
+  /** Translated link text. */
+  label: string;
+  /** Only mark the link as current on the exact path (e.g. the home page). */
+  exact?: boolean;
+};
+
+/** Props of {@link MainNav}. */
+export type MainNavProps = {
+  /** Links to display, in order. */
+  items: NavItem[];
+  /** Translated accessible name of the `<nav>` (`dictionary.nav.label`). */
+  label: string;
+  /** Extra classes for the `<nav>` element. */
+  className?: string;
+};
+
+/**
+ * Main site navigation. Client Component because it reads the current path
+ * to expose the active link with `aria-current="page"` (and style it).
+ */
+export function MainNav({ items, label, className }: MainNavProps) {
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label={label} className={className}>
+      <ul className="flex flex-wrap items-center gap-x-1 gap-y-2">
+        {items.map(({ href, label: itemLabel, exact }) => {
+          const isCurrent = isActivePath(pathname, href, exact);
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={isCurrent ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-md px-3 font-medium text-muted underline-offset-8 hover:text-foreground hover:underline",
+                  isCurrent &&
+                    "text-foreground underline decoration-accent decoration-2",
+                )}
+              >
+                {itemLabel}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

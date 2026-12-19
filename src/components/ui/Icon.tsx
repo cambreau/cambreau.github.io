@@ -1,0 +1,56 @@
+import type { SVGProps } from "react";
+import { cn } from "@/lib/cn";
+
+/**
+ * SVG paths of the available icons (24×24 grid, stroked), adapted from
+ * Lucide (ISC license).
+ */
+const iconPaths = {
+  arrowLeft: ["m12 19-7-7 7-7", "M19 12H5"],
+  arrowRight: ["M5 12h14", "m12 5 7 7-7 7"],
+  externalLink: [
+    "M15 3h6v6",
+    "M10 14 21 3",
+    "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6",
+  ],
+  quote: [
+    "M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z",
+    "M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z",
+  ],
+} as const;
+
+/** Name of an available icon. */
+export type IconName = keyof typeof iconPaths;
+
+/** Props of {@link Icon}. */
+export type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
+  /** Icon to draw. */
+  name: IconName;
+};
+
+/**
+ * Decorative icon. Always hidden from assistive technologies
+ * (`aria-hidden`): the meaning must be carried by the surrounding text or by
+ * the `aria-label` of the parent control.
+ */
+export function Icon({ name, className, ...props }: IconProps) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={cn("size-4 shrink-0", className)}
+      {...props}
+    >
+      {iconPaths[name].map((path) => (
+        <path key={path} d={path} />
+      ))}
+    </svg>
+  );
+}

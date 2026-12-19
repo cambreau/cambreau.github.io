@@ -39,7 +39,7 @@ export const routes = {
 /**
  * Swaps the locale of a path to get the same page in another language.
  * When the path does not start with a locale, returns the target locale's
- * home page.
+ * home page. The result always ends with `/`.
  *
  * @param pathname Current path (e.g. `/fr/projects/`).
  * @param target Target locale.
@@ -52,7 +52,8 @@ export const routes = {
 export function switchLocalePath(pathname: string, target: Locale): string {
   const [, first = "", ...rest] = pathname.split("/");
   if (!isLocale(first)) return routes.home(target);
-  return ["", target, ...rest].join("/");
+  const path = ["", target, ...rest].join("/");
+  return path.endsWith("/") ? path : `${path}/`;
 }
 
 /**

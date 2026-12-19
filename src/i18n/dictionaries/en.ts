@@ -18,9 +18,6 @@ export const en: Dictionary = {
     present: "present",
   },
   skipLink: "Skip to main content",
-  header: {
-    homeLinkLabel: "{name}, back to home page",
-  },
   nav: {
     label: "Main navigation",
     home: "Home",
