@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    /**
+     * The site has several root layouts (`app/[locale]` and the language
+     * choice page), so unmatched URLs use `app/global-not-found.tsx`.
+     */
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

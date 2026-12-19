@@ -1,0 +1,120 @@
+/**
+ * @file French dictionary: the **reference** for interface copy.
+ *
+ * The shape of this object defines the {@link Dictionary} type. The English
+ * dictionary must match it exactly: a missing or extra key fails the build.
+ *
+ * Conventions:
+ * - `{name}` is a placeholder replaced with `interpolate()`;
+ * - `{ zero?, one, other }` objects are plural forms for `pluralize()`;
+ * - keys ending in `label` are used as `aria-label`.
+ *
+ * Values stay serializable (no functions) so they can be passed to Client
+ * Components.
+ */
+export const fr = {
+  meta: {
+    titleTemplate: "%s · Portfolio",
+    defaultTitle: "Portfolio",
+    description:
+      "Portfolio : projets professionnels, académiques et personnels, et recommandations.",
+  },
+  common: {
+    externalLinkHint: "(s'ouvre dans un nouvel onglet)",
+    present: "aujourd'hui",
+  },
+  skipLink: "Aller au contenu principal",
+  header: {
+    homeLinkLabel: "{name}, retour à l'accueil",
+  },
+  nav: {
+    label: "Navigation principale",
+    home: "Accueil",
+    projects: "Projets",
+    recommendations: "Recommandations",
+  },
+  languageSwitcher: {
+    label: "Choix de la langue",
+  },
+  footer: {
+    socialLabel: "Réseaux sociaux",
+    copyright: "© {year} {name}",
+    builtWith: "Site statique conçu avec Next.js et Tailwind CSS.",
+  },
+  home: {
+    greeting: "Bonjour, je suis",
+    contactCta: "Me contacter",
+    projectsCta: "Voir mes projets",
+    featuredTitle: "Projets en vedette",
+    featuredCta: "Voir tous les projets",
+    recommendationsTitle: "Ce qu'on dit de mon travail",
+    recommendationsCta: "Voir toutes les recommandations",
+  },
+  projects: {
+    title: "Projets",
+    intro:
+      "Une sélection de projets réalisés en entreprise, pendant mes études ou par curiosité.",
+    types: {
+      professional: "Professionnel",
+      academic: "Académique",
+      personal: "Personnel",
+    },
+    filters: {
+      label: "Filtrer les projets",
+      typeLegend: "Type de projet",
+      all: "Tous",
+      companyLabel: "Entreprise",
+      schoolLabel: "École",
+      allCompanies: "Toutes les entreprises",
+      allSchools: "Toutes les écoles",
+      technologyLabel: "Technologie",
+      allTechnologies: "Toutes les technologies",
+      reset: "Réinitialiser les filtres",
+    },
+    results: {
+      zero: "Aucun projet ne correspond à ces filtres.",
+      one: "{count} projet affiché",
+      other: "{count} projets affichés",
+    },
+    card: {
+      readMore: "Voir le projet",
+      technologiesLabel: "Technologies utilisées",
+    },
+    detail: {
+      back: "Retour aux projets",
+      period: "Période",
+      company: "Entreprise",
+      role: "Poste",
+      school: "École",
+      program: "Programme",
+      technologies: "Technologies",
+      links: "Liens",
+      demo: "Voir le site",
+      repository: "Code source",
+      caseStudy: "Étude de cas",
+    },
+  },
+  recommendations: {
+    title: "Recommandations",
+    intro:
+      "Des recommandations laissées sur mon profil LinkedIn par des collègues, gestionnaires et enseignant·e·s.",
+    seeAllOnLinkedIn: "Voir toutes mes recommandations sur LinkedIn",
+    authorProfileLabel: "Profil LinkedIn de {name}",
+    translatedFrom: {
+      fr: "Traduit du français",
+      en: "Traduit de l'anglais",
+    },
+  },
+  notFound: {
+    title: "Page introuvable",
+    description: "La page demandée n'existe pas ou a été déplacée.",
+    backHome: "Retour à l'accueil",
+  },
+  languageChoice: {
+    title: "Choisissez votre langue",
+    redirecting: "Redirection selon la langue de votre navigateur…",
+  },
+};
+
+/** Shape of the interface copy, inferred from the French dictionary. */
+export type Dictionary = typeof fr;

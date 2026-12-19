@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { isActivePath, routes, switchLocalePath } from "./routes";
+
+describe("routes", () => {
+  it("builds paths with the locale and a trailing slash", () => {
+    expect(routes.home("fr")).toBe("/fr/");
+    expect(routes.project("en", "mon-projet")).toBe("/en/projects/mon-projet/");
+  });
+});
+
+describe("switchLocalePath", () => {
+  it("swaps the locale and keeps the rest of the path", () => {
+    expect(switchLocalePath("/fr/projects/mon-projet/", "en")).toBe(
+      "/en/projects/mon-projet/",
+    );
+  });
+
+  it("returns the target home page when the path has no locale", () => {
+    expect(switchLocalePath("/", "en")).toBe("/en/");
+    expect(switchLocalePath("/inconnu/", "fr")).toBe("/fr/");
+  });
+});
+
+describe("isActivePath", () => {
+  it("marks a section active on its sub-pages", () => {
+    expect(isActivePath("/fr/projects/a/", "/fr/projects/")).toBe(true);
+  });
+
+  it("marks home active only on the exact page", () => {
+    expect(isActivePath("/fr/projects/", "/fr/", true)).toBe(false);
+    expect(isActivePath("/fr", "/fr/", true)).toBe(true);
+  });
+});
