@@ -76,3 +76,15 @@ export function isActivePath(
   const target = normalize(href);
   return exact ? current === target : current.startsWith(target);
 }
+
+/**
+ * Appends a query string to a path, so a link keeps the current filters.
+ *
+ * @param path - Path without a query string (e.g. `/en/projects/`).
+ * @param search - Query string, with or without its leading `?`; may be empty.
+ * @returns The path followed by `?query`, or the path alone when the query is empty.
+ */
+export function withSearch(path: string, search: string): string {
+  const query = search.startsWith("?") ? search.slice(1) : search;
+  return query ? `${path}?${query}` : path;
+}

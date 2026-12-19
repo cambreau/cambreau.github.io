@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isActivePath, routes, switchLocalePath } from "./routes";
+import { isActivePath, routes, switchLocalePath, withSearch } from "./routes";
 
 describe("routes", () => {
   it("builds paths with the locale and a trailing slash", () => {
@@ -34,5 +34,21 @@ describe("isActivePath", () => {
   it("marks home active only on the exact page", () => {
     expect(isActivePath("/fr/projects/", "/fr/", true)).toBe(false);
     expect(isActivePath("/fr", "/fr/", true)).toBe(true);
+  });
+});
+
+describe("withSearch", () => {
+  it("appends a query string with or without its leading question mark", () => {
+    expect(withSearch("/en/projects/", "type=academic")).toBe(
+      "/en/projects/?type=academic",
+    );
+    expect(withSearch("/en/projects/", "?type=academic")).toBe(
+      "/en/projects/?type=academic",
+    );
+  });
+
+  it("returns the path alone when the query is empty", () => {
+    expect(withSearch("/en/", "")).toBe("/en/");
+    expect(withSearch("/en/", "?")).toBe("/en/");
   });
 });
