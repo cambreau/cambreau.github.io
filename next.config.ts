@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
  *
  * The site is a fully static export (`output: "export"`): no Node server is
  * needed in production, and the `out/` folder can be served by any static
- * host (Vercel, GitHub Pages, Netlify…).
+ * host (GitHub Pages, Netlify, any web server…).
  *
  * Consequences of the static export:
  * - `cacheComponents` and `partialPrefetching` are not supported, so they
