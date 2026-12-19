@@ -1,25 +1,25 @@
 #!/usr/bin/env node
 /**
- * @file Vérifie qu'aucun `!important` n'est utilisé dans le code source.
+ * @file Ensures `!important` is never used in the source code.
  *
- * Deux formes sont interdites :
- * 1. la déclaration CSS `!important` (fichiers `.css`, mais aussi styles
- *    inline écrits dans du TS/TSX) ;
- * 2. le modificateur « important » de Tailwind, qui génère lui aussi
- *    `!important` : préfixe v3 (`!mt-0`, `md:!mt-0`) ou suffixe v4 (`mt-0!`).
+ * Two forms are forbidden:
+ * 1. the CSS `!important` declaration (`.css` files, and inline styles
+ *    written in TS/TSX);
+ * 2. Tailwind's "important" modifier, which also emits `!important`:
+ *    v3 prefix (`!mt-0`, `md:!mt-0`) or v4 suffix (`mt-0!`).
  *
- * Pour surcharger une classe, utiliser `cn()` (`src/lib/cn.ts`), qui s'appuie
- * sur `tailwind-merge` pour résoudre les conflits sans `!important`.
+ * To override a class, use `cn()` (`src/lib/cn.ts`), which relies on
+ * `tailwind-merge` to resolve conflicts without `!important`.
  *
- * Usage : `node scripts/check-no-important.mjs [dossier]` (défaut : `src`).
- * Code de sortie 1 si au moins une occurrence est trouvée.
+ * Usage: `node scripts/check-no-important.mjs [directory]` (default: `src`).
+ * Exits with code 1 when at least one occurrence is found.
  */
 
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Extensions des fichiers analysés. */
+/** File extensions that are scanned. */
 const SCANNED_EXTENSIONS = new Set([
   ".css",
   ".ts",
@@ -29,37 +29,37 @@ const SCANNED_EXTENSIONS = new Set([
   ".mjs",
 ]);
 
-/** Dossiers jamais analysés. */
+/** Directories that are never scanned. */
 const IGNORED_DIRECTORIES = new Set(["node_modules", ".next", "out", "build"]);
 
-/** Déclaration CSS `! important` (espaces optionnels, insensible à la casse). */
+/** CSS `! important` declaration (optional whitespace, case-insensitive). */
 const CSS_IMPORTANT_PATTERN = /!\s*important/i;
 
-/** Littéral de chaîne : guillemets simples, doubles ou gabarit. */
+/** String literal: single quotes, double quotes or template literal. */
 const STRING_LITERAL_PATTERN = /(["'`])((?:\\.|(?!\1)[^\\])*)\1/g;
 
 /**
- * Jeton ressemblant à une classe Tailwind avec le modificateur important :
- * variantes optionnelles (`md:`, `hover:`), `!` en tête de l'utilitaire ou à
- * la fin, et au moins un tiret (`mt-0`, `bg-red-500`) pour éviter de signaler
- * de la ponctuation dans du texte (« Bonjour ! »).
+ * Token that looks like a Tailwind class with the important modifier:
+ * optional variants (`md:`, `hover:`), a `!` before or after the utility,
+ * and at least one dash (`mt-0`, `bg-red-500`) so that punctuation in prose
+ * ("Hello!") is not reported.
  */
 const TAILWIND_IMPORTANT_PATTERN =
   /^(?:[\w-]+:)*(?:!-?[a-z][\w./[\]%#()-]*-[\w./[\]%#()-]+|-?[a-z][\w./[\]%#()-]*-[\w./[\]%#()-]+!)$/;
 
 /**
  * @typedef {object} ImportantUsage
- * @property {number} line Numéro de ligne (base 1).
- * @property {string} match Extrait fautif.
- * @property {"css" | "tailwind"} kind Type d'occurrence.
+ * @property {number} line Line number (1-based).
+ * @property {string} match Offending snippet.
+ * @property {"css" | "tailwind"} kind Kind of occurrence.
  */
 
 /**
- * Recherche les usages de `!important` dans un contenu source.
+ * Finds `!important` usages in a source file's content.
  *
- * @param {string} source Contenu du fichier.
- * @param {string} extension Extension du fichier, point compris (ex. `.tsx`).
- * @returns {ImportantUsage[]} Occurrences trouvées, dans l'ordre du fichier.
+ * @param {string} source File content.
+ * @param {string} extension File extension, including the dot (e.g. `.tsx`).
+ * @returns {ImportantUsage[]} Occurrences found, in file order.
  */
 export function findImportantUsages(source, extension) {
   /** @type {ImportantUsage[]} */
@@ -88,10 +88,10 @@ export function findImportantUsages(source, extension) {
 }
 
 /**
- * Liste récursivement les fichiers analysables d'un dossier.
+ * Recursively lists the scannable files of a directory.
  *
- * @param {string} directory Dossier de départ.
- * @returns {AsyncGenerator<string>} Chemins absolus des fichiers.
+ * @param {string} directory Directory to start from.
+ * @returns {AsyncGenerator<string>} File paths.
  */
 async function* walk(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -106,10 +106,10 @@ async function* walk(directory) {
 }
 
 /**
- * Point d'entrée CLI : analyse le dossier et affiche les occurrences.
+ * CLI entry point: scans the directory and prints every occurrence.
  *
- * @param {string} root Dossier à analyser.
- * @returns {Promise<number>} Code de sortie du processus.
+ * @param {string} root Directory to scan.
+ * @returns {Promise<number>} Process exit code.
  */
 async function main(root) {
   let total = 0;
@@ -118,7 +118,7 @@ async function main(root) {
     for (const usage of findImportantUsages(source, path.extname(file))) {
       total += 1;
       const label =
-        usage.kind === "css" ? "!important" : "modificateur Tailwind « ! »";
+        usage.kind === "css" ? "!important" : 'Tailwind "!" modifier';
       console.error(
         `${path.relative(process.cwd(), file)}:${usage.line}  ${label}  → ${usage.match}`,
       );
@@ -127,11 +127,11 @@ async function main(root) {
 
   if (total > 0) {
     console.error(
-      `\n✖ ${total} usage(s) de !important interdit(s). Utiliser cn() pour surcharger une classe.`,
+      `\n✖ ${total} forbidden !important usage(s). Use cn() to override a class.`,
     );
     return 1;
   }
-  console.log("✓ Aucun !important trouvé.");
+  console.log("✓ No !important found.");
   return 0;
 }
 

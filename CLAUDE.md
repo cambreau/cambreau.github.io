@@ -32,9 +32,13 @@ TypeScript strict + Tailwind CSS v4. Aucun backend (`output: "export"`).
    - Textes d'UI → `src/i18n/dictionaries/{fr,en}.ts` (`en` est typé à partir
      de `fr` : une clé manquante casse la compilation).
    - Contenu (projets, recommandations) → type `Localized<T>`.
-4. **JSDoc partout** : chaque composant, prop, type, fonction et constante
-   exportés est documenté (en français). Les props sont documentées sur le
-   type, champ par champ.
+4. **Code en anglais** : noms (variables, fonctions, composants, fichiers),
+   JSDoc, commentaires, descriptions de tests et messages de commit sont en
+   **anglais**. Seuls les textes affichés (dictionnaires, contenu `Localized`)
+   sont traduits.
+   - **JSDoc partout** : chaque composant, prop, type, fonction et constante
+     exportés est documenté. Les props sont documentées sur le type, champ par
+     champ.
 5. **Composants réutilisables**
    - `components/ui/` : primitives sans connaissance du contenu, acceptent
      `className` (fusionné avec `cn()`).
@@ -42,7 +46,7 @@ TypeScript strict + Tailwind CSS v4. Aucun backend (`output: "export"`).
    - La logique (filtres, tri, formatage) vit dans `src/lib/`, pas dans les
      composants, et est testée.
 6. **Commits** : un commit par étape logique, Conventional Commits
-   (`feat:`, `chore:`, `docs:`, `test:`…), description en français.
+   (`feat:`, `chore:`, `docs:`, `test:`…), message en anglais.
 
 ## Structure
 

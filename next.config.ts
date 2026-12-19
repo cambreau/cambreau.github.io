@@ -1,23 +1,23 @@
 import type { NextConfig } from "next";
 
 /**
- * Configuration Next.js du portfolio.
+ * Next.js configuration for the portfolio.
  *
- * Le site est un export 100 % statique (`output: "export"`) : aucun serveur
- * Node n'est nécessaire en production, le dossier `out/` peut être servi par
- * n'importe quel hébergeur statique (Vercel, GitHub Pages, Netlify…).
+ * The site is a fully static export (`output: "export"`): no Node server is
+ * needed in production, and the `out/` folder can be served by any static
+ * host (Vercel, GitHub Pages, Netlify…).
  *
- * Conséquences de l'export statique :
- * - `cacheComponents` et `partialPrefetching` ne sont pas supportés et
- *   restent donc désactivés ;
- * - pas de Proxy/Middleware, de redirections serveur ni de Server Actions ;
- * - l'optimisation d'images par défaut est désactivée (`unoptimized`).
+ * Consequences of the static export:
+ * - `cacheComponents` and `partialPrefetching` are not supported, so they
+ *   stay disabled;
+ * - no Proxy/Middleware, server redirects or Server Actions;
+ * - the default image optimizer is disabled (`unoptimized`).
  *
  * @see node_modules/next/dist/docs/app/guides/static-exports.md
  */
 const nextConfig: NextConfig = {
   output: "export",
-  /** Génère `/fr/projects/index.html`, plus simple à servir sur un hôte statique. */
+  /** Emits `/fr/projects/index.html`, which is simpler to serve from a static host. */
   trailingSlash: true,
   images: {
     unoptimized: true,

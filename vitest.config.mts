@@ -2,8 +2,9 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 /**
- * Configuration Vitest : tests unitaires des helpers partagés (`src/lib`,
- * `src/i18n`, `src/content`). L'alias `@/` reproduit celui de `tsconfig.json`.
+ * Vitest configuration: unit tests for the shared helpers (`src/lib`,
+ * `src/i18n`, `src/content`) and the scripts. The `@/` alias mirrors the one
+ * in `tsconfig.json`.
  */
 export default defineConfig({
   resolve: {

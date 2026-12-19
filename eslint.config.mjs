@@ -4,11 +4,10 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 
 /**
- * `eslint-plugin-jsx-a11y` est déjà enregistré par `eslint-config-next`
- * (sous le nom `jsx-a11y`). On le résout depuis ce paquet pour réutiliser
- * exactement la même instance et activer son jeu de règles **strict**, sans
- * réenregistrer le plugin (ce qui provoquerait une erreur « Cannot redefine
- * plugin »).
+ * `eslint-plugin-jsx-a11y` is already registered by `eslint-config-next`
+ * (as `jsx-a11y`). It is resolved from that package so the very same
+ * instance is reused to enable its **strict** rule set, without registering
+ * the plugin a second time (which would throw "Cannot redefine plugin").
  */
 const requireFromNextConfig = createRequire(
   import.meta.resolve("eslint-config-next"),
