@@ -34,8 +34,8 @@ export type RecommendationCardProps = {
  * with an always-visible scrollbar. The area is keyboard-focusable and
  * named ("Recommendation from …") so keyboard users can scroll it too.
  *
- * Styled after the résumé: a golden yellow bar on the left edge, a quote
- * mark in a tinted circle, the relationship as a tinted pill and a petrol
+ * Styled after the résumé: a golden yellow scrollbar, a quote mark in a
+ * tinted circle, the relationship as a tinted pill and a petrol
  * monogram avatar. A pointer-following glow (`data-spotlight`) is added on
  * hover.
  */
@@ -57,12 +57,8 @@ export function RecommendationCard({
     <Card
       as="figure"
       data-spotlight
-      className="relative h-full gap-5 overflow-hidden pl-8 hover:border-control-border motion-safe:transition-colors sm:p-8 sm:pl-10"
+      className="relative h-full gap-5 overflow-hidden hover:border-control-border motion-safe:transition-colors sm:p-8"
     >
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-8 left-0 w-1.5 rounded-r-full bg-highlight"
-      />
       <span
         aria-hidden="true"
         className="inline-flex size-11 items-center justify-center rounded-full bg-tint text-tint-foreground"

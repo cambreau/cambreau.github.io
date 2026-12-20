@@ -297,13 +297,13 @@
 
   .scroll-area::-webkit-scrollbar-thumb {
     border-radius: 9999px;
-    background-color: var(--color-accent);
+    background-color: var(--color-highlight);
   }
 
   @supports not selector(::-webkit-scrollbar) {
     .scroll-area {
       scrollbar-width: thin;
-      scrollbar-color: var(--color-accent) var(--color-tint);
+      scrollbar-color: var(--color-highlight) var(--color-tint);
     }
   }
 
