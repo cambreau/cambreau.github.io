@@ -83,7 +83,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Container>
           <div
             data-spotlight
-            className="relative overflow-hidden rounded-3xl bg-band px-6 py-14 text-band-foreground [--spotlight-size:36rem] motion-safe:animate-wipe sm:px-12 sm:py-20"
+            className="relative overflow-hidden rounded-3xl bg-band px-6 py-14 text-band-foreground [--spotlight-size:36rem] [--spotlight-strength:6%] motion-safe:animate-wipe sm:px-12 sm:py-20"
           >
             <div
               aria-hidden="true"
@@ -198,7 +198,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <Container>
           <div
             data-spotlight
-            className="reveal relative overflow-hidden rounded-3xl bg-band px-6 py-14 text-center text-band-foreground sm:px-12"
+            className="reveal relative overflow-hidden rounded-3xl bg-band px-6 py-14 text-center text-band-foreground [--spotlight-strength:6%] sm:px-12"
           >
             <div
               aria-hidden="true"

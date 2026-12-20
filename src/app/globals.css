@@ -60,6 +60,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --spotlight-strength: 7%;
     --background: #0e1b21;
     --surface: #142830;
     --foreground: #e8f0f2;
@@ -244,7 +245,9 @@
    * Spotlight: a soft accent glow that follows the pointer inside an element
    * marked with `data-spotlight` (position set by `PointerSpotlight`). The
    * element needs `position: relative`; `isolation` keeps the glow above its
-   * background and below its content.
+   * background and below its content. `--spotlight-strength` sets how much
+   * yellow the glow carries: lighter in dark mode and on petrol bands, where a
+   * strong yellow would look muddy.
    */
   [data-spotlight] {
     isolation: isolate;
@@ -261,7 +264,11 @@
     background: radial-gradient(
       var(--spotlight-size, 22rem) circle at var(--spotlight-x, 50%)
         var(--spotlight-y, 0%),
-      color-mix(in oklab, var(--color-highlight) 14%, transparent),
+      color-mix(
+        in oklab,
+        var(--color-highlight) var(--spotlight-strength, 14%),
+        transparent
+      ),
       transparent 70%
     );
     transition: opacity 0.4s ease;

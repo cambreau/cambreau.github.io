@@ -12,6 +12,7 @@ import { deeplTranslationTool } from "./deepl-translation-tool";
 import { qampus } from "./qampus";
 import { secondRoundOfGames } from "./second-round-of-games";
 import { stampee } from "./stampee";
+import { vedge } from "./vedge";
 import { vino } from "./vino";
 
 /** Every project, sorted from most recent to oldest. */
@@ -22,4 +23,5 @@ export const projects = sortProjects([
   collecteMaisonneuve,
   secondRoundOfGames,
   stampee,
+  vedge,
 ]);

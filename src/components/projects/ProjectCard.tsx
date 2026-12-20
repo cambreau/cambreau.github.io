@@ -78,7 +78,7 @@ export function ProjectCard({
   return (
     <Card
       data-spotlight
-      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_var(--color-accent)] motion-safe:has-focus-visible:-translate-y-1"
+      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] motion-safe:has-focus-visible:-translate-y-1"
     >
       <span
         aria-hidden="true"
