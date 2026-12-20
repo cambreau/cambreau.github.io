@@ -1,0 +1,48 @@
+import type { ReactNode } from "react";
+import {
+  buttonStyles,
+  type ButtonVariant,
+} from "@/components/ui/button-styles";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { profile } from "@/content/profile";
+
+/** Props of {@link ContactLink}. */
+export type ContactLinkProps = {
+  /** Link content (translated label, optionally with an icon). */
+  children: ReactNode;
+  /** Translated "(opens in a new tab)" hint, used for the LinkedIn fallback. */
+  newTabHint: string;
+  /** Button variant (default `primary`). */
+  variant?: ButtonVariant;
+  /** Extra classes, merged with the button styles. */
+  className?: string;
+};
+
+/**
+ * Button-styled link to contact the portfolio owner: a `mailto:` link when
+ * `profile.email` is set, otherwise the LinkedIn profile in a new tab.
+ */
+export function ContactLink({
+  children,
+  newTabHint,
+  variant = "primary",
+  className,
+}: ContactLinkProps) {
+  const classes = buttonStyles({ variant, className });
+  if (profile.email) {
+    return (
+      <a href={`mailto:${profile.email}`} className={classes}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <ExternalLink
+      href={profile.linkedinUrl}
+      newTabHint={newTabHint}
+      className={classes}
+    >
+      {children}
+    </ExternalLink>
+  );
+}
