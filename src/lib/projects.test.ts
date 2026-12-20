@@ -4,8 +4,8 @@ import {
   filterProjects,
   findProjectBySlug,
   getCompanies,
-  getFeaturedProjects,
   getProjectOrganization,
+  getProjectsWithDemo,
   getProjectTypes,
   getSchools,
   getTechnologies,
@@ -19,6 +19,13 @@ import {
 
 /** Localized placeholder text for fixtures. */
 const text = { fr: "Texte", en: "Text" };
+
+const demoVideo = {
+  src: "/videos/demo.mp4",
+  title: text,
+  width: 1440,
+  height: 900,
+};
 
 const shared = {
   title: text,
@@ -34,7 +41,7 @@ const professional: Project = {
   technologies: ["React", "TypeScript"],
   startDate: "2023-01",
   endDate: "2024-06",
-  featured: true,
+  video: demoVideo,
 };
 
 const ongoing: Project = {
@@ -55,7 +62,7 @@ const academic: Project = {
   technologies: ["PHP", "React"],
   startDate: "2022-01",
   endDate: "2022-05",
-  featured: true,
+  video: demoVideo,
 };
 
 const personal: Project = {
@@ -110,10 +117,13 @@ describe("findProjectBySlug", () => {
   });
 });
 
-describe("getFeaturedProjects", () => {
-  it("keeps featured projects up to the limit", () => {
-    expect(getFeaturedProjects(all)).toEqual([professional, academic]);
-    expect(getFeaturedProjects(all, 1)).toEqual([professional]);
+describe("getProjectsWithDemo", () => {
+  it("keeps every project with a demo video", () => {
+    expect(getProjectsWithDemo(all)).toEqual([professional, academic]);
+  });
+
+  it("respects the limit", () => {
+    expect(getProjectsWithDemo(all, 1)).toEqual([professional]);
   });
 });
 

@@ -38,7 +38,6 @@ export const vino: Project = {
   startDate: "2025-11",
   endDate: "2025-12",
   links: { repository: "https://github.com/cambreau/Vino" },
-  featured: true,
   video: {
     src: "/videos/vino.mp4",
     title: {

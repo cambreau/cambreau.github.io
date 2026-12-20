@@ -74,8 +74,6 @@ type ProjectBase = {
   video?: ProjectVideo;
   /** External links. */
   links?: ProjectLinks;
-  /** Highlighted on the home page. */
-  featured?: boolean;
 };
 
 /** Project built at a company. */

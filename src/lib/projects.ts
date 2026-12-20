@@ -114,17 +114,19 @@ export function findProjectBySlug(
 }
 
 /**
- * Keeps the projects highlighted on the home page.
+ * Keeps the projects that have a demo video, highlighted on the home page.
  *
  * @param projects Projects to filter.
- * @param limit Maximum number of projects returned.
- * @returns The featured projects, in their original order.
+ * @param limit Maximum number of projects returned (default: all).
+ * @returns The projects with a demo video, in their original order.
  */
-export function getFeaturedProjects(
+export function getProjectsWithDemo(
   projects: readonly Project[],
-  limit = 3,
+  limit?: number,
 ): Project[] {
-  return projects.filter((project) => project.featured).slice(0, limit);
+  return projects
+    .filter((project) => project.video !== undefined)
+    .slice(0, limit);
 }
 
 /**

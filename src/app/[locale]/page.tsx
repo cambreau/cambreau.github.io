@@ -16,7 +16,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { localize, pluralize } from "@/lib/i18n";
 import { staggerStyle } from "@/lib/motion";
-import { getFeaturedProjects, getTechnologies } from "@/lib/projects";
+import { getProjectsWithDemo, getTechnologies } from "@/lib/projects";
 import { previewList } from "@/lib/recommendations";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
@@ -45,7 +45,7 @@ export async function generateMetadata({
 
 /**
  * Home page: petrol hero card (styled after the résumé header) with key
- * figures, featured projects, the latest recommendations (with a "See more"
+ * figures, the projects with a demo video, the latest recommendations (with a "See more"
  * link only when some are not shown) and a contact band.
  *
  * @param props.params Route params containing the locale.
@@ -54,7 +54,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
   const dictionary = getDictionary(locale);
   const { home, common } = dictionary;
-  const featuredProjects = getFeaturedProjects(projects);
+  const featuredProjects = getProjectsWithDemo(projects);
   const recommendationPreview = previewList(
     recommendations,
     HOME_RECOMMENDATION_COUNT,
