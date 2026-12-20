@@ -46,10 +46,10 @@
   --band-ink: #10181d;
   --focus: #17566a;
 
-  /* Project type tags, derived from the résumé palette: petrol, plum, ochre. */
-  --professional-bg: #cfe5ec;
-  --professional-fg: #0d4152;
-  --professional-ink: #1f7a94;
+  /* Project type tags: solid petrol, plum, ochre (résumé palette). */
+  --professional-bg: #17566a;
+  --professional-fg: #fff;
+  --professional-ink: #17566a;
   --academic-bg: #ebe3f2;
   --academic-fg: #4a2c6e;
   --academic-ink: #7d5aa6;
@@ -78,9 +78,9 @@
     --band-highlight: #ffd166;
     --band-ink: #10181d;
     --focus: #f2b632;
-    --professional-bg: #0f4556;
-    --professional-fg: #c6e8f1;
-    --professional-ink: #4fb8d1;
+    --professional-bg: #7cc4d8;
+    --professional-fg: #0b2a33;
+    --professional-ink: #7cc4d8;
     --academic-bg: #35274a;
     --academic-fg: #e2d5f2;
     --academic-ink: #b493dc;
