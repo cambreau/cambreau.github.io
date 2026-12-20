@@ -48,11 +48,14 @@ export const qampus: Project = {
   ],
   // TODO: confirm the start month.
   startDate: "2026-02",
-  // TODO: add the demo video once the file is in public/videos/:
-  // video: {
-  //   src: "/videos/<slug>.mp4",
-  //   title: { fr: "…", en: "…" },
-  //   width: 1920,
-  //   height: 1080,
-  // },
+  video: {
+    src: "/videos/qampus.mp4",
+    title: {
+      fr: "Démo de Qampus : tableau de bord, liste des étudiants, admissibilité et documents (vue administrateur, données de démonstration)",
+      en: "Qampus demo: dashboard, student list, eligibility and documents (administrator view, demo data)",
+    },
+    poster: "/videos/qampus.jpg",
+    width: 1920,
+    height: 1080,
+  },
 };
