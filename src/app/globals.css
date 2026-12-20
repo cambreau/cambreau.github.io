@@ -1,10 +1,21 @@
 /*
- * Global styles: Tailwind import, design tokens and base element styles.
+ * Global styles: Tailwind import, design tokens, base element styles and
+ * motion.
+ *
+ * Visual identity: cool "mist and deep sea" palette with a teal accent and
+ * a cyan glow, a display serif for headings (Fraunces) and a monospaced font
+ * for small labels (Geist Mono).
  *
  * Colors are semantic tokens (background, foreground, accent…) defined for
  * light and dark schemes. Every text/background pair meets WCAG AA contrast
  * (4.5:1 for text). `border` is decorative (cards); interactive controls
  * use `control-border`, which keeps a 3:1 contrast with the background.
+ * `accent-glow` and the `*-ink` colors are decorative only (glows, card
+ * stripes), never text.
+ *
+ * Motion: every animation is opt-in through
+ * `prefers-reduced-motion: no-preference` (or Tailwind's `motion-safe:`),
+ * runs once and lasts well under 5 seconds (WCAG 2.2.2). Nothing loops.
  *
  * Rule: the CSS important flag is forbidden everywhere (checked by
  * Stylelint and `npm run lint:no-important`).
@@ -13,42 +24,52 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fff;
-  --surface: #f6f6f7;
-  --foreground: #18181b;
-  --muted: #52525b;
-  --border: #d4d4d8;
-  --control-border: #71717a;
-  --accent: #4338ca;
-  --accent-hover: #3730a3;
+  --background: #eef4f3;
+  --surface: #fafdfc;
+  --foreground: #0f1b1d;
+  --muted: #4a5b5e;
+  --border: #d3e0de;
+  --control-border: #6b7f82;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
   --accent-foreground: #fff;
-  --focus: #4338ca;
-  --professional-bg: #dbeafe;
+  --accent-glow: #0891b2;
+  --focus: #0f766e;
+  --professional-bg: #dbe7fb;
   --professional-fg: #1e3a8a;
-  --academic-bg: #dcfce7;
+  --professional-ink: #2563eb;
+  --academic-bg: #d8f0df;
   --academic-fg: #14532d;
-  --personal-bg: #fae8ff;
-  --personal-fg: #701a75;
+  --academic-ink: #16a34a;
+  --personal-bg: #efe3fb;
+  --personal-fg: #5b21b6;
+  --personal-ink: #8b5cf6;
+  --grain-opacity: 0.05;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b0b0f;
-    --surface: #17171c;
-    --foreground: #f4f4f5;
-    --muted: #a1a1aa;
-    --border: #3f3f46;
-    --control-border: #a1a1aa;
-    --accent: #a5b4fc;
-    --accent-hover: #c7d2fe;
-    --accent-foreground: #1e1b4b;
-    --focus: #a5b4fc;
+    --background: #0a1214;
+    --surface: #111c1f;
+    --foreground: #e6f0ef;
+    --muted: #9db1b2;
+    --border: #22343a;
+    --control-border: #7a9295;
+    --accent: #5eead4;
+    --accent-hover: #99f6e4;
+    --accent-foreground: #042f2e;
+    --accent-glow: #22d3ee;
+    --focus: #5eead4;
     --professional-bg: #172554;
     --professional-fg: #bfdbfe;
+    --professional-ink: #60a5fa;
     --academic-bg: #052e16;
     --academic-fg: #bbf7d0;
-    --personal-bg: #4a044e;
-    --personal-fg: #f5d0fe;
+    --academic-ink: #4ade80;
+    --personal-bg: #2e1065;
+    --personal-fg: #ddd6fe;
+    --personal-ink: #a78bfa;
+    --grain-opacity: 0.06;
   }
 }
 
@@ -62,14 +83,58 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
+  --color-accent-glow: var(--accent-glow);
   --color-focus: var(--focus);
   --color-professional-bg: var(--professional-bg);
   --color-professional-fg: var(--professional-fg);
+  --color-professional-ink: var(--professional-ink);
   --color-academic-bg: var(--academic-bg);
   --color-academic-fg: var(--academic-fg);
+  --color-academic-ink: var(--academic-ink);
   --color-personal-bg: var(--personal-bg);
   --color-personal-fg: var(--personal-fg);
+  --color-personal-ink: var(--personal-ink);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), ui-serif, georgia, serif;
+}
+
+/* One-shot entrance animations, used as `motion-safe:animate-*`. */
+@theme {
+  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 1.2s ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+      filter: blur(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+/*
+ * Delays an entrance animation by its position in a sequence: set the
+ * `--stagger` custom property (0, 1, 2…) through the `style` attribute.
+ */
+@utility stagger {
+  animation-delay: calc(var(--stagger, 0) * 90ms);
 }
 
 @layer base {
@@ -85,11 +150,34 @@
   }
 
   body {
+    position: relative;
     min-height: 100dvh;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     line-height: 1.6;
+  }
+
+  /* Paper grain over the whole page: decorative, never intercepts clicks. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
   /* Consistent, visible focus indicator for every interactive element. */
@@ -110,5 +198,109 @@
   /* The main landmark receives focus from the skip link: no outline needed. */
   main:focus {
     outline: none;
+  }
+}
+
+@layer components {
+  /*
+   * Spotlight: a soft accent glow that follows the pointer inside an element
+   * marked with `data-spotlight` (position set by `PointerSpotlight`). The
+   * element needs `position: relative`; `isolation` keeps the glow above its
+   * background and below its content.
+   */
+  [data-spotlight] {
+    isolation: isolate;
+  }
+
+  [data-spotlight]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      var(--spotlight-size, 22rem) circle at var(--spotlight-x, 50%)
+        var(--spotlight-y, 0%),
+      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      transparent 70%
+    );
+    transition: opacity 0.4s ease;
+  }
+
+  [data-spotlight]:hover::before,
+  [data-spotlight]:focus-within::before {
+    opacity: 1;
+  }
+
+  /*
+   * Scroll reveal: elements with `.reveal` rise into place as they enter the
+   * viewport. Progressive enhancement: browsers without scroll-driven
+   * animations, and visitors who reduce motion, see the content directly.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+    }
+  }
+}
+
+/*
+ * Page transitions (React `<ViewTransition>`, see `PageTransition`). The
+ * header keeps its place while the page content fades and rises.
+ */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header) {
+  z-index: 100;
+  animation: none;
+}
+
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-exit) {
+    animation: 160ms ease-in both fade reverse;
+  }
+
+  ::view-transition-new(.page-enter) {
+    animation: 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both rise;
+  }
+
+  ::view-transition-group(.morph) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  ::view-transition-image-pair(.morph) {
+    animation-name: via-blur;
+  }
+
+  @keyframes via-blur {
+    40% {
+      filter: blur(3px);
+    }
+  }
+}
+
+/* Reduced motion: every view transition swaps instantly. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { defaultLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { geistSans } from "../fonts";
+import { fontVariables } from "../fonts";
 import "../globals.css";
 
 const dictionary = getDictionary(defaultLocale);
@@ -29,7 +29,7 @@ export default function LanguageChoiceLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang={defaultLocale} className={geistSans.variable}>
+    <html lang={defaultLocale} className={fontVariables}>
       <body>{children}</body>
     </html>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LocaleLinks } from "@/components/i18n/LocaleLinks";
 import { defaultLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { geistSans } from "./fonts";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 /** Metadata of the global 404 page. */
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
  */
 export default function GlobalNotFound() {
   return (
-    <html lang={defaultLocale} className={geistSans.variable}>
+    <html lang={defaultLocale} className={fontVariables}>
       <body>
         <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-8 p-6">
           {locales.map((locale) => {
