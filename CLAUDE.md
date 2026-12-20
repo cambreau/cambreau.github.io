@@ -15,6 +15,9 @@ TypeScript strict + Tailwind CSS v4. Aucun backend (`output: "export"`).
 | `npm run lint`  | ESLint (a11y strict) + Stylelint + vérification anti-`!important`        |
 | `npm test`      | Tests unitaires Vitest                                                   |
 
+Déploiement : GitHub Pages (https://cambreau.github.io) via
+`.github/workflows/deploy.yml`, à chaque push sur `main`.
+
 ## Règles non négociables
 
 1. **Accessibilité (WCAG 2.2 AA)**

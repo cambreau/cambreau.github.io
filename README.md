@@ -1,5 +1,7 @@
 # Portfolio
 
+**En ligne : https://cambreau.github.io**
+
 Portfolio bilingue (français / anglais) présentant des projets professionnels,
 académiques et personnels, ainsi que des recommandations LinkedIn.
 
@@ -26,6 +28,14 @@ npm run dev        # http://localhost:3000
 | `npm run format`    | Formate le code avec Prettier (tri des classes Tailwind)        |
 | `npm test`          | Tests unitaires (Vitest)                                        |
 | `npm run check`     | Toutes les vérifications + build                                |
+
+## Déploiement
+
+Chaque push sur `main` lance le workflow
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) : il exécute
+`npm run check` (avec `NEXT_PUBLIC_SITE_URL=https://cambreau.github.io`) puis
+publie le dossier `out/` sur GitHub Pages. Si une vérification échoue, rien
+n'est publié.
 
 ## Ajouter du contenu
 
