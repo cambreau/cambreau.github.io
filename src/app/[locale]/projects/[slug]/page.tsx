@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/button-styles";
@@ -13,7 +15,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { formatDateRange } from "@/lib/format";
 import { localize } from "@/lib/i18n";
-import { findProjectBySlug } from "@/lib/projects";
+import { staggerStyle } from "@/lib/motion";
+import { findProjectBySlug, projectTitleTransitionName } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
 import type { ProjectLinks } from "@/types/project";
@@ -70,6 +73,9 @@ export async function generateMetadata({
  * Project details: context (company or school), period, technologies,
  * description, illustration and external links.
  *
+ * The title shares a view transition name with the title of its card, so it
+ * morphs from the grid into place when the page opens.
+ *
  * @param props.params Route params containing the locale and the slug.
  */
 export default async function ProjectPage({
@@ -117,93 +123,117 @@ export default async function ProjectPage({
   );
 
   return (
-    <Container className="max-w-3xl py-12">
-      <Link
-        href={routes.projects(locale)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md font-medium text-muted underline-offset-4 hover:text-foreground hover:underline"
-      >
-        <Icon name="arrowLeft" />
-        {detail.back}
-      </Link>
-
-      <article aria-labelledby="project-title" className="mt-6">
-        <header className="flex flex-col gap-4">
-          <ProjectTypeBadge
-            type={project.type}
-            labels={labels.types}
-            className="self-start"
+    <PageTransition>
+      <Container className="max-w-3xl py-12 sm:py-16">
+        <Link
+          href={routes.projects(locale)}
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full font-mono text-sm text-muted hover:text-accent"
+        >
+          <Icon
+            name="arrowLeft"
+            className="motion-safe:transition-transform motion-safe:group-hover:-translate-x-1"
           />
-          <h1
-            id="project-title"
-            className="text-4xl font-bold tracking-tight text-balance"
-          >
-            {localize(project.title, locale)}
-          </h1>
-          <p className="text-xl text-muted">
-            {localize(project.summary, locale)}
-          </p>
-        </header>
+          {detail.back}
+        </Link>
 
-        <dl className="mt-8 grid gap-4 rounded-xl border border-border bg-surface p-6 sm:grid-cols-2">
-          {facts.map(({ term, value }) => (
-            <div key={term}>
-              <dt className="text-sm font-medium text-muted">{term}</dt>
-              <dd className="mt-1">{value}</dd>
+        <article aria-labelledby="project-title" className="mt-6">
+          <header className="flex flex-col gap-4">
+            <ProjectTypeBadge
+              type={project.type}
+              labels={labels.types}
+              className="self-start"
+            />
+            <h1
+              id="project-title"
+              className="font-display text-4xl font-medium tracking-tight text-balance sm:text-6xl"
+            >
+              <ViewTransition
+                name={projectTitleTransitionName(project.slug)}
+                share="morph"
+                default="none"
+              >
+                <span className="inline-block">
+                  {localize(project.title, locale)}
+                </span>
+              </ViewTransition>
+            </h1>
+            <p
+              className="text-xl text-muted stagger motion-safe:animate-rise"
+              style={staggerStyle(1)}
+            >
+              {localize(project.summary, locale)}
+            </p>
+          </header>
+
+          <dl
+            className="mt-10 grid gap-6 rounded-2xl border border-border bg-surface/70 p-6 backdrop-blur stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
+            style={staggerStyle(2)}
+          >
+            {facts.map(({ term, value }) => (
+              <div key={term}>
+                <dt className="font-mono text-xs tracking-wider text-muted uppercase">
+                  {term}
+                </dt>
+                <dd className="mt-1 font-medium">{value}</dd>
+              </div>
+            ))}
+            <div className="sm:col-span-2">
+              <dt className="font-mono text-xs tracking-wider text-muted uppercase">
+                {detail.technologies}
+              </dt>
+              <dd className="mt-2">
+                <ul className="flex flex-wrap gap-2">
+                  {project.technologies.map((technology) => (
+                    <li key={technology}>
+                      <Badge>{technology}</Badge>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
-          ))}
-          <div className="sm:col-span-2">
-            <dt className="text-sm font-medium text-muted">
-              {detail.technologies}
-            </dt>
-            <dd className="mt-2">
-              <ul className="flex flex-wrap gap-2">
-                {project.technologies.map((technology) => (
-                  <li key={technology}>
-                    <Badge>{technology}</Badge>
+          </dl>
+
+          {project.image && (
+            <Image
+              src={project.image.src}
+              alt={localize(project.image.alt, locale)}
+              width={project.image.width}
+              height={project.image.height}
+              className="reveal mt-10 h-auto w-full rounded-2xl border border-border"
+            />
+          )}
+
+          <div className="reveal mt-10 flex max-w-prose flex-col gap-5 text-lg leading-relaxed">
+            {localize(project.description, locale).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          {links.length > 0 && (
+            <section aria-labelledby="project-links" className="mt-10">
+              <h2
+                id="project-links"
+                className="font-display text-2xl font-medium"
+              >
+                {detail.links}
+              </h2>
+              <ul className="mt-4 flex flex-wrap gap-3">
+                {links.map(({ href, label }) => (
+                  <li key={href + label}>
+                    <ExternalLink
+                      href={href}
+                      newTabHint={common.externalLinkHint}
+                      className={buttonStyles({ variant: "secondary" })}
+                    >
+                      {label}
+                    </ExternalLink>
                   </li>
                 ))}
               </ul>
-            </dd>
-          </div>
-        </dl>
-
-        {project.image && (
-          <Image
-            src={project.image.src}
-            alt={localize(project.image.alt, locale)}
-            width={project.image.width}
-            height={project.image.height}
-            className="mt-8 h-auto w-full rounded-xl border border-border"
-          />
-        )}
-
-        <div className="mt-8 flex max-w-prose flex-col gap-4 text-lg">
-          {localize(project.description, locale).map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        {links.length > 0 && (
-          <section aria-labelledby="project-links" className="mt-10">
-            <h2 id="project-links" className="text-xl font-semibold">
-              {detail.links}
-            </h2>
-            <ul className="mt-4 flex flex-wrap gap-3">
-              {links.map(({ href, label }) => (
-                <li key={href + label}>
-                  <ExternalLink
-                    href={href}
-                    newTabHint={common.externalLinkHint}
-                    className={buttonStyles({ variant: "secondary" })}
-                  >
-                    {label}
-                  </ExternalLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </article>
-    </Container>
+            </section>
+          )}
+        </article>
+      </Container>
+    </PageTransition>
   );
 }

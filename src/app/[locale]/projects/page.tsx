@@ -9,6 +9,7 @@ import { resolveLocale } from "@/i18n/server";
 import { pluralize } from "@/lib/i18n";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
+import { PageTransition } from "@/components/layout/PageTransition";
 
 /**
  * Metadata of the project list.
@@ -45,34 +46,36 @@ export default async function ProjectsPage({
   const { projects: labels, common } = getDictionary(locale);
 
   return (
-    <Section
-      headingId="projects-title"
-      headingLevel="h1"
-      title={labels.title}
-      intro={labels.intro}
-    >
-      <Suspense
-        fallback={
-          <>
-            <p className="mb-4 font-medium">
-              {pluralize(locale, projects.length, labels.results)}
-            </p>
-            <ProjectGrid
-              projects={projects}
-              locale={locale}
-              labels={labels}
-              presentLabel={common.present}
-            />
-          </>
-        }
+    <PageTransition>
+      <Section
+        headingId="projects-title"
+        headingLevel="h1"
+        title={labels.title}
+        intro={labels.intro}
       >
-        <ProjectExplorer
-          projects={projects}
-          locale={locale}
-          labels={labels}
-          presentLabel={common.present}
-        />
-      </Suspense>
-    </Section>
+        <Suspense
+          fallback={
+            <>
+              <p className="mb-6 font-mono text-sm text-muted">
+                {pluralize(locale, projects.length, labels.results)}
+              </p>
+              <ProjectGrid
+                projects={projects}
+                locale={locale}
+                labels={labels}
+                presentLabel={common.present}
+              />
+            </>
+          }
+        >
+          <ProjectExplorer
+            projects={projects}
+            locale={locale}
+            labels={labels}
+            presentLabel={common.present}
+          />
+        </Suspense>
+      </Section>
+    </PageTransition>
   );
 }

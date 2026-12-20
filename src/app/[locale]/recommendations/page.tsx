@@ -9,6 +9,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
+import { PageTransition } from "@/components/layout/PageTransition";
 
 /**
  * Metadata of the recommendation list.
@@ -41,27 +42,29 @@ export default async function RecommendationsPage({
   const { recommendations: labels, common } = getDictionary(locale);
 
   return (
-    <Section
-      headingId="recommendations-title"
-      headingLevel="h1"
-      title={labels.title}
-      intro={labels.intro}
-      action={
-        <ExternalLink
-          href={profile.linkedinRecommendationsUrl}
+    <PageTransition>
+      <Section
+        headingId="recommendations-title"
+        headingLevel="h1"
+        title={labels.title}
+        intro={labels.intro}
+        action={
+          <ExternalLink
+            href={profile.linkedinRecommendationsUrl}
+            newTabHint={common.externalLinkHint}
+            className={buttonStyles()}
+          >
+            {labels.seeAllOnLinkedIn}
+          </ExternalLink>
+        }
+      >
+        <RecommendationList
+          recommendations={recommendations}
+          locale={locale}
+          labels={labels}
           newTabHint={common.externalLinkHint}
-          className={buttonStyles()}
-        >
-          {labels.seeAllOnLinkedIn}
-        </ExternalLink>
-      }
-    >
-      <RecommendationList
-        recommendations={recommendations}
-        locale={locale}
-        labels={labels}
-        newTabHint={common.externalLinkHint}
-      />
-    </Section>
+        />
+      </Section>
+    </PageTransition>
   );
 }
