@@ -41,6 +41,7 @@ export const en: Dictionary = {
     featuredCta: "See all projects",
     recommendationsTitle: "What people say about my work",
     recommendationsCta: "See all recommendations",
+    recommendationsMore: "See more recommendations",
     stats: {
       projects: { one: "Project", other: "Projects" },
       recommendations: { one: "Recommendation", other: "Recommendations" },

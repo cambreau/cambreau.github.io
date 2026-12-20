@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 import type { Recommendation } from "@/types/recommendation";
-import { isTranslated, sortRecommendations } from "./recommendations";
+import {
+  isTranslated,
+  previewList,
+  sortRecommendations,
+} from "./recommendations";
 
 /** Builds a recommendation fixture. */
 const make = (
@@ -34,5 +38,27 @@ describe("isTranslated", () => {
     const recommendation = make("a", "2024-01-01", "en");
     expect(isTranslated(recommendation, "fr")).toBe(true);
     expect(isTranslated(recommendation, "en")).toBe(false);
+  });
+});
+
+describe("previewList", () => {
+  const items = ["a", "b", "c", "d", "e"];
+
+  it("keeps the first items and counts the others", () => {
+    expect(previewList(items, 4)).toEqual({
+      shown: ["a", "b", "c", "d"],
+      remaining: 1,
+    });
+  });
+
+  it("reports nothing remaining when every item fits", () => {
+    expect(previewList(items.slice(0, 3), 4)).toEqual({
+      shown: ["a", "b", "c"],
+      remaining: 0,
+    });
+  });
+
+  it("treats a negative limit as zero", () => {
+    expect(previewList(items, -1)).toEqual({ shown: [], remaining: 5 });
   });
 });

@@ -47,6 +47,7 @@ export const fr = {
     featuredCta: "Voir tous les projets",
     recommendationsTitle: "Ce qu'on dit de mon travail",
     recommendationsCta: "Voir toutes les recommandations",
+    recommendationsMore: "Voir plus de recommandations",
     stats: {
       projects: { one: "Projet", other: "Projets" },
       recommendations: { one: "Recommandation", other: "Recommandations" },
