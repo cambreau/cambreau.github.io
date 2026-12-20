@@ -38,12 +38,12 @@
   --professional-bg: #dbe7fb;
   --professional-fg: #1e3a8a;
   --professional-ink: #2563eb;
-  --academic-bg: #d8f0df;
-  --academic-fg: #14532d;
-  --academic-ink: #16a34a;
-  --personal-bg: #efe3fb;
-  --personal-fg: #5b21b6;
-  --personal-ink: #8b5cf6;
+  --academic-bg: #efe3fb;
+  --academic-fg: #5b21b6;
+  --academic-ink: #8b5cf6;
+  --personal-bg: #d8f0df;
+  --personal-fg: #14532d;
+  --personal-ink: #16a34a;
   --grain-opacity: 0.05;
 }
 
@@ -63,12 +63,12 @@
     --professional-bg: #172554;
     --professional-fg: #bfdbfe;
     --professional-ink: #60a5fa;
-    --academic-bg: #052e16;
-    --academic-fg: #bbf7d0;
-    --academic-ink: #4ade80;
-    --personal-bg: #2e1065;
-    --personal-fg: #ddd6fe;
-    --personal-ink: #a78bfa;
+    --academic-bg: #2e1065;
+    --academic-fg: #ddd6fe;
+    --academic-ink: #a78bfa;
+    --personal-bg: #052e16;
+    --personal-fg: #bbf7d0;
+    --personal-ink: #4ade80;
     --grain-opacity: 0.06;
   }
 }
