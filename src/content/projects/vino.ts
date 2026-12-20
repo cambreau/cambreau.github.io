@@ -39,4 +39,14 @@ export const vino: Project = {
   endDate: "2025-12",
   links: { repository: "https://github.com/cambreau/Vino" },
   featured: true,
+  video: {
+    src: "/videos/vino.mp4",
+    title: {
+      fr: "Démo de Vino : catalogue SAQ, ajout au cellier, note de dégustation et liste d'achat",
+      en: "Vino demo: SAQ catalogue, adding to a cellar, tasting note and shopping list",
+    },
+    poster: "/videos/vino.jpg",
+    width: 1440,
+    height: 900,
+  },
 };
