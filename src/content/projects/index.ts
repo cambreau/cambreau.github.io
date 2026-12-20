@@ -7,13 +7,13 @@
  */
 
 import { sortProjects } from "@/lib/projects";
-import { companyWebsiteRedesign } from "./company-website-redesign";
-import { recipeFinder } from "./recipe-finder";
+import { deeplTranslationTool } from "./deepl-translation-tool";
+import { qampus } from "./qampus";
 import { schoolCapstone } from "./school-capstone";
 
 /** Every project, sorted from most recent to oldest. */
 export const projects = sortProjects([
-  companyWebsiteRedesign,
+  qampus,
+  deeplTranslationTool,
   schoolCapstone,
-  recipeFinder,
 ]);

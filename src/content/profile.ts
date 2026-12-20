@@ -1,22 +1,24 @@
 import type { Profile } from "@/types/profile";
 
-/**
- * Portfolio owner information.
- *
- * TODO: replace the placeholder values (name, role, intro, LinkedIn URLs).
- */
-const linkedinUrl = "https://www.linkedin.com/in/your-profile/";
+/** Public LinkedIn profile of the portfolio owner. */
+const linkedinUrl = "https://www.linkedin.com/in/camille-breau/";
 
-/** Profile of the portfolio owner, shown in the header, home page and footer. */
+/**
+ * Profile of the portfolio owner, shown in the header, home page and footer.
+ *
+ * No email is set on purpose: the contact buttons link to LinkedIn, which
+ * keeps the address away from spam bots. Add `email` to switch them to a
+ * `mailto:` link.
+ */
 export const profile: Profile = {
-  name: "Prénom Nom",
+  name: "Camille Breau",
   role: {
-    fr: "Développeur·se web front-end",
-    en: "Front-end web developer",
+    fr: "Développeuse full-stack",
+    en: "Full-stack developer",
   },
   intro: {
-    fr: "Je conçois des interfaces web accessibles, performantes et soignées, de la maquette jusqu'à la mise en ligne.",
-    en: "I build accessible, fast and polished web interfaces, from mockup to launch.",
+    fr: "Je conçois des plateformes SaaS sécurisées et j'intègre l'IA au quotidien de mon équipe. Chez OKAM, je crée des applications web complètes avec React, Next.js, TypeScript, PostgreSQL et Supabase pour des clients des milieux éducatif et sportif.",
+    en: "I build secure SaaS platforms and bring AI into my team's daily workflow. At OKAM, I create full web applications with React, Next.js, TypeScript, PostgreSQL and Supabase for clients in education and sports.",
   },
   linkedinUrl,
   linkedinRecommendationsUrl: `${linkedinUrl}details/recommendations/`,
