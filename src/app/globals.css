@@ -45,15 +45,17 @@
   --band-highlight: #ffd166;
   --band-ink: #10181d;
   --focus: #17566a;
-  --professional-bg: #dbe7fb;
-  --professional-fg: #1e3a8a;
-  --professional-ink: #2563eb;
-  --academic-bg: #efe3fb;
-  --academic-fg: #5b21b6;
-  --academic-ink: #8b5cf6;
-  --personal-bg: #d8f0df;
-  --personal-fg: #14532d;
-  --personal-ink: #16a34a;
+
+  /* Project type tags, derived from the résumé palette: petrol, plum, ochre. */
+  --professional-bg: #cfe5ec;
+  --professional-fg: #0d4152;
+  --professional-ink: #1f7a94;
+  --academic-bg: #ebe3f2;
+  --academic-fg: #4a2c6e;
+  --academic-ink: #7d5aa6;
+  --personal-bg: #fbeac2;
+  --personal-fg: #5c4000;
+  --personal-ink: #b07800;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -76,15 +78,15 @@
     --band-highlight: #ffd166;
     --band-ink: #10181d;
     --focus: #f2b632;
-    --professional-bg: #172554;
-    --professional-fg: #bfdbfe;
-    --professional-ink: #60a5fa;
-    --academic-bg: #2e1065;
-    --academic-fg: #ddd6fe;
-    --academic-ink: #a78bfa;
-    --personal-bg: #052e16;
-    --personal-fg: #bbf7d0;
-    --personal-ink: #4ade80;
+    --professional-bg: #0f4556;
+    --professional-fg: #c6e8f1;
+    --professional-ink: #4fb8d1;
+    --academic-bg: #35274a;
+    --academic-fg: #e2d5f2;
+    --academic-ink: #b493dc;
+    --personal-bg: #4a3a12;
+    --personal-fg: #ffe6a3;
+    --personal-ink: #f2b632;
   }
 }
 

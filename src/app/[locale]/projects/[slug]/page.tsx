@@ -155,7 +155,7 @@ export default async function ProjectPage({
             <ProjectTypeBadge
               type={project.type}
               labels={labels.types}
-              className="self-start"
+              className="self-start ring-1 ring-band-foreground/40"
             />
             <h1
               id="project-title"
