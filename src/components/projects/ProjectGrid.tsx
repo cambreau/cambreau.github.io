@@ -26,6 +26,8 @@ export type ProjectGridProps = {
   headingLevel?: ProjectCardHeadingLevel;
   /** Entrance animation of the cards (default `scroll`). */
   entrance?: ProjectGridEntrance;
+  /** Show each card's summary paragraph (default `true`). */
+  showSummary?: boolean;
 };
 
 /**
@@ -40,6 +42,7 @@ export function ProjectGrid({
   presentLabel,
   headingLevel,
   entrance = "scroll",
+  showSummary,
 }: ProjectGridProps) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -60,6 +63,7 @@ export function ProjectGrid({
             presentLabel={presentLabel}
             headingLevel={headingLevel}
             position={index + 1}
+            showSummary={showSummary}
           />
         </li>
       ))}

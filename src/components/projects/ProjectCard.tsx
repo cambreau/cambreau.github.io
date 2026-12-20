@@ -36,6 +36,8 @@ export type ProjectCardProps = {
   headingLevel?: ProjectCardHeadingLevel;
   /** 1-based position in the list, shown as a decorative number (`01`). */
   position?: number;
+  /** Show the project summary paragraph (default `true`); hidden on compact lists such as the home page. */
+  showSummary?: boolean;
 };
 
 /** Decorative stripe color of each project type. */
@@ -46,7 +48,7 @@ const stripeClasses: Record<ProjectType, string> = {
 };
 
 /**
- * Summary card of a project: type, organization, period, summary and
+ * Summary card of a project: type, organization, period, summary (optional) and
  * technologies.
  *
  * The title is the only link; it is stretched over the whole card
@@ -72,6 +74,7 @@ export function ProjectCard({
   presentLabel,
   headingLevel: Heading = "h2",
   position,
+  showSummary = true,
 }: ProjectCardProps) {
   const organization = getProjectOrganization(project, locale);
   const title = localize(project.title, locale);
@@ -149,7 +152,9 @@ export function ProjectCard({
       {organization && (
         <p className="-mt-2 text-sm font-bold text-muted">{organization}</p>
       )}
-      <p className="text-muted">{localize(project.summary, locale)}</p>
+      {showSummary && (
+        <p className="text-muted">{localize(project.summary, locale)}</p>
+      )}
       <ul
         aria-label={labels.card.technologiesLabel}
         className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4"

@@ -166,6 +166,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             labels={dictionary.projects}
             presentLabel={common.present}
             headingLevel="h3"
+            showSummary={false}
           />
         </Section>
       )}
