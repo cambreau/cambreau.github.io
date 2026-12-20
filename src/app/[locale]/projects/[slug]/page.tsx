@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { eyebrowStyles } from "@/components/ui/text-styles";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
 import { Badge } from "@/components/ui/Badge";
@@ -79,6 +80,10 @@ export async function generateMetadata({
  *
  * @param props.params Route params containing the locale and the slug.
  */
+/** Résumé-style heading of the secondary sections (video, links). */
+const sectionHeadingStyles =
+  "border-l-4 border-highlight pl-3 font-display text-xl font-black tracking-wide text-accent uppercase";
+
 export default async function ProjectPage({
   params,
 }: PageProps<"/[locale]/projects/[slug]">) {
@@ -138,7 +143,15 @@ export default async function ProjectPage({
         </Link>
 
         <article aria-labelledby="project-title" className="mt-6">
-          <header className="flex flex-col gap-4">
+          <header className="relative isolate flex flex-col gap-4 overflow-hidden rounded-3xl bg-band p-6 text-band-foreground sm:p-10">
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_100%_0%,black,transparent_60%)] text-band-foreground/60"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-8 left-0 w-1.5 rounded-r-full bg-band-highlight"
+            />
             <ProjectTypeBadge
               type={project.type}
               labels={labels.types}
@@ -146,7 +159,7 @@ export default async function ProjectPage({
             />
             <h1
               id="project-title"
-              className="font-display text-4xl font-black tracking-wide text-balance text-accent uppercase sm:text-5xl"
+              className="font-display text-4xl font-black tracking-wide text-balance uppercase sm:text-5xl"
             >
               <ViewTransition
                 name={projectTitleTransitionName(project.slug)}
@@ -159,7 +172,7 @@ export default async function ProjectPage({
               </ViewTransition>
             </h1>
             <p
-              className="text-xl text-muted stagger motion-safe:animate-rise"
+              className="text-xl text-band-muted stagger motion-safe:animate-rise"
               style={staggerStyle(1)}
             >
               {localize(project.summary, locale)}
@@ -167,21 +180,17 @@ export default async function ProjectPage({
           </header>
 
           <dl
-            className="mt-10 grid gap-6 rounded-2xl border border-border bg-surface/70 p-6 backdrop-blur stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
+            className="mt-6 grid gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
             style={staggerStyle(2)}
           >
             {facts.map(({ term, value }) => (
               <div key={term}>
-                <dt className="font-mono text-xs tracking-wider text-muted uppercase">
-                  {term}
-                </dt>
+                <dt className={eyebrowStyles}>{term}</dt>
                 <dd className="mt-1 font-bold">{value}</dd>
               </div>
             ))}
             <div className="sm:col-span-2">
-              <dt className="font-mono text-xs tracking-wider text-muted uppercase">
-                {detail.technologies}
-              </dt>
+              <dt className={eyebrowStyles}>{detail.technologies}</dt>
               <dd className="mt-2">
                 <ul className="flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (
@@ -206,10 +215,7 @@ export default async function ProjectPage({
 
           {project.video && (
             <section aria-labelledby="project-video" className="reveal mt-10">
-              <h2
-                id="project-video"
-                className="font-display text-2xl font-bold"
-              >
+              <h2 id="project-video" className={sectionHeadingStyles}>
                 {detail.video}
               </h2>
               <ProjectVideoPlayer
@@ -230,10 +236,7 @@ export default async function ProjectPage({
 
           {links.length > 0 && (
             <section aria-labelledby="project-links" className="mt-10">
-              <h2
-                id="project-links"
-                className="font-display text-2xl font-bold"
-              >
+              <h2 id="project-links" className={sectionHeadingStyles}>
                 {detail.links}
               </h2>
               <ul className="mt-4 flex flex-wrap gap-3">

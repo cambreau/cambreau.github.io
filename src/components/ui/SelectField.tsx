@@ -1,6 +1,7 @@
 import { useId, type SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 import { Icon } from "./Icon";
+import { eyebrowStyles } from "./text-styles";
 
 /** An option of {@link SelectField}. */
 export type SelectOption = {
@@ -40,16 +41,13 @@ export function SelectField({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label
-        htmlFor={id}
-        className="font-mono text-xs tracking-wider text-muted uppercase"
-      >
+      <label htmlFor={id} className={eyebrowStyles}>
         {label}
       </label>
       <div className="group/select relative">
         <select
           id={id}
-          className="min-h-11 w-full cursor-pointer appearance-none rounded-full border border-control-border bg-background py-2 pr-12 pl-4 text-foreground hover:border-foreground motion-safe:transition-colors"
+          className="min-h-11 w-full cursor-pointer appearance-none rounded-full border border-control-border bg-surface py-2 pr-12 pl-4 text-foreground hover:border-accent motion-safe:transition-colors"
           {...props}
         >
           {options.map(({ value, label: optionLabel }) => (
@@ -60,7 +58,7 @@ export function SelectField({
         </select>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-1.5 my-auto flex size-8 items-center justify-center rounded-full bg-accent/15 text-accent group-hover/select:bg-accent group-hover/select:text-accent-foreground motion-safe:transition-colors"
+          className="pointer-events-none absolute inset-y-0 right-1.5 my-auto flex size-8 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover/select:bg-accent group-hover/select:text-accent-foreground motion-safe:transition-colors"
         >
           <Icon name="chevronDown" className="size-4" />
         </span>

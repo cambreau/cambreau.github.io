@@ -15,8 +15,7 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
 
 /** Classes of each tone. */
 const toneClasses: Record<BadgeTone, string> = {
-  neutral:
-    "border border-border bg-background font-mono text-xs text-foreground",
+  neutral: "bg-tint font-mono text-xs text-tint-foreground",
   professional: "bg-professional-bg text-professional-fg",
   academic: "bg-academic-bg text-academic-fg",
   personal: "bg-personal-bg text-personal-fg",

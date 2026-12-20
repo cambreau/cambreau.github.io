@@ -20,6 +20,7 @@ import {
 import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
+import { eyebrowStyles, pillStyles } from "@/components/ui/text-styles";
 import { staggerStyle } from "@/lib/motion";
 import { ProjectGrid } from "./ProjectGrid";
 
@@ -108,11 +109,11 @@ export function ProjectExplorer({
       <div
         role="group"
         aria-label={filterLabels.label}
-        className="mb-10 flex flex-col gap-6 rounded-2xl border border-border bg-surface/70 p-4 backdrop-blur stagger motion-safe:animate-rise sm:p-6"
+        className="mb-10 flex flex-col gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
         style={staggerStyle(2)}
       >
         <fieldset>
-          <legend className="mb-3 font-mono text-xs tracking-wider text-muted uppercase">
+          <legend className={cn("mb-3", eyebrowStyles)}>
             {filterLabels.typeLegend}
           </legend>
           <div className="flex flex-wrap gap-2">
@@ -200,7 +201,7 @@ export function ProjectExplorer({
         </div>
       </div>
 
-      <p role="status" className="mb-6 font-mono text-sm text-muted">
+      <p role="status" className={cn("mb-6", pillStyles)}>
         {pluralize(locale, visibleProjects.length, labels.results)}
       </p>
 

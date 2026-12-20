@@ -15,6 +15,7 @@ import type { Project, ProjectType } from "@/types/project";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
+import { pillStyles } from "@/components/ui/text-styles";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
 
 /** Heading level of a card title. */
@@ -51,8 +52,8 @@ const stripeClasses: Record<ProjectType, string> = {
  * (`after:absolute`) so the card is clickable without adding a second,
  * redundant link for screen reader users.
  *
- * Visual details (all decorative): a stripe colored by project type that
- * grows on hover, a pointer-following glow (`data-spotlight`), a lift on
+ * Visual details (all decorative): a left bar colored by project type that
+ * grows on hover (echoing the résumé's section bars), a pointer-following glow (`data-spotlight`), a lift on
  * hover or keyboard focus, and a title that morphs into the project page
  * heading during navigation (shared view transition).
  *
@@ -71,29 +72,37 @@ export function ProjectCard({
   return (
     <Card
       data-spotlight
-      className="group relative h-full gap-4 overflow-hidden hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_var(--color-accent)] motion-safe:has-focus-visible:-translate-y-1"
+      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_var(--color-accent)] motion-safe:has-focus-visible:-translate-y-1"
     >
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.2] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-x-100",
+          "absolute inset-y-0 left-0 w-1.5 origin-top scale-y-[0.3] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-y-100",
           stripeClasses[project.type],
         )}
       />
       <div className="flex items-center justify-between gap-2">
-        <span aria-hidden="true" className="font-mono text-sm text-muted">
-          {position !== undefined ? formatIndex(position) : null}
+        <span
+          aria-hidden="true"
+          className="inline-flex items-center gap-2 text-sm font-black tracking-widest text-accent"
+        >
+          {position !== undefined && (
+            <>
+              <span className="size-2 bg-highlight" />
+              {formatIndex(position)}
+            </>
+          )}
         </span>
         <span
           aria-hidden="true"
-          className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted group-hover:border-accent group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,border-color,transform] motion-safe:duration-500 motion-safe:group-hover:rotate-45"
+          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-500 motion-safe:group-hover:rotate-45"
         >
           <Icon name="arrowUpRight" />
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <ProjectTypeBadge type={project.type} labels={labels.types} />
-        <p className="font-mono text-xs text-muted">
+        <p className={pillStyles}>
           {formatDateRange(
             project.startDate,
             project.endDate,
@@ -102,10 +111,10 @@ export function ProjectCard({
           )}
         </p>
       </div>
-      <Heading className="font-display text-2xl leading-tight font-black">
+      <Heading className="font-display text-xl leading-tight font-black tracking-wide uppercase">
         <Link
           href={routes.project(locale, project.slug)}
-          className="rounded-sm after:absolute after:inset-0 after:rounded-2xl"
+          className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl motion-safe:transition-colors"
         >
           <ViewTransition
             name={projectTitleTransitionName(project.slug)}
@@ -119,12 +128,12 @@ export function ProjectCard({
         </Link>
       </Heading>
       {organization && (
-        <p className="text-sm font-bold text-accent">{organization}</p>
+        <p className="-mt-2 text-sm font-bold text-muted">{organization}</p>
       )}
       <p className="text-muted">{localize(project.summary, locale)}</p>
       <ul
         aria-label={labels.card.technologiesLabel}
-        className="mt-auto flex flex-wrap gap-2 pt-2"
+        className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4"
       >
         {project.technologies.map((technology) => (
           <li key={technology}>
