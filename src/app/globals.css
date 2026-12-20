@@ -273,12 +273,13 @@
   }
 
   /*
-   * Vertical scroll area with an always-visible scrollbar (petrol thumb on a
-   * tinted track, yellow thumb in dark mode), so visitors can tell the
-   * content scrolls even with overlay scrollbars (macOS). WebKit/Blink use
-   * the pseudo-elements; other engines get the standard properties. The
-   * element must also be keyboard-focusable (`tabindex="0"`) with an
-   * accessible name.
+   * Vertical scroll area whose yellow scrollbar appears on hover or
+   * keyboard focus, of the area itself or of an enclosing `.scroll-host`
+   * (e.g. the whole card). Touch screens, which cannot hover, always show
+   * it. The gutter is reserved so the text does not shift when it appears.
+   * WebKit/Blink use the pseudo-elements; other engines get the standard
+   * properties. The element must also be keyboard-focusable
+   * (`tabindex="0"`) with an accessible name.
    */
   .scroll-area {
     overflow-y: auto;
@@ -290,20 +291,47 @@
     width: 0.5rem;
   }
 
-  .scroll-area::-webkit-scrollbar-track {
+  .scroll-area::-webkit-scrollbar-track,
+  .scroll-area::-webkit-scrollbar-thumb {
     border-radius: 9999px;
+    background-color: transparent;
+  }
+
+  .scroll-area:is(:hover, :focus-visible)::-webkit-scrollbar-track,
+  .scroll-host:is(:hover, :focus-within) .scroll-area::-webkit-scrollbar-track {
     background-color: var(--color-tint);
   }
 
-  .scroll-area::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
+  .scroll-area:is(:hover, :focus-visible)::-webkit-scrollbar-thumb,
+  .scroll-host:is(:hover, :focus-within) .scroll-area::-webkit-scrollbar-thumb {
     background-color: var(--color-highlight);
+  }
+
+  @media (hover: none) {
+    .scroll-area::-webkit-scrollbar-track {
+      background-color: var(--color-tint);
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+      background-color: var(--color-highlight);
+    }
   }
 
   @supports not selector(::-webkit-scrollbar) {
     .scroll-area {
       scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    .scroll-area:is(:hover, :focus-visible),
+    .scroll-host:is(:hover, :focus-within) .scroll-area {
       scrollbar-color: var(--color-highlight) var(--color-tint);
+    }
+
+    @media (hover: none) {
+      .scroll-area {
+        scrollbar-color: var(--color-highlight) var(--color-tint);
+      }
     }
   }
 
