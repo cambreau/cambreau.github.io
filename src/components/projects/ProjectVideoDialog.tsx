@@ -9,7 +9,7 @@ import { ProjectVideoPlayer } from "./ProjectVideoPlayer";
 
 /** Translated copy used by {@link ProjectVideoDialog}. */
 export type ProjectVideoDialogLabels = {
-  /** Short visible text of the trigger button (e.g. "Demo"). */
+  /** Short visible text in the preview window's title bar (e.g. "Demo"). */
   trigger: string;
   /** Accessible name of the trigger; must contain the visible text (WCAG 2.5.3). */
   triggerLabel: string;
@@ -31,13 +31,19 @@ export type ProjectVideoDialogProps = {
   locale: Locale;
   /** Translated copy. */
   labels: ProjectVideoDialogLabels;
-  /** Extra classes for the trigger button. */
+  /** Extra classes for the preview window (the trigger button). */
   className?: string;
 };
 
 /**
- * "Demo" button that plays a project video in a modal window, without
- * leaving the current page.
+ * Mini browser window previewing a project video; clicking it plays the
+ * full video in a modal window, without leaving the current page.
+ *
+ * The preview shows the poster (or the first frame) and, when motion is
+ * allowed, plays the video muted while the pointer or keyboard focus is on
+ * it, stopping as soon as it leaves. Nothing is downloaded before that
+ * (`preload="none"` when a poster exists). The preview video is decorative:
+ * the button carries the accessible name.
  *
  * Built on the native `<dialog>` opened with `showModal()`: the browser
  * traps focus inside, makes the rest of the page inert, closes it with
@@ -58,9 +64,28 @@ export function ProjectVideoDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
 
+  const previewRef = useRef<HTMLVideoElement>(null);
+
   /** Pauses the video when the window closes, whatever closed it. */
   function handleClose() {
     dialogRef.current?.querySelector("video")?.pause();
+  }
+
+  /** Plays the muted preview, unless the visitor prefers reduced motion. */
+  function startPreview() {
+    const preview = previewRef.current;
+    if (!preview) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // play() rejects when interrupted by a quick pointer exit: harmless.
+    preview.play().catch(() => {});
+  }
+
+  /** Stops the preview and rewinds it to the poster frame. */
+  function stopPreview() {
+    const preview = previewRef.current;
+    if (!preview) return;
+    preview.pause();
+    preview.currentTime = 0;
   }
 
   return (
@@ -70,13 +95,48 @@ export function ProjectVideoDialog({
         aria-haspopup="dialog"
         aria-label={labels.triggerLabel}
         onClick={() => dialogRef.current?.showModal()}
+        onPointerEnter={startPreview}
+        onPointerLeave={stopPreview}
+        onFocus={startPreview}
+        onBlur={stopPreview}
         className={cn(
-          "relative z-10 inline-flex min-h-9 items-center gap-1.5 rounded-full bg-band-highlight px-3 text-xs font-bold tracking-wider text-band-ink uppercase hover:bg-highlight motion-safe:transition-colors",
+          "group/preview relative z-10 block w-full overflow-hidden rounded-xl border border-border bg-band text-left shadow-sm hover:border-control-border hover:shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300",
           className,
         )}
       >
-        <Icon name="play" className="size-3.5 fill-current" />
-        {labels.trigger}
+        <span
+          aria-hidden="true"
+          className="flex items-center gap-1.5 px-3 py-2 text-band-foreground"
+        >
+          <span className="size-2 rounded-full bg-band-highlight" />
+          <span className="size-2 rounded-full bg-band-foreground/50" />
+          <span className="size-2 rounded-full bg-band-foreground/30" />
+          <span className="ml-auto inline-flex items-center gap-1 text-[0.65rem] font-bold tracking-widest uppercase">
+            <Icon name="play" className="size-2.5 fill-current" />
+            {labels.trigger}
+          </span>
+        </span>
+        <span aria-hidden="true" className="relative block">
+          <video
+            ref={previewRef}
+            src={video.src}
+            poster={video.poster}
+            muted
+            loop
+            playsInline
+            preload={video.poster ? "none" : "metadata"}
+            tabIndex={-1}
+            className="aspect-[16/10] w-full bg-tint object-cover object-top"
+          />
+          <span className="absolute inset-0 flex items-center justify-center bg-band-ink/20 group-hover/preview:bg-transparent group-focus-visible/preview:bg-transparent motion-safe:transition-colors motion-safe:duration-300">
+            <span className="inline-flex size-12 items-center justify-center rounded-full bg-band-highlight text-band-ink shadow-lg group-hover/preview:scale-0 group-hover/preview:opacity-0 group-focus-visible/preview:scale-0 group-focus-visible/preview:opacity-0 motion-safe:transition-[transform,opacity] motion-safe:duration-300">
+              <Icon
+                name="play"
+                className="size-5 translate-x-0.5 fill-current"
+              />
+            </span>
+          </span>
+        </span>
       </button>
       <dialog
         ref={dialogRef}
