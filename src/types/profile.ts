@@ -1,4 +1,13 @@
+import type { Locale } from "@/i18n/config";
 import type { Localized } from "@/types/i18n";
+
+/** A downloadable résumé (PDF) in one language. */
+export type ResumeFile = {
+  /** Language the résumé is written in. */
+  language: Locale;
+  /** Path from `public/` (e.g. `/cv/my-resume.pdf`). */
+  href: string;
+};
 
 /** An external profile (LinkedIn, GitHub…) shown in the footer. */
 export type SocialLink = {
@@ -24,4 +33,6 @@ export type Profile = {
   linkedinRecommendationsUrl: string;
   /** External profiles listed in the footer. */
   socialLinks: SocialLink[];
+  /** Résumés offered in the contact section, one per language. */
+  resumes: ResumeFile[];
 };

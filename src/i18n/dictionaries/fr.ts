@@ -55,6 +55,11 @@ export const fr = {
     contactTitle: "Un projet en tête ? Parlons-en.",
     contactText:
       "Une idée, un poste ou une collaboration à proposer ? Écrivez-moi, je réponds rapidement.",
+    resumeIntro: "Ou consultez mon CV :",
+    resumeLabels: {
+      fr: "CV en français (PDF)",
+      en: "CV en anglais (PDF)",
+    },
   },
   projects: {
     title: "Projets",

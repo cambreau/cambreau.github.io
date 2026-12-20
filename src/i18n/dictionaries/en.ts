@@ -49,6 +49,11 @@ export const en: Dictionary = {
     contactTitle: "Have a project in mind? Let's talk.",
     contactText:
       "An idea, a role or a collaboration to suggest? Get in touch, I reply quickly.",
+    resumeIntro: "Or read my résumé:",
+    resumeLabels: {
+      fr: "Résumé in French (PDF)",
+      en: "Résumé in English (PDF)",
+    },
   },
   projects: {
     title: "Projects",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { HeroStats, type HeroStat } from "@/components/home/HeroStats";
+import { ResumeLinks } from "@/components/home/ResumeLinks";
 import { ContactLink } from "@/components/layout/ContactLink";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
@@ -220,6 +221,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             >
               {home.contactCta}
             </ContactLink>
+            <ResumeLinks
+              resumes={profile.resumes}
+              locale={locale}
+              intro={home.resumeIntro}
+              labels={home.resumeLabels}
+              newTabHint={common.externalLinkHint}
+              className="mt-6"
+            />
           </div>
         </Container>
       </section>

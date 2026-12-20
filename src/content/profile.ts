@@ -26,4 +26,8 @@ export const profile: Profile = {
     { label: "LinkedIn", url: linkedinUrl },
     { label: "GitHub", url: "https://github.com/cambreau" },
   ],
+  resumes: [
+    { language: "fr", href: "/cv/camille-breau-cv-fr.pdf" },
+    { language: "en", href: "/cv/camille-breau-resume-en.pdf" },
+  ],
 };
