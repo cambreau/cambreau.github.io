@@ -21,16 +21,21 @@ export type ButtonStyleOptions = {
   className?: string;
 };
 
-/** Classes shared by every variant. */
+/**
+ * Classes shared by every variant. Icons inside a button slide slightly on
+ * hover (only when motion is allowed).
+ */
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+  "group/button inline-flex items-center justify-center gap-2 rounded-full font-medium disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[color,background-color,border-color,box-shadow,transform] motion-safe:duration-300 [&_svg]:motion-safe:transition-transform [&_svg]:motion-safe:duration-300 hover:[&_svg]:motion-safe:translate-x-0.5";
 
 /** Classes of each variant. */
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-accent-foreground hover:bg-accent-hover",
+  primary:
+    "bg-accent text-accent-foreground shadow-[0_8px_24px_-12px_var(--color-accent)] hover:bg-accent-hover hover:shadow-[0_12px_32px_-12px_var(--color-accent-glow)]",
   secondary:
-    "border border-control-border bg-background text-foreground hover:bg-surface",
-  ghost: "text-foreground underline-offset-4 hover:underline",
+    "border border-control-border bg-surface/60 text-foreground backdrop-blur hover:border-foreground hover:bg-surface",
+  ghost:
+    "text-foreground underline decoration-transparent decoration-2 underline-offset-8 hover:decoration-accent motion-safe:transition-[text-decoration-color]",
 };
 
 /** Classes of each size. */

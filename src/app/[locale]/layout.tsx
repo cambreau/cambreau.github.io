@@ -4,11 +4,12 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { PointerSpotlight } from "@/components/ui/PointerSpotlight";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { siteUrl } from "@/config/site";
 import { profile } from "@/content/profile";
 import { toOpenGraphLocale } from "@/lib/seo";
-import { geistSans } from "../fonts";
+import { fontVariables } from "../fonts";
 import "../globals.css";
 
 /** `id` of the `<main>` element, target of the skip link. */
@@ -53,7 +54,8 @@ export async function generateMetadata({
 /**
  * Root layout of a locale. Sets `<html lang>` to the page language so screen
  * readers use the right pronunciation, and renders the page skeleton: skip
- * link, header, `<main>` and footer.
+ * link, header, `<main>` and footer, plus the pointer listener of the
+ * spotlight effect.
  *
  * `<main>` has `tabIndex={-1}` so the skip link moves keyboard focus into it.
  *
@@ -68,7 +70,7 @@ export default async function LocaleLayout({
   const dictionary = getDictionary(locale);
 
   return (
-    <html lang={locale} className={geistSans.variable}>
+    <html lang={locale} className={fontVariables}>
       <body className="flex flex-col">
         <SkipLink targetId={MAIN_CONTENT_ID} label={dictionary.skipLink} />
         <Header
@@ -83,7 +85,9 @@ export default async function LocaleLayout({
           dictionary={dictionary}
           siteName={profile.name}
           socialLinks={profile.socialLinks}
+          topTargetId={MAIN_CONTENT_ID}
         />
+        <PointerSpotlight />
       </body>
     </html>
   );

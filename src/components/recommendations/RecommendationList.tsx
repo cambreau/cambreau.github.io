@@ -17,7 +17,10 @@ export type RecommendationListProps = {
   excerpt?: boolean;
 };
 
-/** Responsive grid of recommendation cards, rendered as a list. */
+/**
+ * Responsive grid of recommendation cards, rendered as a list. Each card
+ * rises into view on scroll when the visitor allows motion.
+ */
 export function RecommendationList({
   recommendations,
   ...cardProps
@@ -25,7 +28,7 @@ export function RecommendationList({
   return (
     <ul className="grid gap-6 md:grid-cols-2">
       {recommendations.map((recommendation) => (
-        <li key={recommendation.id}>
+        <li key={recommendation.id} className="reveal">
           <RecommendationCard recommendation={recommendation} {...cardProps} />
         </li>
       ))}

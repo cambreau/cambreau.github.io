@@ -31,6 +31,7 @@ export const en: Dictionary = {
     socialLabel: "Social media",
     copyright: "© {year} {name}",
     builtWith: "Static site built with Next.js and Tailwind CSS.",
+    backToTop: "Back to top",
   },
   home: {
     greeting: "Hi, I'm",
@@ -40,6 +41,14 @@ export const en: Dictionary = {
     featuredCta: "See all projects",
     recommendationsTitle: "What people say about my work",
     recommendationsCta: "See all recommendations",
+    stats: {
+      projects: { one: "Project", other: "Projects" },
+      recommendations: { one: "Recommendation", other: "Recommendations" },
+      technologies: { one: "Technology", other: "Technologies" },
+    },
+    contactTitle: "Have a project in mind? Let's talk.",
+    contactText:
+      "An idea, a role or a collaboration to suggest? Get in touch, I reply quickly.",
   },
   projects: {
     title: "Projects",

@@ -36,12 +36,15 @@ export function SelectField({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className="text-sm font-medium">
+      <label
+        htmlFor={id}
+        className="font-mono text-xs tracking-wider text-muted uppercase"
+      >
         {label}
       </label>
       <select
         id={id}
-        className="min-h-11 rounded-md border border-control-border bg-background px-3 text-foreground"
+        className="min-h-11 rounded-full border border-control-border bg-background px-4 text-foreground hover:border-foreground motion-safe:transition-colors"
         {...props}
       >
         {options.map(({ value, label: optionLabel }) => (

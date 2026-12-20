@@ -37,6 +37,7 @@ export const fr = {
     socialLabel: "Réseaux sociaux",
     copyright: "© {year} {name}",
     builtWith: "Site statique conçu avec Next.js et Tailwind CSS.",
+    backToTop: "Retour en haut de la page",
   },
   home: {
     greeting: "Bonjour, je suis",
@@ -46,6 +47,14 @@ export const fr = {
     featuredCta: "Voir tous les projets",
     recommendationsTitle: "Ce qu'on dit de mon travail",
     recommendationsCta: "Voir toutes les recommandations",
+    stats: {
+      projects: { one: "Projet", other: "Projets" },
+      recommendations: { one: "Recommandation", other: "Recommandations" },
+      technologies: { one: "Technologie", other: "Technologies" },
+    },
+    contactTitle: "Un projet en tête ? Parlons-en.",
+    contactText:
+      "Une idée, un poste ou une collaboration à proposer ? Écrivez-moi, je réponds rapidement.",
   },
   projects: {
     title: "Projets",

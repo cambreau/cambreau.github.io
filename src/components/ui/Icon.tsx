@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 const iconPaths = {
   arrowLeft: ["m12 19-7-7 7-7", "M19 12H5"],
   arrowRight: ["M5 12h14", "m12 5 7 7-7 7"],
+  arrowUp: ["m5 12 7-7 7 7", "M12 19V5"],
+  arrowUpRight: ["M7 7h10v10", "M7 17 17 7"],
   externalLink: [
     "M15 3h6v6",
     "M10 14 21 3",

@@ -269,3 +269,14 @@ export function serializeProjectFilters(filters: ProjectFilters): string {
 export function hasActiveFilters(filters: ProjectFilters): boolean {
   return Object.values(filters).some(Boolean);
 }
+
+/**
+ * Name of the shared view transition that morphs a project title from its
+ * card to the heading of its page. Must be identical on both sides.
+ *
+ * @param slug - Project slug.
+ * @returns A view transition name unique to the project.
+ */
+export function projectTitleTransitionName(slug: string): string {
+  return `project-title-${slug}`;
+}

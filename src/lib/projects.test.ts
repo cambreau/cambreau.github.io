@@ -13,6 +13,7 @@ import {
   parseProjectFilters,
   serializeProjectFilters,
   sortProjects,
+  projectTitleTransitionName,
 } from "./projects";
 
 /** Localized placeholder text for fixtures. */
@@ -211,5 +212,13 @@ describe("getProjectOrganization", () => {
     expect(getProjectOrganization(professional, "fr")).toBe("Acme");
     expect(getProjectOrganization(academic, "en")).toBe("École A — Text");
     expect(getProjectOrganization(personal, "en")).toBeUndefined();
+  });
+});
+
+describe("projectTitleTransitionName", () => {
+  it("builds a name unique to the project", () => {
+    expect(projectTitleTransitionName("recipe-finder")).toBe(
+      "project-title-recipe-finder",
+    );
   });
 });

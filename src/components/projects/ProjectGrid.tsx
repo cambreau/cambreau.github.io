@@ -1,7 +1,16 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { cn } from "@/lib/cn";
+import { staggerStyle } from "@/lib/motion";
 import type { Project } from "@/types/project";
 import { ProjectCard, type ProjectCardHeadingLevel } from "./ProjectCard";
+
+/**
+ * How cards appear: `scroll` rises each card into view as it enters the
+ * viewport; `load` plays a staggered entrance as soon as the cards mount
+ * (e.g. after a filter change).
+ */
+export type ProjectGridEntrance = "scroll" | "load";
 
 /** Props of {@link ProjectGrid}. */
 export type ProjectGridProps = {
@@ -15,11 +24,14 @@ export type ProjectGridProps = {
   presentLabel: string;
   /** Heading level of the card titles (default `h2`). */
   headingLevel?: ProjectCardHeadingLevel;
+  /** Entrance animation of the cards (default `scroll`). */
+  entrance?: ProjectGridEntrance;
 };
 
 /**
  * Responsive grid of project cards, rendered as a list so screen readers
- * announce the number of projects.
+ * announce the number of projects. Entrance animations only run when the
+ * visitor allows motion.
  */
 export function ProjectGrid({
   projects,
@@ -27,17 +39,27 @@ export function ProjectGrid({
   labels,
   presentLabel,
   headingLevel,
+  entrance = "scroll",
 }: ProjectGridProps) {
   return (
     <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project) => (
-        <li key={project.slug}>
+      {projects.map((project, index) => (
+        <li
+          key={project.slug}
+          className={cn(
+            entrance === "scroll"
+              ? "reveal"
+              : "stagger motion-safe:animate-rise",
+          )}
+          style={entrance === "load" ? staggerStyle(index) : undefined}
+        >
           <ProjectCard
             project={project}
             locale={locale}
             labels={labels}
             presentLabel={presentLabel}
             headingLevel={headingLevel}
+            position={index + 1}
           />
         </li>
       ))}

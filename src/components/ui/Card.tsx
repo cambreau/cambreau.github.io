@@ -22,7 +22,7 @@ export function Card({
   return (
     <Element
       className={cn(
-        "flex flex-col rounded-xl border border-border bg-surface p-6",
+        "flex flex-col rounded-2xl border border-border bg-surface p-6",
         className,
       )}
       {...props}

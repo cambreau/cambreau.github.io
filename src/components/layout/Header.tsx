@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { routes } from "@/lib/routes";
 import { Container } from "@/components/ui/Container";
+import { Monogram } from "@/components/ui/Monogram";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { MainNav, type NavItem } from "./MainNav";
 
@@ -17,8 +18,11 @@ export type HeaderProps = {
 };
 
 /**
- * Site banner (`<header>` landmark): owner's name linking to the home page,
- * main navigation and language switcher.
+ * Site banner (`<header>` landmark): owner's monogram and name linking to
+ * the home page, main navigation and language switcher.
+ *
+ * Sticky and translucent (blurred backdrop). Its view transition name keeps
+ * it in place while the page content animates during navigation.
  */
 export function Header({ locale, dictionary, siteName }: HeaderProps) {
   const { nav, languageSwitcher } = dictionary;
@@ -29,12 +33,19 @@ export function Header({ locale, dictionary, siteName }: HeaderProps) {
   ];
 
   return (
-    <header className="border-b border-border">
+    <header
+      className="sticky top-0 z-40 border-b border-border/70 bg-background/75 backdrop-blur-lg"
+      style={{ viewTransitionName: "site-header" }}
+    >
       <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
         <Link
           href={routes.home(locale)}
-          className="inline-flex min-h-11 items-center rounded-md text-lg font-bold"
+          className="group inline-flex min-h-11 items-center gap-3 rounded-full pr-2 font-display text-lg font-medium"
         >
+          <Monogram
+            name={siteName}
+            className="size-9 text-sm motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-12"
+          />
           {siteName}
         </Link>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

@@ -4,6 +4,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { cn } from "@/lib/cn";
 import { pluralize } from "@/lib/i18n";
 import {
   filterProjects,
@@ -19,7 +20,16 @@ import {
 import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
+import { staggerStyle } from "@/lib/motion";
 import { ProjectGrid } from "./ProjectGrid";
+
+/** Decorative dot color of each type filter ("all" uses the accent). */
+const typeDotClasses: Record<ProjectType | "all", string> = {
+  all: "bg-accent",
+  professional: "bg-professional-ink",
+  academic: "bg-academic-ink",
+  personal: "bg-personal-ink",
+};
 
 /** Props of {@link ProjectExplorer}. */
 export type ProjectExplorerProps = {
@@ -95,24 +105,37 @@ export function ProjectExplorer({
       <div
         role="group"
         aria-label={filterLabels.label}
-        className="mb-8 flex flex-col gap-6 rounded-xl border border-border p-4 sm:p-6"
+        className="mb-10 flex flex-col gap-6 rounded-2xl border border-border bg-surface/70 p-4 backdrop-blur stagger motion-safe:animate-rise sm:p-6"
+        style={staggerStyle(2)}
       >
         <fieldset>
-          <legend className="mb-2 text-sm font-medium">
+          <legend className="mb-3 font-mono text-xs tracking-wider text-muted uppercase">
             {filterLabels.typeLegend}
           </legend>
           <div className="flex flex-wrap gap-2">
-            {typeButtons.map(({ type, label }) => (
-              <Button
-                key={type ?? "all"}
-                size="sm"
-                variant={filters.type === type ? "primary" : "secondary"}
-                aria-pressed={filters.type === type}
-                onClick={() => selectType(type)}
-              >
-                {label}
-              </Button>
-            ))}
+            {typeButtons.map(({ type, label }) => {
+              const isPressed = filters.type === type;
+              return (
+                <Button
+                  key={type ?? "all"}
+                  size="sm"
+                  variant={isPressed ? "primary" : "secondary"}
+                  aria-pressed={isPressed}
+                  onClick={() => selectType(type)}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "size-2 rounded-full",
+                      isPressed
+                        ? "bg-accent-foreground"
+                        : typeDotClasses[type ?? "all"],
+                    )}
+                  />
+                  {label}
+                </Button>
+              );
+            })}
           </div>
         </fieldset>
 
@@ -174,7 +197,7 @@ export function ProjectExplorer({
         </div>
       </div>
 
-      <p role="status" className="mb-4 font-medium">
+      <p role="status" className="mb-6 font-mono text-sm text-muted">
         {pluralize(locale, visibleProjects.length, labels.results)}
       </p>
 
@@ -184,6 +207,7 @@ export function ProjectExplorer({
           locale={locale}
           labels={labels}
           presentLabel={presentLabel}
+          entrance="load"
         />
       )}
     </>
