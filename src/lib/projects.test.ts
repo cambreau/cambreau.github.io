@@ -6,6 +6,7 @@ import {
   getCompanies,
   getFeaturedProjects,
   getProjectOrganization,
+  getProjectTypes,
   getSchools,
   getTechnologies,
   hasActiveFilters,
@@ -220,5 +221,23 @@ describe("projectTitleTransitionName", () => {
     expect(projectTitleTransitionName("recipe-finder")).toBe(
       "project-title-recipe-finder",
     );
+  });
+});
+
+describe("getProjectTypes", () => {
+  it("lists present types in the canonical order", () => {
+    expect(getProjectTypes([personal, academic, professional])).toEqual([
+      "professional",
+      "academic",
+      "personal",
+    ]);
+  });
+
+  it("omits types without projects", () => {
+    expect(getProjectTypes([academic, ongoing])).toEqual([
+      "professional",
+      "academic",
+    ]);
+    expect(getProjectTypes([])).toEqual([]);
   });
 });

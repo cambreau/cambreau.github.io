@@ -193,6 +193,18 @@ export function getSchools(projects: readonly Project[]): string[] {
 }
 
 /**
+ * Lists the project types that have at least one project, so filters never
+ * offer a type with no results.
+ *
+ * @param projects Projects to inspect.
+ * @returns Types present in `projects`, in {@link PROJECT_TYPES} order.
+ */
+export function getProjectTypes(projects: readonly Project[]): ProjectType[] {
+  const present = new Set(projects.map((project) => project.type));
+  return PROJECT_TYPES.filter((type) => present.has(type));
+}
+
+/**
  * Lists every technology used across the projects.
  *
  * @param projects Projects to inspect.

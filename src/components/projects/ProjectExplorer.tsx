@@ -9,11 +9,11 @@ import { pluralize } from "@/lib/i18n";
 import {
   filterProjects,
   getCompanies,
+  getProjectTypes,
   getSchools,
   getTechnologies,
   hasActiveFilters,
   parseProjectFilters,
-  PROJECT_TYPES,
   serializeProjectFilters,
   type ProjectFilters,
 } from "@/lib/projects";
@@ -97,7 +97,10 @@ export function ProjectExplorer({
 
   const typeButtons: { type: ProjectType | undefined; label: string }[] = [
     { type: undefined, label: filterLabels.all },
-    ...PROJECT_TYPES.map((type) => ({ type, label: labels.types[type] })),
+    ...getProjectTypes(projects).map((type) => ({
+      type,
+      label: labels.types[type],
+    })),
   ];
 
   return (
