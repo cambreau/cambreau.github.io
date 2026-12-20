@@ -16,19 +16,18 @@ export type RecommendationListProps = {
 };
 
 /**
- * Recommendation cards in a masonry layout (CSS columns), rendered as a
- * list: texts of very different lengths pack without large gaps. Columns
- * fill top to bottom, so the DOM and reading order stay chronological. Each
- * card rises into view on scroll when the visitor allows motion.
+ * Responsive grid of recommendation cards, rendered as a list. Cards share
+ * the same height (long texts scroll inside their card). Each card rises
+ * into view on scroll when the visitor allows motion.
  */
 export function RecommendationList({
   recommendations,
   ...cardProps
 }: RecommendationListProps) {
   return (
-    <ul className="gap-6 md:columns-2">
+    <ul className="grid gap-6 md:grid-cols-2">
       {recommendations.map((recommendation) => (
-        <li key={recommendation.id} className="reveal mb-6 break-inside-avoid">
+        <li key={recommendation.id} className="reveal">
           <RecommendationCard recommendation={recommendation} {...cardProps} />
         </li>
       ))}

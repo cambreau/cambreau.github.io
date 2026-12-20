@@ -69,8 +69,8 @@ const entries: Recommendation[] = [
     },
     company: "Collège de Maisonneuve",
     relation: {
-      fr: "Mentor",
-      en: "Mentor",
+      fr: "Enseignant",
+      en: "Teacher",
     },
     date: "2026-07-17",
     originalLanguage: "fr",

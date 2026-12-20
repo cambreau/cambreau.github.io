@@ -102,6 +102,7 @@ export const en: Dictionary = {
     intro:
       "Recommendations left on my LinkedIn profile by colleagues, managers and teachers.",
     seeAllOnLinkedIn: "See all my recommendations on LinkedIn",
+    textRegionLabel: "Recommendation from {name}",
     authorProfileLabel: "{name}'s LinkedIn profile",
     translatedFrom: {
       fr: "Translated from French",

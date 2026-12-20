@@ -109,6 +109,7 @@ export const fr = {
       "Des recommandations laissées sur mon profil LinkedIn par des collègues, gestionnaires et enseignant·e·s.",
     seeAllOnLinkedIn: "Voir toutes mes recommandations sur LinkedIn",
     authorProfileLabel: "Profil LinkedIn : {name}",
+    textRegionLabel: "Recommandation de {name}",
     translatedFrom: {
       fr: "Traduit du français",
       en: "Traduit de l'anglais",

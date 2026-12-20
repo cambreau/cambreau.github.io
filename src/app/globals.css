@@ -258,6 +258,41 @@
   }
 
   /*
+   * Vertical scroll area with an always-visible scrollbar (petrol thumb on a
+   * tinted track, yellow thumb in dark mode), so visitors can tell the
+   * content scrolls even with overlay scrollbars (macOS). WebKit/Blink use
+   * the pseudo-elements; other engines get the standard properties. The
+   * element must also be keyboard-focusable (`tabindex="0"`) with an
+   * accessible name.
+   */
+  .scroll-area {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .scroll-area::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  .scroll-area::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background-color: var(--color-tint);
+  }
+
+  .scroll-area::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .scroll-area {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-accent) var(--color-tint);
+    }
+  }
+
+  /*
    * Scroll reveal: elements with `.reveal` rise into place as they enter the
    * viewport. Progressive enhancement: browsers without scroll-driven
    * animations, and visitors who reduce motion, see the content directly.

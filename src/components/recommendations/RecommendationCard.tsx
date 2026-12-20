@@ -29,6 +29,11 @@ export type RecommendationCardProps = {
  * ("LinkedIn profile of …") contains the visible name (WCAG 2.5.3). When the
  * text is a translation, a notice says so.
  *
+ * Every card has the same height: the quotation sits in a fixed-height
+ * scroll area (about eleven lines, enough for a typical recommendation)
+ * with an always-visible scrollbar. The area is keyboard-focusable and
+ * named ("Recommendation from …") so keyboard users can scroll it too.
+ *
  * Styled after the résumé: a golden yellow bar on the left edge, a quote
  * mark in a tinted circle, the relationship as a tinted pill and a petrol
  * monogram avatar. A pointer-following glow (`data-spotlight`) is added on
@@ -52,7 +57,7 @@ export function RecommendationCard({
     <Card
       as="figure"
       data-spotlight
-      className="relative gap-5 overflow-hidden pl-8 hover:border-control-border motion-safe:transition-colors sm:p-8 sm:pl-10"
+      className="relative h-full gap-5 overflow-hidden pl-8 hover:border-control-border motion-safe:transition-colors sm:p-8 sm:pl-10"
     >
       <span
         aria-hidden="true"
@@ -64,20 +69,32 @@ export function RecommendationCard({
       >
         <Icon name="quote" className="size-5" />
       </span>
-      <blockquote
-        cite={recommendation.linkedinUrl}
-        className="flex flex-col gap-3 text-base leading-relaxed text-foreground sm:text-lg"
+      <div
+        role="region"
+        aria-label={interpolate(labels.textRegionLabel, {
+          name: recommendation.author,
+        })}
+        // A scrollable region must be reachable with the keyboard (WCAG
+        // 2.1.1): the named region is made focusable on purpose.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={0}
+        className="scroll-area h-[11lh] pr-3 text-base leading-relaxed sm:text-lg"
       >
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </blockquote>
+        <blockquote
+          cite={recommendation.linkedinUrl}
+          className="flex flex-col gap-3 text-foreground"
+        >
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </blockquote>
+      </div>
       {isTranslated(recommendation, locale) && (
         <p className="text-sm text-muted italic">
           {labels.translatedFrom[recommendation.originalLanguage]}
         </p>
       )}
-      <figcaption className="flex items-start gap-4 border-t border-border pt-5 text-sm">
+      <figcaption className="mt-auto flex items-start gap-4 border-t border-border pt-5 text-sm">
         <Monogram name={recommendation.author} className="mt-1 size-11" />
         <div className="flex min-w-0 flex-col gap-1">
           <ExternalLink
