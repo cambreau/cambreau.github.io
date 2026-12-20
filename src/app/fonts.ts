@@ -3,35 +3,32 @@
  *
  * Shared by every root layout so the fonts are declared once. Apply
  * {@link fontVariables} to `<html>` to expose them as CSS variables.
+ *
+ * Lato matches the typography of the résumé, so the site and the PDF read
+ * as one identity.
  */
 
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Lato } from "next/font/google";
 
-/** Body font (sans-serif), exposed as the `--font-geist-sans` CSS variable. */
-export const geistSans = Geist({
-  variable: "--font-geist-sans",
+/**
+ * Body and heading font (humanist sans-serif, same as the résumé), exposed as
+ * the `--font-lato` CSS variable. Lato is not a variable font: only the
+ * listed weights are loaded (regular text, bold, black headings).
+ */
+export const lato = Lato({
+  variable: "--font-lato",
   subsets: ["latin"],
+  weight: ["400", "700", "900"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
-/** Monospaced font for small labels (dates, indexes), exposed as `--font-geist-mono`. */
+/** Monospaced font for small labels (dates, indexes, code motifs), exposed as `--font-geist-mono`. */
 export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
-/** Display serif for headings, with italics, exposed as `--font-fraunces`. */
-export const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
 /** Class names that declare every font variable, to put on `<html>`. */
-export const fontVariables = [
-  geistSans.variable,
-  geistMono.variable,
-  fraunces.variable,
-].join(" ");
+export const fontVariables = [lato.variable, geistMono.variable].join(" ");

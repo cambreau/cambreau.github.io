@@ -20,7 +20,7 @@ export function Monogram({ name, className }: MonogramProps) {
     <span
       aria-hidden="true"
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-135 from-accent to-accent-glow font-display text-base font-semibold text-accent-foreground",
+        "inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-band font-display text-base font-black text-band-foreground ring-2 ring-highlight ring-offset-2 ring-offset-surface",
         className,
       )}
     >

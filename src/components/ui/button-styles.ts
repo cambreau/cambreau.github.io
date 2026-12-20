@@ -5,8 +5,11 @@
 
 import { cn } from "@/lib/cn";
 
-/** Visual variant of a button. */
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+/**
+ * Visual variant of a button. `highlight` (golden yellow) is meant for the
+ * petrol band, where the `primary` color would not stand out.
+ */
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "highlight";
 
 /** Size of a button. Every size keeps a touch target of at least 44 px. */
 export type ButtonSize = "md" | "sm";
@@ -26,16 +29,15 @@ export type ButtonStyleOptions = {
  * hover (only when motion is allowed).
  */
 const baseClasses =
-  "group/button inline-flex items-center justify-center gap-2 rounded-full font-medium disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[color,background-color,border-color,box-shadow,transform] motion-safe:duration-300 [&_svg]:motion-safe:transition-transform [&_svg]:motion-safe:duration-300 hover:[&_svg]:motion-safe:translate-x-0.5";
+  "group/button inline-flex items-center justify-center gap-2 rounded-full font-bold disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[color,background-color,border-color,box-shadow,transform] motion-safe:duration-300 [&_svg]:motion-safe:transition-transform [&_svg]:motion-safe:duration-300 hover:[&_svg]:motion-safe:translate-x-0.5";
 
 /** Classes of each variant. */
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    "bg-accent text-accent-foreground shadow-[0_8px_24px_-12px_var(--color-accent)] hover:bg-accent-hover hover:shadow-[0_12px_32px_-12px_var(--color-accent-glow)]",
-  secondary:
-    "border border-control-border bg-surface/60 text-foreground backdrop-blur hover:border-foreground hover:bg-surface",
+  primary: "bg-accent text-accent-foreground hover:bg-accent-hover",
+  secondary: "border-2 border-accent bg-surface text-accent hover:bg-tint",
+  highlight: "bg-band-highlight text-band-ink hover:bg-highlight",
   ghost:
-    "text-foreground underline decoration-transparent decoration-2 underline-offset-8 hover:decoration-accent motion-safe:transition-[text-decoration-color]",
+    "text-foreground underline decoration-transparent decoration-2 underline-offset-8 hover:decoration-highlight motion-safe:transition-[text-decoration-color]",
 };
 
 /** Classes of each size. */

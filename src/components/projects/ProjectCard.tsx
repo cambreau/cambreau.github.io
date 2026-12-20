@@ -102,7 +102,7 @@ export function ProjectCard({
           )}
         </p>
       </div>
-      <Heading className="font-display text-2xl leading-tight font-medium tracking-tight">
+      <Heading className="font-display text-2xl leading-tight font-black">
         <Link
           href={routes.project(locale, project.slug)}
           className="rounded-sm after:absolute after:inset-0 after:rounded-2xl"
@@ -119,7 +119,7 @@ export function ProjectCard({
         </Link>
       </Heading>
       {organization && (
-        <p className="text-sm font-medium text-accent">{organization}</p>
+        <p className="text-sm font-bold text-accent">{organization}</p>
       )}
       <p className="text-muted">{localize(project.summary, locale)}</p>
       <ul

@@ -146,7 +146,7 @@ export default async function ProjectPage({
             />
             <h1
               id="project-title"
-              className="font-display text-4xl font-medium tracking-tight text-balance sm:text-6xl"
+              className="font-display text-4xl font-black tracking-wide text-balance text-accent uppercase sm:text-5xl"
             >
               <ViewTransition
                 name={projectTitleTransitionName(project.slug)}
@@ -175,7 +175,7 @@ export default async function ProjectPage({
                 <dt className="font-mono text-xs tracking-wider text-muted uppercase">
                   {term}
                 </dt>
-                <dd className="mt-1 font-medium">{value}</dd>
+                <dd className="mt-1 font-bold">{value}</dd>
               </div>
             ))}
             <div className="sm:col-span-2">
@@ -208,7 +208,7 @@ export default async function ProjectPage({
             <section aria-labelledby="project-video" className="reveal mt-10">
               <h2
                 id="project-video"
-                className="font-display text-2xl font-medium"
+                className="font-display text-2xl font-bold"
               >
                 {detail.video}
               </h2>
@@ -232,7 +232,7 @@ export default async function ProjectPage({
             <section aria-labelledby="project-links" className="mt-10">
               <h2
                 id="project-links"
-                className="font-display text-2xl font-medium"
+                className="font-display text-2xl font-bold"
               >
                 {detail.links}
               </h2>

@@ -43,7 +43,7 @@ export function MainNav({ items, label, className }: MainNavProps) {
                 href={href}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-muted hover:bg-surface hover:text-foreground motion-safe:transition-colors",
+                  "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-bold text-muted hover:bg-surface hover:text-foreground motion-safe:transition-colors",
                   isCurrent &&
                     "bg-foreground text-background hover:bg-foreground hover:text-background",
                 )}

@@ -40,7 +40,7 @@ export function Header({ locale, dictionary, siteName }: HeaderProps) {
       <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
         <Link
           href={routes.home(locale)}
-          className="group inline-flex min-h-11 items-center gap-3 rounded-full pr-2 font-display text-lg font-medium"
+          className="group inline-flex min-h-11 items-center gap-3 rounded-full pr-2 font-display text-lg font-bold"
         >
           <Monogram
             name={siteName}

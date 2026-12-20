@@ -13,22 +13,22 @@ export type RecommendationListProps = {
   labels: Dictionary["recommendations"];
   /** Translated new tab hint (`dictionary.common.externalLinkHint`). */
   newTabHint: string;
-  /** Show only the first paragraph of each recommendation. */
-  excerpt?: boolean;
 };
 
 /**
- * Responsive grid of recommendation cards, rendered as a list. Each card
- * rises into view on scroll when the visitor allows motion.
+ * Recommendation cards in a masonry layout (CSS columns), rendered as a
+ * list: texts of very different lengths pack without large gaps. Columns
+ * fill top to bottom, so the DOM and reading order stay chronological. Each
+ * card rises into view on scroll when the visitor allows motion.
  */
 export function RecommendationList({
   recommendations,
   ...cardProps
 }: RecommendationListProps) {
   return (
-    <ul className="grid gap-6 md:grid-cols-2">
+    <ul className="gap-6 md:columns-2">
       {recommendations.map((recommendation) => (
-        <li key={recommendation.id} className="reveal">
+        <li key={recommendation.id} className="reveal mb-6 break-inside-avoid">
           <RecommendationCard recommendation={recommendation} {...cardProps} />
         </li>
       ))}

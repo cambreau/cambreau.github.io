@@ -32,22 +32,21 @@ export function HeroStats({
   className,
 }: HeroStatsProps) {
   return (
-    <dl
-      className={cn(
-        "grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3",
-        className,
-      )}
-    >
+    <dl className={cn("grid grid-cols-1 gap-3 sm:grid-cols-3", className)}>
       {stats.map((stat, index) => (
         <div
           key={stat.id}
-          className="flex flex-col-reverse gap-1 bg-surface/80 px-6 py-5 backdrop-blur stagger motion-safe:animate-rise"
+          className="flex flex-col-reverse gap-1 rounded-2xl border border-border bg-surface px-6 py-5 stagger motion-safe:animate-rise"
           style={staggerStyle(startPosition + index)}
         >
-          <dt className="font-mono text-xs tracking-wider text-muted uppercase">
+          <dt className="text-xs font-bold tracking-widest text-muted uppercase">
             {stat.label}
           </dt>
-          <dd className="font-display text-4xl font-medium text-foreground tabular-nums">
+          <dd className="flex items-center gap-3 font-display text-4xl font-black text-accent tabular-nums">
+            <span
+              aria-hidden="true"
+              className="size-2.5 rounded-sm bg-highlight"
+            />
             {stat.value}
           </dd>
         </div>

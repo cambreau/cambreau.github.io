@@ -50,7 +50,7 @@ function LanguageSwitcherNav({
               lang={locale}
               hrefLang={locale}
               aria-label={localeSwitchLabels[locale]}
-              className="inline-flex min-h-11 items-center rounded-full border border-control-border px-4 font-mono text-xs font-medium tracking-wider uppercase hover:border-accent hover:text-accent motion-safe:transition-colors"
+              className="inline-flex min-h-11 items-center rounded-full border border-control-border px-4 font-mono text-xs font-bold tracking-wider uppercase hover:border-accent hover:text-accent motion-safe:transition-colors"
             >
               {localeNames[locale]}
             </Link>

@@ -2,16 +2,19 @@
  * Global styles: Tailwind import, design tokens, base element styles and
  * motion.
  *
- * Visual identity: cool "mist and deep sea" palette with a teal accent and
- * a cyan glow, a display serif for headings (Fraunces) and a monospaced font
- * for small labels (Geist Mono).
+ * Visual identity, aligned with the résumé: a deep petrol blue (`accent`)
+ * for structure and links, a golden yellow (`highlight`) used sparingly for
+ * markers (heading bars, brackets, bullets), pale blue-gray tints for chips
+ * and panels, and Lato for text and headings (Geist Mono for small labels).
+ * The `band-*` tokens style the petrol header card, as on the résumé
+ * (`band-ink` is the dark text used on `band-highlight`).
  *
  * Colors are semantic tokens (background, foreground, accent…) defined for
  * light and dark schemes. Every text/background pair meets WCAG AA contrast
  * (4.5:1 for text). `border` is decorative (cards); interactive controls
  * use `control-border`, which keeps a 3:1 contrast with the background.
- * `accent-glow` and the `*-ink` colors are decorative only (glows, card
- * stripes), never text.
+ * `highlight` (outside the band) and the `*-ink` colors are decorative only
+ * (bars, stripes, bullets), never text: yellow on white is far below AA.
  *
  * Motion: every animation is opt-in through
  * `prefers-reduced-motion: no-preference` (or Tailwind's `motion-safe:`),
@@ -24,17 +27,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef4f3;
-  --surface: #fafdfc;
-  --foreground: #0f1b1d;
-  --muted: #4a5b5e;
-  --border: #d3e0de;
-  --control-border: #6b7f82;
-  --accent: #0f766e;
-  --accent-hover: #115e59;
+  --background: #f6fafb;
+  --surface: #fff;
+  --foreground: #1b1f23;
+  --muted: #56616a;
+  --border: #d3dde1;
+  --control-border: #6b7a82;
+  --accent: #17566a;
+  --accent-hover: #10404f;
   --accent-foreground: #fff;
-  --accent-glow: #0891b2;
-  --focus: #0f766e;
+  --highlight: #f2b632;
+  --tint: #e6f2f5;
+  --tint-foreground: #17566a;
+  --band: #17566a;
+  --band-foreground: #fff;
+  --band-muted: #d1dde1;
+  --band-highlight: #ffd166;
+  --band-ink: #10181d;
+  --focus: #17566a;
   --professional-bg: #dbe7fb;
   --professional-fg: #1e3a8a;
   --professional-ink: #2563eb;
@@ -44,22 +54,28 @@
   --personal-bg: #d8f0df;
   --personal-fg: #14532d;
   --personal-ink: #16a34a;
-  --grain-opacity: 0.05;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a1214;
-    --surface: #111c1f;
-    --foreground: #e6f0ef;
-    --muted: #9db1b2;
-    --border: #22343a;
-    --control-border: #7a9295;
-    --accent: #5eead4;
-    --accent-hover: #99f6e4;
-    --accent-foreground: #042f2e;
-    --accent-glow: #22d3ee;
-    --focus: #5eead4;
+    --background: #0e1b21;
+    --surface: #142830;
+    --foreground: #e8f0f2;
+    --muted: #a3b4bb;
+    --border: #23404b;
+    --control-border: #6f8790;
+    --accent: #f2b632;
+    --accent-hover: #ffd166;
+    --accent-foreground: #10181d;
+    --highlight: #f2b632;
+    --tint: #123a47;
+    --tint-foreground: #bfe3ee;
+    --band: #17566a;
+    --band-foreground: #fff;
+    --band-muted: #d1dde1;
+    --band-highlight: #ffd166;
+    --band-ink: #10181d;
+    --focus: #f2b632;
     --professional-bg: #172554;
     --professional-fg: #bfdbfe;
     --professional-ink: #60a5fa;
@@ -69,7 +85,6 @@
     --personal-bg: #052e16;
     --personal-fg: #bbf7d0;
     --personal-ink: #4ade80;
-    --grain-opacity: 0.06;
   }
 }
 
@@ -83,7 +98,14 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
-  --color-accent-glow: var(--accent-glow);
+  --color-highlight: var(--highlight);
+  --color-tint: var(--tint);
+  --color-tint-foreground: var(--tint-foreground);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-muted: var(--band-muted);
+  --color-band-highlight: var(--band-highlight);
+  --color-band-ink: var(--band-ink);
   --color-focus: var(--focus);
   --color-professional-bg: var(--professional-bg);
   --color-professional-fg: var(--professional-fg);
@@ -94,9 +116,9 @@
   --color-personal-bg: var(--personal-bg);
   --color-personal-fg: var(--personal-fg);
   --color-personal-ink: var(--personal-ink);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-fraunces), ui-serif, georgia, serif;
+  --font-display: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* One-shot entrance animations, used as `motion-safe:animate-*`. */
@@ -137,6 +159,18 @@
   animation-delay: calc(var(--stagger, 0) * 90ms);
 }
 
+/*
+ * Dotted grid used as a backdrop on the petrol band, like the résumé header.
+ * Decorative: the dots stay faint so text contrast is unaffected.
+ */
+@utility dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, currentcolor 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+}
+
 @layer base {
   html {
     color-scheme: light dark;
@@ -156,17 +190,6 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     line-height: 1.6;
-  }
-
-  /* Paper grain over the whole page: decorative, never intercepts clicks. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    opacity: var(--grain-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -223,7 +246,7 @@
     background: radial-gradient(
       var(--spotlight-size, 22rem) circle at var(--spotlight-x, 50%)
         var(--spotlight-y, 0%),
-      color-mix(in oklab, var(--color-accent) 16%, transparent),
+      color-mix(in oklab, var(--color-highlight) 14%, transparent),
       transparent 70%
     );
     transition: opacity 0.4s ease;

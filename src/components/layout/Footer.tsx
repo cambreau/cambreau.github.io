@@ -39,10 +39,10 @@ export function Footer({
         <div className="flex flex-wrap items-end justify-between gap-8">
           <p
             aria-hidden="true"
-            className="font-display text-4xl font-medium tracking-tight sm:text-6xl"
+            className="font-display text-4xl font-black tracking-wide uppercase sm:text-5xl"
           >
             {siteName}
-            <span className="text-accent">.</span>
+            <span className="text-highlight">.</span>
           </p>
           <nav aria-label={footer.socialLabel}>
             <ul className="flex flex-wrap gap-2">
@@ -51,7 +51,7 @@ export function Footer({
                   <ExternalLink
                     href={url}
                     newTabHint={common.externalLinkHint}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-control-border px-4 text-sm font-medium hover:border-accent hover:text-accent motion-safe:transition-colors"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-control-border px-4 text-sm font-bold hover:border-accent hover:text-accent motion-safe:transition-colors"
                   >
                     {label}
                   </ExternalLink>
