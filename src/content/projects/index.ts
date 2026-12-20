@@ -7,13 +7,19 @@
  */
 
 import { sortProjects } from "@/lib/projects";
+import { collecteMaisonneuve } from "./collecte-maisonneuve";
 import { deeplTranslationTool } from "./deepl-translation-tool";
 import { qampus } from "./qampus";
-import { schoolCapstone } from "./school-capstone";
+import { secondRoundOfGames } from "./second-round-of-games";
+import { stampee } from "./stampee";
+import { vino } from "./vino";
 
 /** Every project, sorted from most recent to oldest. */
 export const projects = sortProjects([
   qampus,
   deeplTranslationTool,
-  schoolCapstone,
+  vino,
+  collecteMaisonneuve,
+  secondRoundOfGames,
+  stampee,
 ]);
