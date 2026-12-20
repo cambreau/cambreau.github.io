@@ -78,6 +78,9 @@ export const en: Dictionary = {
     },
     card: {
       technologiesLabel: "Technologies used",
+      demo: "Demo",
+      demoLabel: "Watch the demo video: {title}",
+      closeDemo: "Close the video",
     },
     detail: {
       back: "Back to projects",

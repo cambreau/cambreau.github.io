@@ -4,7 +4,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/cn";
 import { formatDateRange } from "@/lib/format";
-import { localize } from "@/lib/i18n";
+import { interpolate, localize } from "@/lib/i18n";
 import {
   getProjectOrganization,
   projectTitleTransitionName,
@@ -17,6 +17,7 @@ import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { pillStyles } from "@/components/ui/text-styles";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
+import { ProjectVideoDialog } from "./ProjectVideoDialog";
 
 /** Heading level of a card title. */
 export type ProjectCardHeadingLevel = "h2" | "h3";
@@ -57,7 +58,11 @@ const stripeClasses: Record<ProjectType, string> = {
  * hover or keyboard focus, and a title that morphs into the project page
  * heading during navigation (shared view transition).
  *
- * Has no client-only code: usable from Server and Client Components.
+ * When the project has a demo video, a "Demo" button opens it in a modal
+ * window ({@link ProjectVideoDialog}) without leaving the list.
+ *
+ * Usable from Server and Client Components (the video window is its own
+ * Client Component).
  */
 export function ProjectCard({
   project,
@@ -68,6 +73,7 @@ export function ProjectCard({
   position,
 }: ProjectCardProps) {
   const organization = getProjectOrganization(project, locale);
+  const title = localize(project.title, locale);
 
   return (
     <Card
@@ -93,11 +99,27 @@ export function ProjectCard({
             </>
           )}
         </span>
-        <span
-          aria-hidden="true"
-          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-500 motion-safe:group-hover:rotate-45"
-        >
-          <Icon name="arrowUpRight" />
+        <span className="flex items-center gap-2">
+          {project.video && (
+            <ProjectVideoDialog
+              video={project.video}
+              title={title}
+              locale={locale}
+              labels={{
+                trigger: labels.card.demo,
+                triggerLabel: interpolate(labels.card.demoLabel, { title }),
+                close: labels.card.closeDemo,
+                fallback: labels.detail.videoFallback,
+                download: labels.detail.videoDownload,
+              }}
+            />
+          )}
+          <span
+            aria-hidden="true"
+            className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-500 motion-safe:group-hover:rotate-45"
+          >
+            <Icon name="arrowUpRight" />
+          </span>
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -121,9 +143,7 @@ export function ProjectCard({
             share="morph"
             default="none"
           >
-            <span className="inline-block">
-              {localize(project.title, locale)}
-            </span>
+            <span className="inline-block">{title}</span>
           </ViewTransition>
         </Link>
       </Heading>

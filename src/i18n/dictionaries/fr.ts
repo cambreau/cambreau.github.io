@@ -84,6 +84,9 @@ export const fr = {
     },
     card: {
       technologiesLabel: "Technologies utilisées",
+      demo: "Démo",
+      demoLabel: "Voir la démo vidéo : {title}",
+      closeDemo: "Fermer la vidéo",
     },
     detail: {
       back: "Retour aux projets",
