@@ -97,6 +97,10 @@ export const fr = {
       demo: "Voir le site",
       repository: "Code source",
       caseStudy: "Étude de cas",
+      video: "Démonstration vidéo",
+      videoFallback:
+        "Votre navigateur ne peut pas lire cette vidéo. Vous pouvez la télécharger :",
+      videoDownload: "télécharger la vidéo",
     },
   },
   recommendations: {

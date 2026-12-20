@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
+import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
 import { Badge } from "@/components/ui/Badge";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { Container } from "@/components/ui/Container";
@@ -71,7 +72,7 @@ export async function generateMetadata({
 
 /**
  * Project details: context (company or school), period, technologies,
- * description, illustration and external links.
+ * illustration, demo video, description and external links.
  *
  * The title shares a view transition name with the title of its card, so it
  * morphs from the grid into place when the page opens.
@@ -201,6 +202,24 @@ export default async function ProjectPage({
               height={project.image.height}
               className="reveal mt-10 h-auto w-full rounded-2xl border border-border"
             />
+          )}
+
+          {project.video && (
+            <section aria-labelledby="project-video" className="reveal mt-10">
+              <h2
+                id="project-video"
+                className="font-display text-2xl font-medium"
+              >
+                {detail.video}
+              </h2>
+              <ProjectVideoPlayer
+                video={project.video}
+                locale={locale}
+                fallbackText={detail.videoFallback}
+                downloadLabel={detail.videoDownload}
+                className="mt-4"
+              />
+            </section>
           )}
 
           <div className="reveal mt-10 flex max-w-prose flex-col gap-5 text-lg leading-relaxed">

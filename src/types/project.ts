@@ -20,6 +20,28 @@ export type ProjectImage = {
   height: number;
 };
 
+/** Demo video of a project, played on its detail page. */
+export type ProjectVideo = {
+  /** Path from `public/` (e.g. `/videos/my-project.mp4`). MP4 (H.264) plays everywhere. */
+  src: string;
+  /** MIME type of the file (default `video/mp4`). */
+  type?: string;
+  /** Translated title of the video, announced by screen readers. */
+  title: Localized<string>;
+  /** Optional still image shown before playback, path from `public/`. */
+  poster?: string;
+  /**
+   * Captions per locale, as WebVTT paths from `public/`. Required when the
+   * video has narration (WCAG 1.2.2); omit them only for a silent demo,
+   * which is then played muted.
+   */
+  captions?: Partial<Localized<string>>;
+  /** Intrinsic width in pixels (reserves space, prevents layout shifts). */
+  width: number;
+  /** Intrinsic height in pixels. */
+  height: number;
+};
+
 /** Optional external links of a project. */
 export type ProjectLinks = {
   /** Live site or demo. */
@@ -48,6 +70,8 @@ type ProjectBase = {
   endDate?: string;
   /** Illustration. */
   image?: ProjectImage;
+  /** Demo video. */
+  video?: ProjectVideo;
   /** External links. */
   links?: ProjectLinks;
   /** Highlighted on the home page. */

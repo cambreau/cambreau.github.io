@@ -48,6 +48,12 @@ export const qampus: Project = {
   ],
   // TODO: confirm the start month.
   startDate: "2026-02",
-  // TODO: add the demo URL: links: { demo: "https://…" }.
+  // TODO: add the demo video once the file is in public/videos/:
+  // video: {
+  //   src: "/videos/<slug>.mp4",
+  //   title: { fr: "…", en: "…" },
+  //   width: 1920,
+  //   height: 1080,
+  // },
   featured: true,
 };

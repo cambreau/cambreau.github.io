@@ -31,6 +31,12 @@ export const deeplTranslationTool: Project = {
   },
   technologies: ["Directus", "DeepL API", "TypeScript"],
   startDate: "2026-10",
-  // TODO: add the demo URL: links: { demo: "https://…" }.
+  // TODO: add the demo video once the file is in public/videos/:
+  // video: {
+  //   src: "/videos/<slug>.mp4",
+  //   title: { fr: "…", en: "…" },
+  //   width: 1920,
+  //   height: 1080,
+  // },
   featured: true,
 };

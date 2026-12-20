@@ -91,6 +91,10 @@ export const en: Dictionary = {
       demo: "Visit the site",
       repository: "Source code",
       caseStudy: "Case study",
+      video: "Video demo",
+      videoFallback:
+        "Your browser cannot play this video. You can download it:",
+      videoDownload: "download the video",
     },
   },
   recommendations: {
