@@ -28,5 +28,15 @@ export const secondRoundOfGames: Project = {
   technologies: ["React", "Vite", "JavaScript", "Node.js", "CSS"],
   startDate: "2025-09",
   endDate: "2025-10",
+  video: {
+    src: "/videos/un-second-tour-de-jeux.mp4",
+    title: {
+      fr: "Démo d'Un Second Tour De Jeux : catalogue, filtres par catégorie et panier",
+      en: "Un Second Tour De Jeux demo: catalogue, category filters and cart",
+    },
+    poster: "/videos/un-second-tour-de-jeux.jpg",
+    width: 1440,
+    height: 900,
+  },
   links: { repository: "https://github.com/cambreau/UnSecondTourDeJeux" },
 };
