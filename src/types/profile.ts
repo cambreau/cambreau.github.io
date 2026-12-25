@@ -25,6 +25,8 @@ export type Profile = {
   role: Localized<string>;
   /** Short introduction paragraph for the home page. */
   intro: Localized<string>;
+  /** Paragraphs of the "About me" section on the home page, in display order. */
+  about: Localized<string[]>;
   /** Contact email; when omitted, the contact button links to LinkedIn. */
   email?: string;
   /** LinkedIn profile URL. */

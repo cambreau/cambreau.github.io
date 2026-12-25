@@ -45,7 +45,7 @@ export async function generateMetadata({
 
 /**
  * Home page: petrol hero card (styled after the résumé header) with key
- * figures, the projects with a demo video, the latest recommendations (with a "See more"
+ * figures, an "About me" section, the projects with a demo video, the latest recommendations (with a "See more"
  * link only when some are not shown) and a contact band.
  *
  * @param props.params Route params containing the locale.
@@ -148,6 +148,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           <HeroStats stats={stats} startPosition={5} className="mt-6" />
         </Container>
       </section>
+
+      <Section headingId="about" title={home.aboutTitle}>
+        <div className="reveal max-w-3xl space-y-4 text-lg text-muted">
+          {localize(profile.about, locale).map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </Section>
 
       {featuredProjects.length > 0 && (
         <Section

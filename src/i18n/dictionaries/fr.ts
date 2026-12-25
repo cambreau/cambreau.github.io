@@ -43,6 +43,7 @@ export const fr = {
     greeting: "Bonjour, je suis",
     contactCta: "Me contacter",
     projectsCta: "Voir mes projets",
+    aboutTitle: "À propos",
     featuredTitle: "Projets en vedette",
     featuredCta: "Voir tous les projets",
     recommendationsTitle: "Ce qu'on dit de mon travail",

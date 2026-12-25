@@ -37,6 +37,7 @@ export const en: Dictionary = {
     greeting: "Hi, I'm",
     contactCta: "Get in touch",
     projectsCta: "See my projects",
+    aboutTitle: "About me",
     featuredTitle: "Featured projects",
     featuredCta: "See all projects",
     recommendationsTitle: "What people say about my work",
