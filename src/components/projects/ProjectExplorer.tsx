@@ -20,15 +20,14 @@ import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
 import { riseIn } from "@/lib/motion";
+import { projectTypeInkClasses } from "./project-type-styles";
 import { ProjectGrid } from "./ProjectGrid";
 import { ResultCount } from "./ResultCount";
 
 /** Decorative dot color of each type filter ("all" uses the accent). */
 const typeDotClasses: Record<ProjectType | "all", string> = {
   all: "bg-accent",
-  professional: "bg-professional-ink",
-  academic: "bg-academic-ink",
-  personal: "bg-personal-ink",
+  ...projectTypeInkClasses,
 };
 
 /** Props of {@link ProjectExplorer}. */

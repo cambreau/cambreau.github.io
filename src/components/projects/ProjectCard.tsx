@@ -7,10 +7,11 @@ import { interpolate, localize } from "@/lib/i18n";
 import { getProjectOrganization } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { formatIndex } from "@/lib/text";
-import type { Project, ProjectType } from "@/types/project";
+import type { Project } from "@/types/project";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
+import { projectTypeInkClasses } from "./project-type-styles";
 import { ProjectTitleTransition } from "./ProjectTitleTransition";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
 import { ProjectVideoDialog } from "./ProjectVideoDialog";
@@ -35,13 +36,6 @@ export type ProjectCardProps = {
   position?: number;
   /** Show the project summary paragraph (default `true`); hidden on compact lists such as the home page. */
   showSummary?: boolean;
-};
-
-/** Decorative stripe color of each project type. */
-const stripeClasses: Record<ProjectType, string> = {
-  professional: "bg-professional-ink",
-  academic: "bg-academic-ink",
-  personal: "bg-personal-ink",
 };
 
 /**
@@ -88,7 +82,7 @@ export function ProjectCard({
         aria-hidden="true"
         className={cn(
           "absolute inset-y-0 left-0 w-1.5 origin-top scale-y-[0.3] motion-safe:transition-transform motion-safe:duration-card motion-safe:group-hover:scale-y-100",
-          stripeClasses[project.type],
+          projectTypeInkClasses[project.type],
         )}
       />
       {project.video && (
