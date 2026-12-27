@@ -7,6 +7,7 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
 import { Badge } from "@/components/ui/Badge";
+import { Band } from "@/components/ui/Band";
 import { Container } from "@/components/ui/Container";
 import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { Heading } from "@/components/ui/Heading";
@@ -138,11 +139,11 @@ export default async function ProjectPage({
         </Link>
 
         <article aria-labelledby="project-title" className="mt-6">
-          <header className="relative isolate flex flex-col gap-4 overflow-hidden rounded-band bg-band p-6 text-band-foreground sm:p-10">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_100%_0%,black,transparent_60%)] text-band-foreground/60"
-            />
+          <Band
+            as="header"
+            gridClassName="[mask-image:radial-gradient(circle_at_100%_0%,black,transparent_60%)] text-band-foreground/60"
+            className="flex flex-col gap-4 p-6 sm:p-10"
+          >
             <span
               aria-hidden="true"
               className="absolute inset-y-8 left-0 w-1.5 rounded-r-full bg-band-highlight"
@@ -169,7 +170,7 @@ export default async function ProjectPage({
             >
               {localize(project.summary, locale)}
             </p>
-          </header>
+          </Band>
 
           <dl
             className="mt-6 grid gap-6 rounded-card accent-bar bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"

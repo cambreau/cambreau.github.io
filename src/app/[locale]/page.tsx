@@ -5,6 +5,7 @@ import { ContactLink } from "@/components/layout/ContactLink";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { RecommendationList } from "@/components/recommendations/RecommendationList";
+import { Band } from "@/components/ui/Band";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Heading } from "@/components/ui/Heading";
@@ -83,14 +84,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <PageTransition>
       <section aria-labelledby={HERO_HEADING_ID} className="pt-8 sm:pt-12">
         <Container>
-          <div
-            data-spotlight
-            className="relative overflow-hidden rounded-band bg-band px-6 py-14 text-band-foreground [--spotlight-size:36rem] [--spotlight-strength:6%] motion-safe:animate-wipe sm:px-12 sm:py-20"
+          <Band
+            spotlight
+            gridClassName="left-auto w-2/3 [mask-image:linear-gradient(to_left,black,transparent)]"
+            className="px-6 py-14 [--spotlight-size:36rem] [--spotlight-strength:6%] motion-safe:animate-wipe sm:px-12 sm:py-20"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-2/3 dot-grid [mask-image:linear-gradient(to_left,black,transparent)] text-band-foreground"
-            />
             <p
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 right-6 -z-10 hidden -translate-y-1/2 font-mono text-[11rem] leading-none font-bold tracking-tighter text-band-highlight/90 select-none lg:block"
@@ -145,7 +143,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 {home.contactCta}
               </ContactLink>
             </div>
-          </div>
+          </Band>
 
           <HeroStats stats={stats} startPosition={5} className="mt-6" />
         </Container>
@@ -208,14 +206,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section aria-labelledby={CONTACT_HEADING_ID} className="py-16 sm:py-20">
         <Container>
-          <div
-            data-spotlight
-            className="reveal relative overflow-hidden rounded-band bg-band px-6 py-14 text-center text-band-foreground [--spotlight-strength:6%] sm:px-12"
+          <Band
+            spotlight
+            gridClassName="[mask-image:radial-gradient(circle_at_center,transparent_30%,black)]"
+            className="reveal px-6 py-14 text-center [--spotlight-strength:6%] sm:px-12"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_center,transparent_30%,black)] text-band-foreground"
-            />
             <Heading id={CONTACT_HEADING_ID} className="mx-auto max-w-2xl">
               {home.contactTitle}
             </Heading>
@@ -237,7 +232,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               newTabHint={common.externalLinkHint}
               className="mt-6"
             />
-          </div>
+          </Band>
         </Container>
       </section>
     </PageTransition>
