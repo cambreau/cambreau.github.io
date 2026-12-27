@@ -113,7 +113,7 @@ export function ProjectCard({
         </span>
         <span
           aria-hidden="true"
-          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-card motion-safe:group-hover:rotate-45"
+          className="icon-circle size-9 group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-card motion-safe:group-hover:rotate-45"
         >
           <Icon name="arrowUpRight" />
         </span>

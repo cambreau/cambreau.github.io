@@ -55,7 +55,7 @@ Déploiement : GitHub Pages (https://cambreau.github.io) via
      `src/lib/cn.ts`.
    - Avant d'écrire une nouvelle combinaison de classes, utiliser les éléments
      de `src/app/styles/elements.css` (`heading`, `eyebrow`, `pill`,
-     `surface`, `accent-bar`, `band`) ou les composants `Heading`, `Card`,
+     `icon-circle`, `surface`, `accent-bar`, `band`) ou les composants `Heading`, `Card`,
      `Band`.
    - Animation d'entrée échelonnée : `riseIn(position, classes)`
      (`src/lib/motion.ts`), jamais `stagger` à la main.
