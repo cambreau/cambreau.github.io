@@ -1,15 +1,15 @@
 # Portfolio
 
-**En ligne : https://cambreau.github.io**
+**Live: https://cambreau.github.io**
 
-Portfolio bilingue (français / anglais) présentant des projets professionnels,
-académiques et personnels, ainsi que des recommandations LinkedIn.
+Bilingual portfolio (French / English) showcasing professional, academic and
+personal projects, along with LinkedIn recommendations.
 
-- **Stack** : Next.js (App Router, export statique) · React · TypeScript · Tailwind CSS v4
-- **Sans backend** : le build produit un site HTML statique dans `out/`
-- **Accessible** : HTML sémantique, `aria-*` traduits, navigation clavier, lint a11y strict
+- **Stack**: Next.js (App Router, static export) · React · TypeScript · Tailwind CSS v4
+- **No backend**: the build outputs a static HTML site to `out/`
+- **Accessible**: semantic HTML, translated `aria-*`, keyboard navigation, strict a11y linting
 
-## Démarrer
+## Getting started
 
 ```bash
 npm install
@@ -18,26 +18,26 @@ npm run dev        # http://localhost:3000
 
 ## Scripts
 
-| Script              | Description                                                     |
-| ------------------- | --------------------------------------------------------------- |
-| `npm run dev`       | Serveur de développement                                        |
-| `npm run build`     | Export statique dans `out/`                                     |
-| `npm run preview`   | Sert le dossier `out/` localement                               |
-| `npm run typecheck` | Génère les types de routes et vérifie TypeScript                |
-| `npm run lint`      | ESLint (jsx-a11y strict), Stylelint, contrôle anti-`!important` |
-| `npm run format`    | Formate le code avec Prettier (tri des classes Tailwind)        |
-| `npm test`          | Tests unitaires (Vitest)                                        |
-| `npm run check`     | Toutes les vérifications + build                                |
+| Script              | Description                                             |
+| ------------------- | ------------------------------------------------------- |
+| `npm run dev`       | Development server                                      |
+| `npm run build`     | Static export to `out/`                                 |
+| `npm run preview`   | Serves the `out/` folder locally                        |
+| `npm run typecheck` | Generates the route types and checks TypeScript         |
+| `npm run lint`      | ESLint (strict jsx-a11y), Stylelint, `!important` check |
+| `npm run format`    | Formats the code with Prettier (sorts Tailwind classes) |
+| `npm test`          | Unit tests (Vitest)                                     |
+| `npm run check`     | All checks + build                                      |
 
-## Déploiement
+## Deployment
 
-Chaque push sur `main` lance le workflow
-[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) : il exécute
-`npm run check` (avec `NEXT_PUBLIC_SITE_URL=https://cambreau.github.io`) puis
-publie le dossier `out/` sur GitHub Pages. Si une vérification échoue, rien
-n'est publié.
+Every push to `main` runs the
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml) workflow: it
+runs `npm run check` (with `NEXT_PUBLIC_SITE_URL=https://cambreau.github.io`),
+then publishes the `out/` folder to GitHub Pages. If a check fails, nothing is
+published.
 
-## Ajouter du contenu
+## Adding content
 
-Voir la section « Ajouter du contenu » de [`CLAUDE.md`](./CLAUDE.md), qui
-décrit aussi les conventions du projet.
+See the "Adding content" section of [`CLAUDE.md`](./CLAUDE.md), which also
+describes the project conventions.
