@@ -23,6 +23,35 @@ describe("findImportantUsages", () => {
     expect(usages.map((usage) => usage.match)).toEqual(["bg-red-500!"]);
   });
 
+  it.each([
+    "[&_svg]:!mt-0",
+    "[&[open]]:mt-0!",
+    "group-hover/select:!mt-0",
+    "data-[open]:mt-0!",
+    "md:hover:!-mt-2",
+    "w-[calc(100%-2rem)]!",
+    "!hidden",
+    "md:flex!",
+  ])("detects %s", (token) => {
+    const usages = findImportantUsages(`cn("p-2 ${token}")`, ".ts");
+    expect(usages.map((usage) => usage.match)).toEqual([token]);
+  });
+
+  it("reports the line of a class inside a multi-line template", () => {
+    const source = "const a = `\n  p-2\n  !mt-0 ${b} flex!\n`;";
+    expect(findImportantUsages(source, ".ts")).toEqual([
+      { line: 3, match: "!mt-0", kind: "tailwind" },
+      { line: 3, match: "flex!", kind: "tailwind" },
+    ]);
+  });
+
+  it("detects a class in a string nested in a template", () => {
+    const source = 'const a = `p-2 ${cn("!mt-0")}`;';
+    expect(
+      findImportantUsages(source, ".ts").map((usage) => usage.match),
+    ).toEqual(["!mt-0"]);
+  });
+
   it("ignores logical negation and prose punctuation", () => {
     const source = [
       `if (!isActive) return;`,

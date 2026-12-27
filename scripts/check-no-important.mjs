@@ -18,6 +18,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import ts from "typescript";
 
 /** File extensions that are scanned. */
 const SCANNED_EXTENSIONS = new Set([
@@ -35,17 +36,70 @@ const IGNORED_DIRECTORIES = new Set(["node_modules", ".next", "out", "build"]);
 /** CSS `! important` declaration (optional whitespace, case-insensitive). */
 const CSS_IMPORTANT_PATTERN = /!\s*important/i;
 
-/** String literal: single quotes, double quotes or template literal. */
-const STRING_LITERAL_PATTERN = /(["'`])((?:\\.|(?!\1)[^\\])*)\1/g;
+/**
+ * Utilities without a dash that are also checked. They are listed explicitly
+ * so that punctuation in prose ("Hello!") is not reported.
+ */
+const DASHLESS_UTILITIES = [
+  "absolute",
+  "antialiased",
+  "block",
+  "blur",
+  "border",
+  "capitalize",
+  "collapse",
+  "container",
+  "contents",
+  "fixed",
+  "flex",
+  "grayscale",
+  "grid",
+  "grow",
+  "hidden",
+  "inline",
+  "invert",
+  "invisible",
+  "isolate",
+  "italic",
+  "lowercase",
+  "outline",
+  "overline",
+  "relative",
+  "resize",
+  "ring",
+  "rounded",
+  "shadow",
+  "shrink",
+  "static",
+  "sticky",
+  "table",
+  "transform",
+  "transition",
+  "truncate",
+  "underline",
+  "uppercase",
+  "visible",
+].join("|");
+
+/**
+ * Tailwind variants before a utility: named (`md:`, `group-hover/select:`),
+ * with an argument (`data-[open]:`) or arbitrary (`[&_svg]:`).
+ */
+const VARIANTS = String.raw`(?:(?:[\w@*/-]|\[(?:[^[\]]|\[[^[\]]*\])*\]|\([^()]*\))+:)*`;
+
+/** Character of a utility, or a whole arbitrary value (`[10px]`). */
+const UTILITY_PART = String.raw`(?:[\w./%#()-]|\[[^[\]]*\])`;
+
+/** Utility name: with a dash (`mt-0`, `-mt-2`) or listed as dashless. */
+const UTILITY = `(?:-?[a-z]${UTILITY_PART}*-${UTILITY_PART}+|${DASHLESS_UTILITIES})`;
 
 /**
  * Token that looks like a Tailwind class with the important modifier:
- * optional variants (`md:`, `hover:`), a `!` before or after the utility,
- * and at least one dash (`mt-0`, `bg-red-500`) so that punctuation in prose
- * ("Hello!") is not reported.
+ * optional variants, then a `!` before or after the utility.
  */
-const TAILWIND_IMPORTANT_PATTERN =
-  /^(?:[\w-]+:)*(?:!-?[a-z][\w./[\]%#()-]*-[\w./[\]%#()-]+|-?[a-z][\w./[\]%#()-]*-[\w./[\]%#()-]+!)$/;
+const TAILWIND_IMPORTANT_PATTERN = new RegExp(
+  `^${VARIANTS}(?:!${UTILITY}|${UTILITY}!)$`,
+);
 
 /**
  * @typedef {object} ImportantUsage
@@ -53,6 +107,42 @@ const TAILWIND_IMPORTANT_PATTERN =
  * @property {string} match Offending snippet.
  * @property {"css" | "tailwind"} kind Kind of occurrence.
  */
+
+/**
+ * Lists the string literals of a script, template literals and JSX
+ * attributes included. Relies on the TypeScript parser, so strings spanning
+ * several lines are read and comments are skipped.
+ *
+ * @param {string} source File content.
+ * @param {string} extension File extension, including the dot.
+ * @returns {{ text: string, start: number }[]} Raw text and offset of each literal.
+ */
+function listStringLiterals(source, extension) {
+  /** @type {{ text: string, start: number }[]} */
+  const literals = [];
+  const file = ts.createSourceFile(
+    `source${extension}`,
+    source,
+    ts.ScriptTarget.Latest,
+  );
+
+  /** @param {ts.Node} node Node to visit, with its descendants. */
+  const visit = (node) => {
+    if (ts.isStringLiteralLike(node) || ts.isTemplateLiteralToken(node)) {
+      const start = node.getStart(file);
+      // Drop the delimiters: quotes, backticks, `${` and `}`.
+      const text = source
+        .slice(start, node.end)
+        .replace(/^["'`}]/, " ")
+        .replace(/(?:\$\{|["'`])$/, "");
+      literals.push({ text, start });
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(file);
+
+  return literals;
+}
 
 /**
  * Finds `!important` usages in a source file's content.
@@ -64,27 +154,26 @@ const TAILWIND_IMPORTANT_PATTERN =
 export function findImportantUsages(source, extension) {
   /** @type {ImportantUsage[]} */
   const usages = [];
-  const lines = source.split("\n");
 
-  lines.forEach((lineContent, index) => {
-    const line = index + 1;
+  source.split("\n").forEach((lineContent, index) => {
     const cssMatch = lineContent.match(CSS_IMPORTANT_PATTERN);
     if (cssMatch) {
-      usages.push({ line, match: cssMatch[0], kind: "css" });
-    }
-
-    if (extension === ".css") return;
-
-    for (const [, , content] of lineContent.matchAll(STRING_LITERAL_PATTERN)) {
-      for (const token of content.split(/\s+/)) {
-        if (TAILWIND_IMPORTANT_PATTERN.test(token)) {
-          usages.push({ line, match: token, kind: "tailwind" });
-        }
-      }
+      usages.push({ line: index + 1, match: cssMatch[0], kind: "css" });
     }
   });
 
-  return usages;
+  if (extension === ".css") return usages;
+
+  for (const { text, start } of listStringLiterals(source, extension)) {
+    for (const { 0: token, index } of text.matchAll(/\S+/g)) {
+      if (TAILWIND_IMPORTANT_PATTERN.test(token)) {
+        const line = source.slice(0, start + index).split("\n").length;
+        usages.push({ line, match: token, kind: "tailwind" });
+      }
+    }
+  }
+
+  return usages.sort((a, b) => a.line - b.line);
 }
 
 /**
