@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { eyebrowStyles } from "@/components/ui/text-styles";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
 import { Badge } from "@/components/ui/Badge";
@@ -180,17 +179,17 @@ export default async function ProjectPage({
           </header>
 
           <dl
-            className="mt-6 grid gap-6 rounded-card border-l-4 border-highlight bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
+            className="mt-6 grid gap-6 rounded-card accent-bar bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
             style={staggerStyle(2)}
           >
             {facts.map(({ term, value }) => (
               <div key={term}>
-                <dt className={eyebrowStyles}>{term}</dt>
+                <dt className="eyebrow">{term}</dt>
                 <dd className="mt-1 font-bold">{value}</dd>
               </div>
             ))}
             <div className="sm:col-span-2">
-              <dt className={eyebrowStyles}>{detail.technologies}</dt>
+              <dt className="eyebrow">{detail.technologies}</dt>
               <dd className="mt-2">
                 <ul className="flex flex-wrap gap-2">
                   {project.technologies.map((technology) => (

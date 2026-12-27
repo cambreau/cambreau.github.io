@@ -51,10 +51,7 @@ export function ProjectVideoPlayer({
       width={video.width}
       height={video.height}
       aria-label={localize(video.title, locale)}
-      className={cn(
-        "h-auto w-full rounded-card border border-border bg-surface",
-        className,
-      )}
+      className={cn("h-auto w-full surface", className)}
     >
       <source src={video.src} type={video.type ?? "video/mp4"} />
       {tracks.map(({ trackLocale, src }) => (

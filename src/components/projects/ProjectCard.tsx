@@ -15,7 +15,6 @@ import type { Project, ProjectType } from "@/types/project";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
-import { pillStyles } from "@/components/ui/text-styles";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
 import { ProjectVideoDialog } from "./ProjectVideoDialog";
 
@@ -126,7 +125,7 @@ export function ProjectCard({
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <ProjectTypeBadge type={project.type} labels={labels.types} />
-        <p className={pillStyles}>
+        <p className="pill">
           {formatDateRange(
             project.startDate,
             project.endDate,

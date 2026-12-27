@@ -1,7 +1,6 @@
 import { useId, type SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 import { Icon } from "./Icon";
-import { eyebrowStyles } from "./text-styles";
 
 /** An option of {@link SelectField}. */
 export type SelectOption = {
@@ -41,7 +40,7 @@ export function SelectField({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className={eyebrowStyles}>
+      <label htmlFor={id} className="eyebrow">
         {label}
       </label>
       <div className="group/select relative">

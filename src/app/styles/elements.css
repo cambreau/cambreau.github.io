@@ -1,7 +1,65 @@
 /*
  * General elements: reusable visual building blocks made from the theme
- * tokens.
+ * tokens. Each one is a Tailwind utility, so it accepts variants (`sm:`,
+ * `hover:`) and a single-property class always overrides it.
  */
+
+/*
+ * Headings, in the résumé style. Combine `heading` with one size:
+ * `heading-hero` (home page name), `heading-page` (page title),
+ * `heading-section` (section title) or `heading-card` (cards, sub-sections).
+ * Color is left to the context. In components, prefer `ui/Heading`.
+ */
+@utility heading {
+  @apply font-display font-black tracking-wide uppercase;
+}
+
+@utility heading-hero {
+  @apply text-5xl sm:text-7xl;
+}
+
+@utility heading-page {
+  @apply text-4xl sm:text-5xl;
+}
+
+@utility heading-section {
+  @apply text-2xl sm:text-3xl;
+}
+
+@utility heading-card {
+  @apply text-xl;
+}
+
+/*
+ * Small uppercase label (bold, wide tracking, accent color). Used for form
+ * labels, legends and description terms.
+ */
+@utility eyebrow {
+  @apply text-xs font-bold tracking-widest text-accent uppercase;
+}
+
+/*
+ * Small pill for secondary facts (dates, counts), echoing the date chips of
+ * the résumé.
+ */
+@utility pill {
+  @apply inline-flex items-center rounded-full bg-tint px-2.5 py-0.5 font-mono text-xs text-tint-foreground;
+}
+
+/* Bordered card surface. */
+@utility surface {
+  @apply rounded-card border border-border bg-surface;
+}
+
+/* Golden yellow bar on the left edge of a heading or a panel. */
+@utility accent-bar {
+  @apply border-l-4 border-highlight;
+}
+
+/* Petrol surface with its text color. In components, prefer `ui/Band`. */
+@utility band {
+  @apply rounded-band bg-band text-band-foreground;
+}
 
 /*
  * Dotted grid used as a backdrop on the petrol band, like the résumé header.
