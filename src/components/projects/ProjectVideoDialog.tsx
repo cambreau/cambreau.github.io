@@ -4,6 +4,7 @@ import { useId, useRef } from "react";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import type { ProjectVideo } from "@/types/project";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectVideoPlayer } from "./ProjectVideoPlayer";
 
@@ -146,12 +147,9 @@ export function ProjectVideoDialog({
         className="m-auto w-[min(60rem,calc(100%-2rem))] max-w-none rounded-band bg-surface p-4 text-foreground shadow-2xl backdrop:bg-band-ink/75 open:motion-safe:animate-rise sm:p-6"
       >
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2
-            id={titleId}
-            className="border-l-4 border-highlight pl-3 font-display text-lg font-black tracking-wide text-accent uppercase sm:text-xl"
-          >
+          <Heading id={titleId} size="card" bar>
             {title}
-          </h2>
+          </Heading>
           <button
             type="button"
             aria-label={labels.close}

@@ -7,6 +7,7 @@ import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { RecommendationList } from "@/components/recommendations/RecommendationList";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { profile } from "@/content/profile";
@@ -108,13 +109,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               />
               {home.greeting}
             </p>
-            <h1
+            <Heading
+              level="h1"
+              size="hero"
               id={HERO_HEADING_ID}
-              className="mt-5 font-display text-5xl font-black tracking-wide text-balance uppercase stagger motion-safe:animate-rise sm:text-7xl"
+              className="mt-5 stagger motion-safe:animate-rise"
               style={staggerStyle(1)}
             >
               {profile.name}
-            </h1>
+            </Heading>
             <p
               className="mt-3 text-2xl font-bold text-band-highlight stagger motion-safe:animate-rise sm:text-3xl"
               style={staggerStyle(2)}
@@ -214,12 +217,9 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_center,transparent_30%,black)] text-band-foreground"
             />
-            <h2
-              id={CONTACT_HEADING_ID}
-              className="mx-auto max-w-2xl font-display text-3xl font-black tracking-wide uppercase sm:text-4xl"
-            >
+            <Heading id={CONTACT_HEADING_ID} className="mx-auto max-w-2xl">
               {home.contactTitle}
-            </h2>
+            </Heading>
             <p className="mx-auto mt-4 max-w-xl text-lg text-band-muted">
               {home.contactText}
             </p>

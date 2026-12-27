@@ -14,6 +14,7 @@ import { formatIndex } from "@/lib/text";
 import type { Project, ProjectType } from "@/types/project";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
 import { ProjectVideoDialog } from "./ProjectVideoDialog";
@@ -71,7 +72,7 @@ export function ProjectCard({
   locale,
   labels,
   presentLabel,
-  headingLevel: Heading = "h2",
+  headingLevel = "h2",
   position,
   showSummary = true,
 }: ProjectCardProps) {
@@ -134,7 +135,7 @@ export function ProjectCard({
           )}
         </p>
       </div>
-      <Heading className="font-display text-xl leading-tight font-black tracking-wide uppercase">
+      <Heading level={headingLevel} size="card" className="leading-tight">
         <Link
           href={routes.project(locale, project.slug)}
           className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-card motion-safe:transition-colors"
