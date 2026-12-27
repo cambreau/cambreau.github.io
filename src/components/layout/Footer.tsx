@@ -15,8 +15,8 @@ export type FooterProps = {
   socialLinks: SocialLink[];
   /** `id` of the element the "back to top" link moves to (without `#`). */
   topTargetId: string;
-  /** Copyright year (default: current year at build time). */
-  year?: number;
+  /** Copyright year. */
+  year: number;
 };
 
 /**
@@ -29,7 +29,7 @@ export function Footer({
   siteName,
   socialLinks,
   topTargetId,
-  year = new Date().getFullYear(),
+  year,
 }: FooterProps) {
   const { footer, common } = dictionary;
 

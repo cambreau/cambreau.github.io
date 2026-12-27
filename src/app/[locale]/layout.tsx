@@ -15,6 +15,9 @@ import "../globals.css";
 /** `id` of the `<main>` element, target of the skip link. */
 const MAIN_CONTENT_ID = "main-content";
 
+/** Copyright year: read once, when the static site is built. */
+const BUILD_YEAR = new Date().getFullYear();
+
 /** Only the supported locales exist: any other segment is a 404. */
 export const dynamicParams = false;
 
@@ -86,6 +89,7 @@ export default async function LocaleLayout({
           siteName={profile.name}
           socialLinks={profile.socialLinks}
           topTargetId={MAIN_CONTENT_ID}
+          year={BUILD_YEAR}
         />
         <PointerSpotlight />
       </body>
