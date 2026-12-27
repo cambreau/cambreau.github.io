@@ -165,7 +165,7 @@ export function ProjectVideoDialog({
             type="button"
             aria-label={labels.close}
             onClick={() => dialogRef.current?.close()}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-tint text-tint-foreground hover:bg-accent hover:text-accent-foreground motion-safe:transition-colors"
+            className="icon-circle size-11 shrink-0 hover:bg-accent hover:text-accent-foreground motion-safe:transition-colors"
           >
             <Icon name="x" />
           </button>

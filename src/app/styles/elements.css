@@ -46,6 +46,14 @@
   @apply inline-flex items-center rounded-full bg-tint px-2.5 py-0.5 font-mono text-xs text-tint-foreground;
 }
 
+/*
+ * Pale round background for a single icon. Combine it with a size (`size-9`);
+ * hover styles are left to the context.
+ */
+@utility icon-circle {
+  @apply inline-flex items-center justify-center rounded-full bg-tint text-tint-foreground;
+}
+
 /* Bordered card surface. */
 @utility surface {
   @apply rounded-card border border-border bg-surface;

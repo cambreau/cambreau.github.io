@@ -64,7 +64,7 @@ export function SelectField({
         </select>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-1.5 my-auto flex size-8 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover/select:bg-accent group-hover/select:text-accent-foreground motion-safe:transition-colors"
+          className="pointer-events-none absolute inset-y-0 right-1.5 my-auto icon-circle size-8 group-hover/select:bg-accent group-hover/select:text-accent-foreground motion-safe:transition-colors"
         >
           <Icon name="chevronDown" className="size-4" />
         </span>

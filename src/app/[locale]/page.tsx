@@ -17,7 +17,7 @@ import { recommendations } from "@/content/recommendations";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { localize, pluralize } from "@/lib/i18n";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import { getProjectsWithDemo, getTechnologies } from "@/lib/projects";
 import { previewList } from "@/lib/recommendations";
 import { routes } from "@/lib/routes";
@@ -99,8 +99,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </p>
 
             <p
-              className="flex items-center gap-3 font-mono text-sm text-band-muted stagger motion-safe:animate-rise"
-              style={staggerStyle(0)}
+              {...riseIn(
+                0,
+                "flex items-center gap-3 font-mono text-sm text-band-muted",
+              )}
             >
               <span
                 aria-hidden="true"
@@ -112,27 +114,22 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               level="h1"
               size="hero"
               id={HERO_HEADING_ID}
-              className="mt-5 stagger motion-safe:animate-rise"
-              style={staggerStyle(1)}
+              {...riseIn(1, "mt-5")}
             >
               {profile.name}
             </Heading>
             <p
-              className="mt-3 text-2xl font-bold text-band-highlight stagger motion-safe:animate-rise sm:text-3xl"
-              style={staggerStyle(2)}
+              {...riseIn(
+                2,
+                "mt-3 text-2xl font-bold text-band-highlight sm:text-3xl",
+              )}
             >
               {localize(profile.role, locale)}
             </p>
-            <p
-              className="mt-6 max-w-2xl text-lg text-band-muted stagger motion-safe:animate-rise"
-              style={staggerStyle(3)}
-            >
+            <p {...riseIn(3, "mt-6 max-w-2xl text-lg text-band-muted")}>
               {localize(profile.intro, locale)}
             </p>
-            <div
-              className="mt-10 flex flex-wrap gap-3 stagger motion-safe:animate-rise"
-              style={staggerStyle(4)}
-            >
+            <div {...riseIn(4, "mt-10 flex flex-wrap gap-3")}>
               <ButtonLink href={routes.projects(locale)} variant="highlight">
                 {home.projectsCta}
                 <Icon name="arrowRight" />

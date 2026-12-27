@@ -17,7 +17,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { formatDateRange } from "@/lib/format";
 import { localize } from "@/lib/i18n";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import { findProjectBySlug } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
@@ -164,17 +164,16 @@ export default async function ProjectPage({
                 title={localize(project.title, locale)}
               />
             </Heading>
-            <p
-              className="text-xl text-band-muted stagger motion-safe:animate-rise"
-              style={staggerStyle(1)}
-            >
+            <p {...riseIn(1, "text-xl text-band-muted")}>
               {localize(project.summary, locale)}
             </p>
           </Band>
 
           <dl
-            className="mt-6 grid gap-6 rounded-card accent-bar bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
-            style={staggerStyle(2)}
+            {...riseIn(
+              2,
+              "mt-6 grid gap-6 rounded-card accent-bar bg-tint/60 p-6 sm:grid-cols-2 sm:p-8",
+            )}
           >
             {facts.map(({ term, value }) => (
               <div key={term}>

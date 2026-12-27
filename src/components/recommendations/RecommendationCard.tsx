@@ -63,10 +63,7 @@ export function RecommendationCard({
       data-spotlight
       className="scroll-host relative h-full gap-5 overflow-hidden hover:border-control-border motion-safe:transition-colors sm:p-8"
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex size-11 items-center justify-center rounded-full bg-tint text-tint-foreground"
-      >
+      <span aria-hidden="true" className="icon-circle size-11">
         <Icon name="quote" className="size-5" />
       </span>
       <div

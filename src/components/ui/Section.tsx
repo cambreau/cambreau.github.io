@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import { Container } from "./Container";
 import { Heading, type HeadingLevel } from "./Heading";
+
+/** Classes of the introduction, animated or not. */
+const introClasses = "mt-4 text-lg text-muted";
 
 /** Props of {@link Section}. */
 export type SectionProps = {
@@ -69,11 +72,9 @@ export function Section({
             </Heading>
             {intro && (
               <p
-                className={cn(
-                  "mt-4 text-lg text-muted",
-                  isPageTitle && "stagger motion-safe:animate-rise",
-                )}
-                style={isPageTitle ? staggerStyle(1) : undefined}
+                {...(isPageTitle
+                  ? riseIn(1, introClasses)
+                  : { className: introClasses })}
               >
                 {intro}
               </p>
