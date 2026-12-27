@@ -19,7 +19,7 @@ import {
 import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import { ProjectGrid } from "./ProjectGrid";
 import { ResultCount } from "./ResultCount";
 
@@ -126,8 +126,10 @@ export function ProjectExplorer({
       <div
         role="group"
         aria-label={filterLabels.label}
-        className="mb-10 flex flex-col gap-6 rounded-card accent-bar bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
-        style={staggerStyle(2)}
+        {...riseIn(
+          2,
+          "mb-10 flex flex-col gap-6 rounded-card accent-bar bg-tint/60 p-4 sm:p-6",
+        )}
       >
         <fieldset>
           <legend className="mb-3 eyebrow">{filterLabels.typeLegend}</legend>

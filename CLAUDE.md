@@ -57,6 +57,8 @@ Déploiement : GitHub Pages (https://cambreau.github.io) via
      de `src/app/styles/elements.css` (`heading`, `eyebrow`, `pill`,
      `surface`, `accent-bar`, `band`) ou les composants `Heading`, `Card`,
      `Band`.
+   - Animation d'entrée échelonnée : `riseIn(position, classes)`
+     (`src/lib/motion.ts`), jamais `stagger` à la main.
    - Titres : `level` donne la structure, `size` l'apparence (`hero`, `page`,
      `section`, `card`).
 7. **Commits** : un commit par étape logique, Conventional Commits
