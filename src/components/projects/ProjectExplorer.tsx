@@ -72,11 +72,11 @@ export function ProjectExplorer({
 
   const options = useMemo(
     () => ({
-      companies: getCompanies(projects),
-      schools: getSchools(projects),
-      technologies: getTechnologies(projects),
+      companies: getCompanies(projects, locale),
+      schools: getSchools(projects, locale),
+      technologies: getTechnologies(projects, locale),
     }),
-    [projects],
+    [projects, locale],
   );
   const filters = parseProjectFilters(searchParams, options);
   const visibleProjects = filterProjects(projects, filters);

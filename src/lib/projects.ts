@@ -5,7 +5,7 @@
  * content) so it can be tested with fixtures and reused on any subset.
  */
 
-import type { Locale } from "@/i18n/config";
+import { intlLocales, type Locale } from "@/i18n/config";
 import { localize } from "@/lib/i18n";
 import type { Project, ProjectType } from "@/types/project";
 
@@ -158,11 +158,12 @@ export function filterProjects(
  * accents.
  *
  * @param values Values to process.
+ * @param locale Locale whose alphabetical order applies.
  * @returns Unique sorted values.
  */
-function uniqueSorted(values: Iterable<string>): string[] {
+function uniqueSorted(values: Iterable<string>, locale: Locale): string[] {
   return [...new Set(values)].sort((a, b) =>
-    a.localeCompare(b, undefined, { sensitivity: "base" }),
+    a.localeCompare(b, intlLocales[locale], { sensitivity: "base" }),
   );
 }
 
@@ -170,13 +171,18 @@ function uniqueSorted(values: Iterable<string>): string[] {
  * Lists the companies of the professional projects.
  *
  * @param projects Projects to inspect.
+ * @param locale Locale whose alphabetical order applies.
  * @returns Unique company names, sorted alphabetically.
  */
-export function getCompanies(projects: readonly Project[]): string[] {
+export function getCompanies(
+  projects: readonly Project[],
+  locale: Locale,
+): string[] {
   return uniqueSorted(
     projects.flatMap((project) =>
       project.type === "professional" ? [project.company] : [],
     ),
+    locale,
   );
 }
 
@@ -184,13 +190,18 @@ export function getCompanies(projects: readonly Project[]): string[] {
  * Lists the schools of the academic projects.
  *
  * @param projects Projects to inspect.
+ * @param locale Locale whose alphabetical order applies.
  * @returns Unique school names, sorted alphabetically.
  */
-export function getSchools(projects: readonly Project[]): string[] {
+export function getSchools(
+  projects: readonly Project[],
+  locale: Locale,
+): string[] {
   return uniqueSorted(
     projects.flatMap((project) =>
       project.type === "academic" ? [project.school] : [],
     ),
+    locale,
   );
 }
 
@@ -210,10 +221,17 @@ export function getProjectTypes(projects: readonly Project[]): ProjectType[] {
  * Lists every technology used across the projects.
  *
  * @param projects Projects to inspect.
+ * @param locale Locale whose alphabetical order applies.
  * @returns Unique technologies, sorted alphabetically.
  */
-export function getTechnologies(projects: readonly Project[]): string[] {
-  return uniqueSorted(projects.flatMap((project) => project.technologies));
+export function getTechnologies(
+  projects: readonly Project[],
+  locale: Locale,
+): string[] {
+  return uniqueSorted(
+    projects.flatMap((project) => project.technologies),
+    locale,
+  );
 }
 
 /**
