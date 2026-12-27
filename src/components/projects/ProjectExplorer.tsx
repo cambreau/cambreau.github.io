@@ -5,7 +5,6 @@ import { useMemo } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/cn";
-import { pluralize } from "@/lib/i18n";
 import {
   filterProjects,
   getCompanies,
@@ -22,6 +21,7 @@ import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
 import { staggerStyle } from "@/lib/motion";
 import { ProjectGrid } from "./ProjectGrid";
+import { ResultCount } from "./ResultCount";
 
 /** Decorative dot color of each type filter ("all" uses the accent). */
 const typeDotClasses: Record<ProjectType | "all", string> = {
@@ -198,9 +198,12 @@ export function ProjectExplorer({
         </div>
       </div>
 
-      <p role="status" className="mb-6 pill">
-        {pluralize(locale, visibleProjects.length, labels.results)}
-      </p>
+      <ResultCount
+        count={visibleProjects.length}
+        locale={locale}
+        forms={labels.results}
+        live
+      />
 
       {visibleProjects.length > 0 && (
         <ProjectGrid
