@@ -71,6 +71,7 @@ export function isActivePath(
   href: string,
   exact = false,
 ): boolean {
+  /** Adds the trailing slash when missing, so both paths compare equal. */
   const normalize = (path: string) => (path.endsWith("/") ? path : `${path}/`);
   const current = normalize(pathname);
   const target = normalize(href);

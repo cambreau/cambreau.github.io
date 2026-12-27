@@ -39,6 +39,10 @@ export function generateStaticParams() {
 /**
  * Loads the locale and the project of the route, or shows a 404.
  *
+ * **Accepted impurity:** `notFound()` throws to interrupt the render, which is
+ * how Next.js shows a 404. Doing it here keeps the page and its metadata free
+ * of that case. The lookup itself is pure ({@link findProjectBySlug}).
+ *
  * @param params Route params containing the locale and the slug.
  * @returns The locale and the matching project.
  */

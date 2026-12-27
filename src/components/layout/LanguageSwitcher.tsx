@@ -30,6 +30,11 @@ type LanguageSwitcherNavProps = LanguageSwitcherProps & {
 /**
  * Markup of the language switcher, shared by the static fallback and the
  * version that reads the query string.
+ *
+ * **Accepted impurity:** the path comes from the router (`usePathname`), not
+ * from props, because the shared layout does not know the current page. The
+ * links are built by pure functions ({@link switchLocalePath},
+ * {@link withSearch}).
  */
 function LanguageSwitcherNav({
   currentLocale,
@@ -61,7 +66,13 @@ function LanguageSwitcherNav({
   );
 }
 
-/** Language switcher that keeps the current query string (e.g. project filters). */
+/**
+ * Language switcher that keeps the current query string (e.g. project filters).
+ *
+ * **Accepted impurity:** the query string comes from the router
+ * (`useSearchParams`): a static export only knows it in the browser. It is
+ * read here and passed as a prop to {@link LanguageSwitcherNav}.
+ */
 function LanguageSwitcherWithSearch(props: LanguageSwitcherProps) {
   const searchParams = useSearchParams();
   return <LanguageSwitcherNav {...props} search={searchParams.toString()} />;

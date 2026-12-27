@@ -59,6 +59,11 @@ export type ProjectExplorerProps = {
  *   each change without moving focus.
  *
  * Must be rendered inside `<Suspense>` (it reads `useSearchParams`).
+ *
+ * **Accepted impurity:** the URL is the source of truth of the filters, so it
+ * has to be read (`usePathname`, `useSearchParams`) and written
+ * (`history.replaceState`, in event handlers only). Parsing, filtering and
+ * serializing are pure functions of `src/lib/projects.ts`.
  */
 export function ProjectExplorer({
   projects,
@@ -81,7 +86,10 @@ export function ProjectExplorer({
   const filters = parseProjectFilters(searchParams, options);
   const visibleProjects = filterProjects(projects, filters);
 
-  /** Writes new filters to the URL, which re-renders the component. */
+  /**
+   * Writes new filters to the URL, which re-renders the component. This is
+   * the only side effect of the explorer.
+   */
   const applyFilters = (next: ProjectFilters) => {
     window.history.replaceState(
       null,

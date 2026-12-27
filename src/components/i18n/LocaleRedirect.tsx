@@ -14,6 +14,10 @@ import { routes } from "@/lib/routes";
  *
  * Renders nothing: the page around it must show visible links to every
  * language for visitors without JavaScript.
+ *
+ * **Accepted impurity:** reading `navigator.languages` and leaving the page
+ * are the very purpose of this component. Both happen in an effect, never
+ * during render; the choice itself is pure ({@link matchLocale}).
  */
 export function LocaleRedirect() {
   useEffect(() => {

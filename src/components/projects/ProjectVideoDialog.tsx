@@ -54,6 +54,10 @@ export type ProjectVideoDialogProps = {
  *
  * The trigger sits above the card's stretched title link (`relative z-10`)
  * so both stay clickable.
+ *
+ * **Accepted impurity:** opening a `<dialog>` as a modal and playing or
+ * pausing a video are imperative browser APIs with no declarative equivalent,
+ * hence the refs. They are only used in event handlers, never during render.
  */
 export function ProjectVideoDialog({
   video,
@@ -67,12 +71,16 @@ export function ProjectVideoDialog({
 
   const previewRef = useRef<HTMLVideoElement>(null);
 
-  /** Pauses the video when the window closes, whatever closed it. */
+  /** Pauses the video when the window closes, whatever closed it (DOM side effect). */
   function handleClose() {
     dialogRef.current?.querySelector("video")?.pause();
   }
 
-  /** Plays the muted preview, unless the visitor prefers reduced motion. */
+  /**
+   * Plays the muted preview, unless the visitor prefers reduced motion (DOM
+   * side effect). The preference is read on each call, so a change applies
+   * without reloading the page.
+   */
   function startPreview() {
     const preview = previewRef.current;
     if (!preview) return;
@@ -81,7 +89,7 @@ export function ProjectVideoDialog({
     preview.play().catch(() => {});
   }
 
-  /** Stops the preview and rewinds it to the poster frame. */
+  /** Stops the preview and rewinds it to the start (DOM side effect). */
   function stopPreview() {
     const preview = previewRef.current;
     if (!preview) return;

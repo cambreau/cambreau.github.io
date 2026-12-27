@@ -252,6 +252,7 @@ export function parseProjectFilters(
   options: { companies: string[]; schools: string[]; technologies: string[] },
 ): ProjectFilters {
   const filters: ProjectFilters = {};
+  /** Reads a parameter, or `undefined` when its value is not allowed. */
   const read = (name: string, allowed: string[]) => {
     const value = params.get(name);
     return value && allowed.includes(value) ? value : undefined;
