@@ -12,6 +12,19 @@ describe("parseIsoDate", () => {
   it("rejects an invalid date", () => {
     expect(() => parseIsoDate("mars 2025")).toThrow(RangeError);
   });
+
+  it.each(["2025-13", "2025-00", "2025-02-31", "2025-02-29"])(
+    "rejects the impossible date %s",
+    (iso) => {
+      expect(() => parseIsoDate(iso)).toThrow(RangeError);
+    },
+  );
+
+  it("accepts February 29 in a leap year", () => {
+    expect(parseIsoDate("2024-02-29").toISOString()).toBe(
+      "2024-02-29T00:00:00.000Z",
+    );
+  });
 });
 
 describe("formatMonthYear", () => {
