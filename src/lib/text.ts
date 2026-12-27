@@ -18,7 +18,8 @@ export function formatIndex(position: number, digits = 2): string {
  * Builds the initials of a person's name, used for monogram avatars.
  *
  * Takes the first letter of the first and last words (`"Marie-Ève Tremblay"`
- * → `"MT"`), uppercased with the locale rules of the name itself.
+ * → `"MT"`), uppercased the same way whatever the locale
+ * of the machine.
  *
  * @param name - Full name.
  * @returns One or two uppercase letters, or an empty string for an empty name.
@@ -32,5 +33,5 @@ export function getInitials(name: string): string {
     .filter((word): word is string => Boolean(word))
     .map((word) => Array.from(word)[0] ?? "")
     .join("")
-    .toLocaleUpperCase();
+    .toUpperCase();
 }
