@@ -63,6 +63,9 @@ const stripeClasses: Record<ProjectType, string> = {
  *
  * Usable from Server and Client Components (the video window is its own
  * Client Component).
+ *
+ * @param props See {@link ProjectCardProps}.
+ * @returns The card, as an `<article>`.
  */
 export function ProjectCard({
   project,

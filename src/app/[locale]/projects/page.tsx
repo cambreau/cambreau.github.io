@@ -38,6 +38,7 @@ export async function generateMetadata({
  * static HTML.
  *
  * @param props.params Route params containing the locale.
+ * @returns The project list page content.
  */
 export default async function ProjectsPage({
   params,

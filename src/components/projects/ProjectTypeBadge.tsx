@@ -12,7 +12,12 @@ export type ProjectTypeBadgeProps = {
   className?: string;
 };
 
-/** Colored badge showing the type of a project (professional, academic, personal). */
+/**
+ * Colored badge showing the type of a project (professional, academic, personal).
+ *
+ * @param props See {@link ProjectTypeBadgeProps}.
+ * @returns A {@link Badge} with the translated type.
+ */
 export function ProjectTypeBadge({
   type,
   labels,

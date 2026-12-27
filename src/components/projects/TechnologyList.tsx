@@ -11,7 +11,12 @@ export type TechnologyListProps = {
   className?: string;
 };
 
-/** Technologies of a project, as a list of badges. */
+/**
+ * Technologies of a project, as a list of badges.
+ *
+ * @param props See {@link TechnologyListProps}.
+ * @returns A `<ul>` with one badge per technology.
+ */
 export function TechnologyList({
   technologies,
   label,

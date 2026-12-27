@@ -23,6 +23,9 @@ export type FooterProps = {
  * Site footer (`<footer>` landmark): large sign-off with the owner's name,
  * links to external profiles (a `<nav>` with its own translated name), a
  * "back to top" link and the copyright notice.
+ *
+ * @param props See {@link FooterProps}.
+ * @returns The `<footer>` element.
  */
 export function Footer({
   dictionary,

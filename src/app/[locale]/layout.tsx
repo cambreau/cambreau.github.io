@@ -69,6 +69,7 @@ export async function generateMetadata({
  *
  * @param props.children The page.
  * @param props.params Route params containing the locale.
+ * @returns The `<html>` document wrapping every page of the locale.
  */
 export default async function LocaleLayout({
   children,

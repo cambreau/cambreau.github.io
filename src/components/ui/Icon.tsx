@@ -46,6 +46,9 @@ export type IconProps = Omit<SVGProps<SVGSVGElement>, "children"> & {
  * Decorative icon. Always hidden from assistive technologies
  * (`aria-hidden`): the meaning must be carried by the surrounding text or by
  * the `aria-label` of the parent control.
+ *
+ * @param props See {@link IconProps}.
+ * @returns A decorative inline `<svg>`, hidden from assistive technologies.
  */
 export function Icon({ name, className, ...props }: IconProps) {
   return (

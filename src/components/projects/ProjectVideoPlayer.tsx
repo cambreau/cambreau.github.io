@@ -26,6 +26,9 @@ export type ProjectVideoPlayerProps = {
  *   locale is on by default.
  * - A video without captions is treated as a silent demo and muted, so a
  *   narrated video must provide captions (WCAG 1.2.2).
+ *
+ * @param props See {@link ProjectVideoPlayerProps}.
+ * @returns A `<video>` with its caption tracks and a download fallback.
  */
 export function ProjectVideoPlayer({
   video,

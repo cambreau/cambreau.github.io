@@ -33,6 +33,9 @@ export type SelectFieldProps = Omit<
  * **Accepted impurity:** the `id` linking the label to the control comes from
  * React (`useId`), not from props. Callers would otherwise have to guarantee
  * its uniqueness, and a duplicate would break the label for screen readers.
+ *
+ * @param props See {@link SelectFieldProps}.
+ * @returns The `<label>` and its `<select>`.
  */
 export function SelectField({
   label,

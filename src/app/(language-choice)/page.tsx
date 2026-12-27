@@ -10,6 +10,8 @@ import { getDictionary } from "@/i18n/dictionaries";
  * {@link LocaleRedirect}, and shows links to every language for visitors
  * without JavaScript (or while the redirect happens). Every message is shown
  * in all languages, each passage marked with its own `lang`.
+ *
+ * @returns The bilingual message, the language links and the redirect.
  */
 export default function LanguageChoicePage() {
   return (

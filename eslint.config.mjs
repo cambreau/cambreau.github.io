@@ -12,8 +12,13 @@ import nextTs from "eslint-config-next/typescript";
 const requireFromNextConfig = createRequire(
   import.meta.resolve("eslint-config-next"),
 );
+/** The `jsx-a11y` plugin instance used by `eslint-config-next`. */
 const jsxA11y = requireFromNextConfig("eslint-plugin-jsx-a11y");
 
+/**
+ * ESLint configuration: Next.js and TypeScript presets, strict accessibility
+ * rules and the project conventions. Build output is ignored.
+ */
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,

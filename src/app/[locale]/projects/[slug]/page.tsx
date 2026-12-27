@@ -83,6 +83,7 @@ export async function generateMetadata({
  * morphs from the grid into place when the page opens.
  *
  * @param props.params Route params containing the locale and the slug.
+ * @returns The project page content.
  */
 export default async function ProjectPage({
   params,

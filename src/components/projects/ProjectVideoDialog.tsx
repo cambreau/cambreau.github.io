@@ -58,6 +58,9 @@ export type ProjectVideoDialogProps = {
  * **Accepted impurity:** opening a `<dialog>` as a modal and playing or
  * pausing a video are imperative browser APIs with no declarative equivalent,
  * hence the refs. They are only used in event handlers, never during render.
+ *
+ * @param props See {@link ProjectVideoDialogProps}.
+ * @returns The preview button and its (initially closed) `<dialog>`.
  */
 export function ProjectVideoDialog({
   video,

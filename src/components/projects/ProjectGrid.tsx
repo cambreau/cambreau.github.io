@@ -34,6 +34,9 @@ export type ProjectGridProps = {
  * Responsive grid of project cards, rendered as a list so screen readers
  * announce the number of projects. Entrance animations only run when the
  * visitor allows motion.
+ *
+ * @param props See {@link ProjectGridProps}.
+ * @returns A `<ul>` with one {@link ProjectCard} per project.
  */
 export function ProjectGrid({
   projects,

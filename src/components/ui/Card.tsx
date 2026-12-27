@@ -13,7 +13,12 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   as?: CardElement;
 };
 
-/** Bordered surface that groups the content of a single item. */
+/**
+ * Bordered surface that groups the content of a single item.
+ *
+ * @param props See {@link CardProps}.
+ * @returns The `as` element with the card styles.
+ */
 export function Card({
   as: Element = "article",
   className,

@@ -35,6 +35,9 @@ type LanguageSwitcherNavProps = LanguageSwitcherProps & {
  * from props, because the shared layout does not know the current page. The
  * links are built by pure functions ({@link switchLocalePath},
  * {@link withSearch}).
+ *
+ * @param props See {@link LanguageSwitcherNavProps}.
+ * @returns A `<nav>` with one link per other locale.
  */
 function LanguageSwitcherNav({
   currentLocale,
@@ -72,6 +75,9 @@ function LanguageSwitcherNav({
  * **Accepted impurity:** the query string comes from the router
  * (`useSearchParams`): a static export only knows it in the browser. It is
  * read here and passed as a prop to {@link LanguageSwitcherNav}.
+ *
+ * @param props See {@link LanguageSwitcherProps}.
+ * @returns The {@link LanguageSwitcherNav} with the current query string.
  */
 function LanguageSwitcherWithSearch(props: LanguageSwitcherProps) {
   const searchParams = useSearchParams();
@@ -88,6 +94,9 @@ function LanguageSwitcherWithSearch(props: LanguageSwitcherProps) {
  *
  * Each link is written in its target language (`lang`, `hrefLang`) and its
  * `aria-label` contains the visible text (WCAG 2.5.3, label in name).
+ *
+ * @param props See {@link LanguageSwitcherProps}.
+ * @returns The language links, inside a `Suspense` boundary.
  */
 export function LanguageSwitcher(props: LanguageSwitcherProps) {
   return (
