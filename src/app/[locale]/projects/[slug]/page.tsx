@@ -7,9 +7,8 @@ import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
 import { Badge } from "@/components/ui/Badge";
-import { buttonStyles } from "@/components/ui/button-styles";
 import { Container } from "@/components/ui/Container";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { projects } from "@/content/projects";
@@ -235,13 +234,13 @@ export default async function ProjectPage({
               <ul className="mt-4 flex flex-wrap gap-3">
                 {links.map(({ href, label }) => (
                   <li key={href + label}>
-                    <ExternalLink
+                    <ExternalButtonLink
                       href={href}
                       newTabHint={common.externalLinkHint}
-                      className={buttonStyles({ variant: "secondary" })}
+                      variant="secondary"
                     >
                       {label}
-                    </ExternalLink>
+                    </ExternalButtonLink>
                   </li>
                 ))}
               </ul>

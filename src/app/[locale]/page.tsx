@@ -139,9 +139,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <Icon name="arrowRight" />
               </ButtonLink>
               <ContactLink
-                variant="secondary"
+                variant="outlineOnBand"
                 newTabHint={common.externalLinkHint}
-                className="border-band-foreground bg-transparent text-band-foreground hover:bg-band-foreground/10"
               >
                 {home.contactCta}
               </ContactLink>

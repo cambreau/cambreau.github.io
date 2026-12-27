@@ -1,15 +1,17 @@
 /**
- * @file Shared button styles, used by {@link Button} and {@link ButtonLink} so
+ * @file Shared button styles, used by `Button`, `ButtonLink` and `ExternalButtonLink` so
  * that buttons and links that look like buttons stay identical.
  */
 
 import { cn } from "@/lib/cn";
 
 /**
- * Visual variant of a button. `highlight` (golden yellow) is meant for the
- * petrol band, where the `primary` color would not stand out.
+ * Visual variant of a button. `highlight` (golden yellow) and `outlineOnBand`
+ * (white outline) are meant for the petrol band, where the `primary` and
+ * `secondary` colors would not stand out.
  */
-export type ButtonVariant = "primary" | "secondary" | "ghost" | "highlight";
+export type ButtonVariant =
+  "primary" | "secondary" | "ghost" | "highlight" | "outlineOnBand";
 
 /** Size of a button. Every size keeps a touch target of at least 44 px. */
 export type ButtonSize = "md" | "sm";
@@ -36,6 +38,8 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-accent text-accent-foreground hover:bg-accent-hover",
   secondary: "border-2 border-accent bg-surface text-accent hover:bg-tint",
   highlight: "bg-band-highlight text-band-ink hover:bg-highlight",
+  outlineOnBand:
+    "border-2 border-band-foreground bg-transparent text-band-foreground hover:bg-band-foreground/10",
   ghost:
     "text-foreground underline decoration-transparent decoration-2 underline-offset-8 hover:decoration-highlight motion-safe:transition-[text-decoration-color]",
 };
