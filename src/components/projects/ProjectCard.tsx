@@ -1,23 +1,20 @@
 import Link from "next/link";
-import { ViewTransition } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/cn";
 import { formatDateRange } from "@/lib/format";
 import { interpolate, localize } from "@/lib/i18n";
-import {
-  getProjectOrganization,
-  projectTitleTransitionName,
-} from "@/lib/projects";
+import { getProjectOrganization } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { formatIndex } from "@/lib/text";
 import type { Project, ProjectType } from "@/types/project";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
+import { ProjectTitleTransition } from "./ProjectTitleTransition";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
 import { ProjectVideoDialog } from "./ProjectVideoDialog";
+import { TechnologyList } from "./TechnologyList";
 
 /** Heading level of a card title. */
 export type ProjectCardHeadingLevel = "h2" | "h3";
@@ -140,13 +137,7 @@ export function ProjectCard({
           href={routes.project(locale, project.slug)}
           className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-card motion-safe:transition-colors"
         >
-          <ViewTransition
-            name={projectTitleTransitionName(project.slug)}
-            share="morph"
-            default="none"
-          >
-            <span className="inline-block">{title}</span>
-          </ViewTransition>
+          <ProjectTitleTransition slug={project.slug} title={title} />
         </Link>
       </Heading>
       {organization && (
@@ -155,16 +146,11 @@ export function ProjectCard({
       {showSummary && (
         <p className="text-muted">{localize(project.summary, locale)}</p>
       )}
-      <ul
-        aria-label={labels.card.technologiesLabel}
-        className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4"
-      >
-        {project.technologies.map((technology) => (
-          <li key={technology}>
-            <Badge>{technology}</Badge>
-          </li>
-        ))}
-      </ul>
+      <TechnologyList
+        technologies={project.technologies}
+        label={labels.card.technologiesLabel}
+        className="mt-auto border-t border-border pt-4"
+      />
     </Card>
   );
 }

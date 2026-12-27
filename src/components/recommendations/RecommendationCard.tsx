@@ -4,6 +4,7 @@ import { formatFullDate } from "@/lib/format";
 import { interpolate, localize } from "@/lib/i18n";
 import { isTranslated } from "@/lib/recommendations";
 import type { Recommendation } from "@/types/recommendation";
+import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
@@ -105,9 +106,9 @@ export function RecommendationCard({
           </ExternalLink>
           <p className="-mt-2 text-muted">{authorTitle}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="rounded-full bg-tint px-3 py-0.5 text-xs font-bold text-tint-foreground">
+            <Badge className="px-3 font-sans">
               {localize(recommendation.relation, locale)}
-            </span>
+            </Badge>
             <time
               dateTime={recommendation.date}
               className="font-mono text-xs text-muted"

@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { ProjectTitleTransition } from "@/components/projects/ProjectTitleTransition";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
-import { Badge } from "@/components/ui/Badge";
+import { TechnologyList } from "@/components/projects/TechnologyList";
 import { Band } from "@/components/ui/Band";
 import { Container } from "@/components/ui/Container";
 import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
@@ -18,7 +18,7 @@ import { resolveLocale } from "@/i18n/server";
 import { formatDateRange } from "@/lib/format";
 import { localize } from "@/lib/i18n";
 import { staggerStyle } from "@/lib/motion";
-import { findProjectBySlug, projectTitleTransitionName } from "@/lib/projects";
+import { findProjectBySlug } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
 import type { ProjectLinks } from "@/types/project";
@@ -154,15 +154,10 @@ export default async function ProjectPage({
               className="self-start ring-1 ring-band-foreground/40"
             />
             <Heading level="h1" size="page" id="project-title">
-              <ViewTransition
-                name={projectTitleTransitionName(project.slug)}
-                share="morph"
-                default="none"
-              >
-                <span className="inline-block">
-                  {localize(project.title, locale)}
-                </span>
-              </ViewTransition>
+              <ProjectTitleTransition
+                slug={project.slug}
+                title={localize(project.title, locale)}
+              />
             </Heading>
             <p
               className="text-xl text-band-muted stagger motion-safe:animate-rise"
@@ -185,13 +180,7 @@ export default async function ProjectPage({
             <div className="sm:col-span-2">
               <dt className="eyebrow">{detail.technologies}</dt>
               <dd className="mt-2">
-                <ul className="flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <li key={technology}>
-                      <Badge>{technology}</Badge>
-                    </li>
-                  ))}
-                </ul>
+                <TechnologyList technologies={project.technologies} />
               </dd>
             </div>
           </dl>
