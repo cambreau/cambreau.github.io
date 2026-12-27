@@ -75,3 +75,18 @@ export function matchLocale(preferred: readonly string[]): Locale {
   }
   return defaultLocale;
 }
+
+/**
+ * `lang` attribute of a passage on a page that shows every language at once
+ * (language choice, global 404). Those pages are declared in
+ * {@link defaultLocale}, so only the other languages need to be marked.
+ *
+ * @param locale Language of the passage.
+ * @returns The locale, or `undefined` when it is already the page language.
+ *
+ * @example
+ * <p lang={foreignLang("en")}>Page not found</p>
+ */
+export function foreignLang(locale: Locale): Locale | undefined {
+  return locale === defaultLocale ? undefined : locale;
+}
