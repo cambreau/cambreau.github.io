@@ -83,7 +83,7 @@ export function ProjectExplorer({
   const visibleProjects = filterProjects(projects, filters);
 
   /** Writes new filters to the URL, which re-renders the component. */
-  const applyFilters = (next: ProjectFilters) => {
+  const applyFilters = (next: ProjectFilters): void => {
     window.history.replaceState(
       null,
       "",
@@ -92,7 +92,7 @@ export function ProjectExplorer({
   };
 
   /** Selects a type; company and school filters depend on it, so they reset. */
-  const selectType = (type: ProjectType | undefined) => {
+  const selectType = (type: ProjectType | undefined): void => {
     applyFilters({ type, technology: filters.technology });
   };
 

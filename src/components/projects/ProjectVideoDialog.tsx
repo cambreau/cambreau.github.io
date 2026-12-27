@@ -67,12 +67,12 @@ export function ProjectVideoDialog({
   const previewRef = useRef<HTMLVideoElement>(null);
 
   /** Pauses the video when the window closes, whatever closed it. */
-  function handleClose() {
+  function handleClose(): void {
     dialogRef.current?.querySelector("video")?.pause();
   }
 
   /** Plays the muted preview, unless the visitor prefers reduced motion. */
-  function startPreview() {
+  function startPreview(): void {
     const preview = previewRef.current;
     if (!preview) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -81,7 +81,7 @@ export function ProjectVideoDialog({
   }
 
   /** Stops the preview and rewinds it to the poster frame. */
-  function stopPreview() {
+  function stopPreview(): void {
     const preview = previewRef.current;
     if (!preview) return;
     preview.pause();

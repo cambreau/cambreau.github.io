@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { locales } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { Footer } from "@/components/layout/Footer";
@@ -23,7 +23,7 @@ export const dynamicParams = false;
  *
  * @returns The `locale` param of every supported locale.
  */
-export function generateStaticParams() {
+export function generateStaticParams(): { locale: Locale }[] {
   return locales.map((locale) => ({ locale }));
 }
 

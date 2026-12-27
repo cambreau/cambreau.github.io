@@ -71,7 +71,8 @@ export function isActivePath(
   href: string,
   exact = false,
 ): boolean {
-  const normalize = (path: string) => (path.endsWith("/") ? path : `${path}/`);
+  const normalize = (path: string): string =>
+    path.endsWith("/") ? path : `${path}/`;
   const current = normalize(pathname);
   const target = normalize(href);
   return exact ? current === target : current.startsWith(target);

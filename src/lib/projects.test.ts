@@ -15,6 +15,7 @@ import {
   serializeProjectFilters,
   sortProjects,
   projectTitleTransitionName,
+  type SearchParamsReader,
 } from "./projects";
 
 /** Localized placeholder text for fixtures. */
@@ -77,7 +78,8 @@ const personal: Project = {
 const all = [professional, ongoing, academic, personal];
 
 /** Builds a `SearchParamsReader` from a query string. */
-const query = (search: string) => new URLSearchParams(search);
+const query = (search: string): SearchParamsReader =>
+  new URLSearchParams(search);
 
 const options = {
   companies: getCompanies(all),

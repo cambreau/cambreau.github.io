@@ -234,7 +234,7 @@ export function parseProjectFilters(
   options: { companies: string[]; schools: string[]; technologies: string[] },
 ): ProjectFilters {
   const filters: ProjectFilters = {};
-  const read = (name: string, allowed: string[]) => {
+  const read = (name: string, allowed: string[]): string | undefined => {
     const value = params.get(name);
     return value && allowed.includes(value) ? value : undefined;
   };

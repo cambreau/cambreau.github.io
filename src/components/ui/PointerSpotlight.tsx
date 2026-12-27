@@ -19,7 +19,7 @@ export function PointerSpotlight() {
   useEffect(() => {
     let frame = 0;
 
-    const handlePointerMove = (event: PointerEvent) => {
+    const handlePointerMove = (event: PointerEvent): void => {
       if (frame || !(event.target instanceof Element)) return;
       const element = event.target.closest<HTMLElement>(SPOTLIGHT_SELECTOR);
       if (!element) return;
