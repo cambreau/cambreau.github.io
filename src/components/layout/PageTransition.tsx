@@ -9,7 +9,7 @@ export type PageTransitionProps = {
 /**
  * Animates page changes with the browser View Transitions API: the old page
  * fades out, the new one rises in (classes `page-exit` / `page-enter` in
- * `globals.css`).
+ * `styles/motion.css`).
  *
  * Must wrap the content of each `page.tsx`, not the layout: layouts persist
  * across navigations, so enter and exit would never fire there. Browsers

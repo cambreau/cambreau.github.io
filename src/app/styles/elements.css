@@ -1,0 +1,177 @@
+/*
+ * General elements: reusable visual building blocks made from the theme
+ * tokens. Each one is a Tailwind utility, so it accepts variants (`sm:`,
+ * `hover:`) and a single-property class always overrides it.
+ */
+
+/*
+ * Headings, in the résumé style. Combine `heading` with one size:
+ * `heading-hero` (home page name), `heading-page` (page title),
+ * `heading-section` (section title) or `heading-card` (cards, sub-sections).
+ * Color is left to the context. In components, prefer `ui/Heading`.
+ */
+@utility heading {
+  @apply font-display font-black tracking-wide uppercase;
+}
+
+@utility heading-hero {
+  @apply text-5xl sm:text-7xl;
+}
+
+@utility heading-page {
+  @apply text-4xl sm:text-5xl;
+}
+
+@utility heading-section {
+  @apply text-2xl sm:text-3xl;
+}
+
+@utility heading-card {
+  @apply text-xl;
+}
+
+/*
+ * Small uppercase label (bold, wide tracking, accent color). Used for form
+ * labels, legends and description terms.
+ */
+@utility eyebrow {
+  @apply text-xs font-bold tracking-widest text-accent uppercase;
+}
+
+/*
+ * Small pill for secondary facts (dates, counts), echoing the date chips of
+ * the résumé.
+ */
+@utility pill {
+  @apply inline-flex items-center rounded-full bg-tint px-2.5 py-0.5 font-mono text-xs text-tint-foreground;
+}
+
+/* Bordered card surface. */
+@utility surface {
+  @apply rounded-card border border-border bg-surface;
+}
+
+/* Golden yellow bar on the left edge of a heading or a panel. */
+@utility accent-bar {
+  @apply border-l-4 border-highlight;
+}
+
+/* Petrol surface with its text color. In components, prefer `ui/Band`. */
+@utility band {
+  @apply rounded-band bg-band text-band-foreground;
+}
+
+/*
+ * Dotted grid used as a backdrop on the petrol band, like the résumé header.
+ * Decorative: the dots stay faint so text contrast is unaffected.
+ */
+@utility dot-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, currentcolor 22%, transparent) 1px,
+    transparent 1.5px
+  );
+  background-size: 18px 18px;
+}
+
+@layer components {
+  /*
+   * Spotlight: a soft accent glow that follows the pointer inside an element
+   * marked with `data-spotlight` (position set by `PointerSpotlight`). The
+   * element needs `position: relative`; `isolation` keeps the glow above its
+   * background and below its content. `--spotlight-strength` sets how much
+   * yellow the glow carries: lighter in dark mode and on petrol bands, where a
+   * strong yellow would look muddy.
+   */
+  [data-spotlight] {
+    isolation: isolate;
+  }
+
+  [data-spotlight]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      var(--spotlight-size, 22rem) circle at var(--spotlight-x, 50%)
+        var(--spotlight-y, 0%),
+      color-mix(
+        in oklab,
+        var(--color-highlight) var(--spotlight-strength, 14%),
+        transparent
+      ),
+      transparent 70%
+    );
+    transition: opacity 0.4s ease;
+  }
+
+  [data-spotlight]:hover::before,
+  [data-spotlight]:focus-within::before {
+    opacity: 1;
+  }
+
+  /*
+   * Vertical scroll area whose yellow scrollbar appears on hover or
+   * keyboard focus, of the area itself or of an enclosing `.scroll-host`
+   * (e.g. the whole card). Touch screens, which cannot hover, always show
+   * it. The gutter is reserved so the text does not shift when it appears.
+   * WebKit/Blink use the pseudo-elements; other engines get the standard
+   * properties. The element must also be keyboard-focusable
+   * (`tabindex="0"`) with an accessible name.
+   */
+  .scroll-area {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .scroll-area::-webkit-scrollbar {
+    width: 0.5rem;
+  }
+
+  .scroll-area::-webkit-scrollbar-track,
+  .scroll-area::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: transparent;
+  }
+
+  .scroll-area:is(:hover, :focus-visible)::-webkit-scrollbar-track,
+  .scroll-host:is(:hover, :focus-within) .scroll-area::-webkit-scrollbar-track {
+    background-color: var(--color-tint);
+  }
+
+  .scroll-area:is(:hover, :focus-visible)::-webkit-scrollbar-thumb,
+  .scroll-host:is(:hover, :focus-within) .scroll-area::-webkit-scrollbar-thumb {
+    background-color: var(--color-highlight);
+  }
+
+  @media (hover: none) {
+    .scroll-area::-webkit-scrollbar-track {
+      background-color: var(--color-tint);
+    }
+
+    .scroll-area::-webkit-scrollbar-thumb {
+      background-color: var(--color-highlight);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    .scroll-area {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+    }
+
+    .scroll-area:is(:hover, :focus-visible),
+    .scroll-host:is(:hover, :focus-within) .scroll-area {
+      scrollbar-color: var(--color-highlight) var(--color-tint);
+    }
+
+    @media (hover: none) {
+      .scroll-area {
+        scrollbar-color: var(--color-highlight) var(--color-tint);
+      }
+    }
+  }
+}

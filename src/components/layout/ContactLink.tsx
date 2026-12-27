@@ -3,7 +3,7 @@ import {
   buttonStyles,
   type ButtonVariant,
 } from "@/components/ui/button-styles";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { profile } from "@/content/profile";
 
 /** Props of {@link ContactLink}. */
@@ -28,21 +28,24 @@ export function ContactLink({
   variant = "primary",
   className,
 }: ContactLinkProps) {
-  const classes = buttonStyles({ variant, className });
   if (profile.email) {
     return (
-      <a href={`mailto:${profile.email}`} className={classes}>
+      <a
+        href={`mailto:${profile.email}`}
+        className={buttonStyles({ variant, className })}
+      >
         {children}
       </a>
     );
   }
   return (
-    <ExternalLink
+    <ExternalButtonLink
       href={profile.linkedinUrl}
       newTabHint={newTabHint}
-      className={classes}
+      variant={variant}
+      className={className}
     >
       {children}
-    </ExternalLink>
+    </ExternalButtonLink>
   );
 }

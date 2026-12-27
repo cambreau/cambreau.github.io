@@ -7,7 +7,7 @@ const SPOTLIGHT_SELECTOR = "[data-spotlight]";
 
 /**
  * Feeds the pointer position to the spotlight effect defined in
- * `globals.css`: on each pointer move, sets `--spotlight-x` and
+ * `styles/elements.css`: on each pointer move, sets `--spotlight-x` and
  * `--spotlight-y` on the hovered `[data-spotlight]` element.
  *
  * A single document listener serves every card, so the cards themselves stay

@@ -48,7 +48,18 @@ Déploiement : GitHub Pages (https://cambreau.github.io) via
    - Composants serveur par défaut ; `"use client"` uniquement si nécessaire.
    - La logique (filtres, tri, formatage) vit dans `src/lib/`, pas dans les
      composants, et est testée.
-6. **Commits** : un commit par étape logique, Conventional Commits
+6. **Style : thème → éléments → composants**
+   - Couleurs, arrondis, durées : uniquement les tokens de
+     `src/app/styles/theme.css` (`rounded-card`, `rounded-band`…), jamais de
+     valeur brute. Un nouveau nom d'arrondi ou de durée se déclare aussi dans
+     `src/lib/cn.ts`.
+   - Avant d'écrire une nouvelle combinaison de classes, utiliser les éléments
+     de `src/app/styles/elements.css` (`heading`, `eyebrow`, `pill`,
+     `surface`, `accent-bar`, `band`) ou les composants `Heading`, `Card`,
+     `Band`.
+   - Titres : `level` donne la structure, `size` l'apparence (`hero`, `page`,
+     `section`, `card`).
+7. **Commits** : un commit par étape logique, Conventional Commits
    (`feat:`, `chore:`, `docs:`, `test:`…), message en anglais.
 
 ## Structure
@@ -56,6 +67,7 @@ Déploiement : GitHub Pages (https://cambreau.github.io) via
 ```
 src/
 ├── app/            # Routes. Le site est sous app/[locale]/ ; app/(language-choice)/ redirige vers la langue du navigateur
+│   └── styles/     # theme.css (tokens), elements.css (éléments réutilisables), motion.css (animations)
 ├── components/
 │   ├── ui/         # Primitives réutilisables (Badge, Button, Card, Link…)
 │   ├── layout/     # Header, Footer, navigation, sélecteur de langue

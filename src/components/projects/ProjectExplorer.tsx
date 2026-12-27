@@ -5,7 +5,6 @@ import { useMemo } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/cn";
-import { pluralize } from "@/lib/i18n";
 import {
   filterProjects,
   getCompanies,
@@ -20,9 +19,9 @@ import {
 import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
-import { eyebrowStyles, pillStyles } from "@/components/ui/text-styles";
 import { staggerStyle } from "@/lib/motion";
 import { ProjectGrid } from "./ProjectGrid";
+import { ResultCount } from "./ResultCount";
 
 /** Decorative dot color of each type filter ("all" uses the accent). */
 const typeDotClasses: Record<ProjectType | "all", string> = {
@@ -109,13 +108,11 @@ export function ProjectExplorer({
       <div
         role="group"
         aria-label={filterLabels.label}
-        className="mb-10 flex flex-col gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
+        className="mb-10 flex flex-col gap-6 rounded-card accent-bar bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
         style={staggerStyle(2)}
       >
         <fieldset>
-          <legend className={cn("mb-3", eyebrowStyles)}>
-            {filterLabels.typeLegend}
-          </legend>
+          <legend className="mb-3 eyebrow">{filterLabels.typeLegend}</legend>
           <div className="flex flex-wrap gap-2">
             {typeButtons.map(({ type, label }) => {
               const isPressed = filters.type === type;
@@ -201,9 +198,12 @@ export function ProjectExplorer({
         </div>
       </div>
 
-      <p role="status" className={cn("mb-6", pillStyles)}>
-        {pluralize(locale, visibleProjects.length, labels.results)}
-      </p>
+      <ResultCount
+        count={visibleProjects.length}
+        locale={locale}
+        forms={labels.results}
+        live
+      />
 
       {visibleProjects.length > 0 && (
         <ProjectGrid

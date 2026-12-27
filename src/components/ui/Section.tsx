@@ -2,9 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { staggerStyle } from "@/lib/motion";
 import { Container } from "./Container";
-
-/** Heading level available for a section title. */
-export type SectionHeadingLevel = "h1" | "h2" | "h3";
+import { Heading, type HeadingLevel } from "./Heading";
 
 /** Props of {@link Section}. */
 export type SectionProps = {
@@ -13,7 +11,7 @@ export type SectionProps = {
   /** Section title. */
   title: ReactNode;
   /** Heading level of the title (default `h2`). Keep the page outline logical. */
-  headingLevel?: SectionHeadingLevel;
+  headingLevel?: HeadingLevel;
   /** Optional text shown under the title. */
   intro?: ReactNode;
   /** Optional element shown next to the title (e.g. a "See all" link). */
@@ -36,13 +34,13 @@ export type SectionProps = {
 export function Section({
   headingId,
   title,
-  headingLevel: Heading = "h2",
+  headingLevel = "h2",
   intro,
   action,
   children,
   className,
 }: SectionProps) {
-  const isPageTitle = Heading === "h1";
+  const isPageTitle = headingLevel === "h1";
   return (
     <section
       aria-labelledby={headingId}
@@ -53,11 +51,11 @@ export function Section({
           <div className="max-w-2xl">
             <Heading
               id={headingId}
+              level={headingLevel}
+              size={isPageTitle ? "page" : "section"}
               className={cn(
-                "flex items-stretch gap-4 font-display font-black tracking-wide text-accent uppercase",
-                isPageTitle
-                  ? "text-4xl motion-safe:animate-rise sm:text-5xl"
-                  : "text-2xl sm:text-3xl",
+                "flex items-stretch gap-4 text-accent",
+                isPageTitle && "motion-safe:animate-rise",
               )}
             >
               <span

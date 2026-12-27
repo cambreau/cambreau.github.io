@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { eyebrowStyles } from "@/components/ui/text-styles";
+import { ProjectTitleTransition } from "@/components/projects/ProjectTitleTransition";
 import { ProjectTypeBadge } from "@/components/projects/ProjectTypeBadge";
 import { ProjectVideoPlayer } from "@/components/projects/ProjectVideoPlayer";
-import { Badge } from "@/components/ui/Badge";
-import { buttonStyles } from "@/components/ui/button-styles";
+import { TechnologyList } from "@/components/projects/TechnologyList";
+import { Band } from "@/components/ui/Band";
 import { Container } from "@/components/ui/Container";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { projects } from "@/content/projects";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -18,7 +18,7 @@ import { resolveLocale } from "@/i18n/server";
 import { formatDateRange } from "@/lib/format";
 import { localize } from "@/lib/i18n";
 import { staggerStyle } from "@/lib/motion";
-import { findProjectBySlug, projectTitleTransitionName } from "@/lib/projects";
+import { findProjectBySlug } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
 import type { ProjectLinks } from "@/types/project";
@@ -80,10 +80,6 @@ export async function generateMetadata({
  *
  * @param props.params Route params containing the locale and the slug.
  */
-/** Résumé-style heading of the secondary sections (video, links). */
-const sectionHeadingStyles =
-  "border-l-4 border-highlight pl-3 font-display text-xl font-black tracking-wide text-accent uppercase";
-
 export default async function ProjectPage({
   params,
 }: PageProps<"/[locale]/projects/[slug]">) {
@@ -143,11 +139,11 @@ export default async function ProjectPage({
         </Link>
 
         <article aria-labelledby="project-title" className="mt-6">
-          <header className="relative isolate flex flex-col gap-4 overflow-hidden rounded-3xl bg-band p-6 text-band-foreground sm:p-10">
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_100%_0%,black,transparent_60%)] text-band-foreground/60"
-            />
+          <Band
+            as="header"
+            gridClassName="[mask-image:radial-gradient(circle_at_100%_0%,black,transparent_60%)] text-band-foreground/60"
+            className="flex flex-col gap-4 p-6 sm:p-10"
+          >
             <span
               aria-hidden="true"
               className="absolute inset-y-8 left-0 w-1.5 rounded-r-full bg-band-highlight"
@@ -157,48 +153,34 @@ export default async function ProjectPage({
               labels={labels.types}
               className="self-start ring-1 ring-band-foreground/40"
             />
-            <h1
-              id="project-title"
-              className="font-display text-4xl font-black tracking-wide text-balance uppercase sm:text-5xl"
-            >
-              <ViewTransition
-                name={projectTitleTransitionName(project.slug)}
-                share="morph"
-                default="none"
-              >
-                <span className="inline-block">
-                  {localize(project.title, locale)}
-                </span>
-              </ViewTransition>
-            </h1>
+            <Heading level="h1" size="page" id="project-title">
+              <ProjectTitleTransition
+                slug={project.slug}
+                title={localize(project.title, locale)}
+              />
+            </Heading>
             <p
               className="text-xl text-band-muted stagger motion-safe:animate-rise"
               style={staggerStyle(1)}
             >
               {localize(project.summary, locale)}
             </p>
-          </header>
+          </Band>
 
           <dl
-            className="mt-6 grid gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
+            className="mt-6 grid gap-6 rounded-card accent-bar bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
             style={staggerStyle(2)}
           >
             {facts.map(({ term, value }) => (
               <div key={term}>
-                <dt className={eyebrowStyles}>{term}</dt>
+                <dt className="eyebrow">{term}</dt>
                 <dd className="mt-1 font-bold">{value}</dd>
               </div>
             ))}
             <div className="sm:col-span-2">
-              <dt className={eyebrowStyles}>{detail.technologies}</dt>
+              <dt className="eyebrow">{detail.technologies}</dt>
               <dd className="mt-2">
-                <ul className="flex flex-wrap gap-2">
-                  {project.technologies.map((technology) => (
-                    <li key={technology}>
-                      <Badge>{technology}</Badge>
-                    </li>
-                  ))}
-                </ul>
+                <TechnologyList technologies={project.technologies} />
               </dd>
             </div>
           </dl>
@@ -209,15 +191,15 @@ export default async function ProjectPage({
               alt={localize(project.image.alt, locale)}
               width={project.image.width}
               height={project.image.height}
-              className="reveal mt-10 h-auto w-full rounded-2xl border border-border"
+              className="reveal mt-10 h-auto w-full rounded-card border border-border"
             />
           )}
 
           {project.video && (
             <section aria-labelledby="project-video" className="reveal mt-10">
-              <h2 id="project-video" className={sectionHeadingStyles}>
+              <Heading id="project-video" size="card" bar>
                 {detail.video}
-              </h2>
+              </Heading>
               <ProjectVideoPlayer
                 video={project.video}
                 locale={locale}
@@ -236,19 +218,19 @@ export default async function ProjectPage({
 
           {links.length > 0 && (
             <section aria-labelledby="project-links" className="mt-10">
-              <h2 id="project-links" className={sectionHeadingStyles}>
+              <Heading id="project-links" size="card" bar>
                 {detail.links}
-              </h2>
+              </Heading>
               <ul className="mt-4 flex flex-wrap gap-3">
                 {links.map(({ href, label }) => (
                   <li key={href + label}>
-                    <ExternalLink
+                    <ExternalButtonLink
                       href={href}
                       newTabHint={common.externalLinkHint}
-                      className={buttonStyles({ variant: "secondary" })}
+                      variant="secondary"
                     >
                       {label}
-                    </ExternalLink>
+                    </ExternalButtonLink>
                   </li>
                 ))}
               </ul>

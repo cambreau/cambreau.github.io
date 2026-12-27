@@ -5,8 +5,10 @@ import { ContactLink } from "@/components/layout/ContactLink";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { RecommendationList } from "@/components/recommendations/RecommendationList";
+import { Band } from "@/components/ui/Band";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { profile } from "@/content/profile";
@@ -82,14 +84,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <PageTransition>
       <section aria-labelledby={HERO_HEADING_ID} className="pt-8 sm:pt-12">
         <Container>
-          <div
-            data-spotlight
-            className="relative overflow-hidden rounded-3xl bg-band px-6 py-14 text-band-foreground [--spotlight-size:36rem] [--spotlight-strength:6%] motion-safe:animate-wipe sm:px-12 sm:py-20"
+          <Band
+            spotlight
+            gridClassName="left-auto w-2/3 [mask-image:linear-gradient(to_left,black,transparent)]"
+            className="px-6 py-14 [--spotlight-size:36rem] [--spotlight-strength:6%] motion-safe:animate-wipe sm:px-12 sm:py-20"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-2/3 dot-grid [mask-image:linear-gradient(to_left,black,transparent)] text-band-foreground"
-            />
             <p
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 right-6 -z-10 hidden -translate-y-1/2 font-mono text-[11rem] leading-none font-bold tracking-tighter text-band-highlight/90 select-none lg:block"
@@ -108,13 +107,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               />
               {home.greeting}
             </p>
-            <h1
+            <Heading
+              level="h1"
+              size="hero"
               id={HERO_HEADING_ID}
-              className="mt-5 font-display text-5xl font-black tracking-wide text-balance uppercase stagger motion-safe:animate-rise sm:text-7xl"
+              className="mt-5 stagger motion-safe:animate-rise"
               style={staggerStyle(1)}
             >
               {profile.name}
-            </h1>
+            </Heading>
             <p
               className="mt-3 text-2xl font-bold text-band-highlight stagger motion-safe:animate-rise sm:text-3xl"
               style={staggerStyle(2)}
@@ -136,14 +137,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 <Icon name="arrowRight" />
               </ButtonLink>
               <ContactLink
-                variant="secondary"
+                variant="outlineOnBand"
                 newTabHint={common.externalLinkHint}
-                className="border-band-foreground bg-transparent text-band-foreground hover:bg-band-foreground/10"
               >
                 {home.contactCta}
               </ContactLink>
             </div>
-          </div>
+          </Band>
 
           <HeroStats stats={stats} startPosition={5} className="mt-6" />
         </Container>
@@ -206,20 +206,14 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
       <section aria-labelledby={CONTACT_HEADING_ID} className="py-16 sm:py-20">
         <Container>
-          <div
-            data-spotlight
-            className="reveal relative overflow-hidden rounded-3xl bg-band px-6 py-14 text-center text-band-foreground [--spotlight-strength:6%] sm:px-12"
+          <Band
+            spotlight
+            gridClassName="[mask-image:radial-gradient(circle_at_center,transparent_30%,black)]"
+            className="reveal px-6 py-14 text-center [--spotlight-strength:6%] sm:px-12"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_center,transparent_30%,black)] text-band-foreground"
-            />
-            <h2
-              id={CONTACT_HEADING_ID}
-              className="mx-auto max-w-2xl font-display text-3xl font-black tracking-wide uppercase sm:text-4xl"
-            >
+            <Heading id={CONTACT_HEADING_ID} className="mx-auto max-w-2xl">
               {home.contactTitle}
-            </h2>
+            </Heading>
             <p className="mx-auto mt-4 max-w-xl text-lg text-band-muted">
               {home.contactText}
             </p>
@@ -238,7 +232,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               newTabHint={common.externalLinkHint}
               className="mt-6"
             />
-          </div>
+          </Band>
         </Container>
       </section>
     </PageTransition>

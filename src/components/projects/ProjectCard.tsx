@@ -1,23 +1,20 @@
 import Link from "next/link";
-import { ViewTransition } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/cn";
 import { formatDateRange } from "@/lib/format";
 import { interpolate, localize } from "@/lib/i18n";
-import {
-  getProjectOrganization,
-  projectTitleTransitionName,
-} from "@/lib/projects";
+import { getProjectOrganization } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { formatIndex } from "@/lib/text";
 import type { Project, ProjectType } from "@/types/project";
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
-import { pillStyles } from "@/components/ui/text-styles";
+import { ProjectTitleTransition } from "./ProjectTitleTransition";
 import { ProjectTypeBadge } from "./ProjectTypeBadge";
 import { ProjectVideoDialog } from "./ProjectVideoDialog";
+import { TechnologyList } from "./TechnologyList";
 
 /** Heading level of a card title. */
 export type ProjectCardHeadingLevel = "h2" | "h3";
@@ -72,7 +69,7 @@ export function ProjectCard({
   locale,
   labels,
   presentLabel,
-  headingLevel: Heading = "h2",
+  headingLevel = "h2",
   position,
   showSummary = true,
 }: ProjectCardProps) {
@@ -82,12 +79,12 @@ export function ProjectCard({
   return (
     <Card
       data-spotlight
-      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] motion-safe:has-focus-visible:-translate-y-1"
+      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-card motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] motion-safe:has-focus-visible:-translate-y-1"
     >
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-y-0 left-0 w-1.5 origin-top scale-y-[0.3] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-y-100",
+          "absolute inset-y-0 left-0 w-1.5 origin-top scale-y-[0.3] motion-safe:transition-transform motion-safe:duration-card motion-safe:group-hover:scale-y-100",
           stripeClasses[project.type],
         )}
       />
@@ -119,14 +116,14 @@ export function ProjectCard({
         </span>
         <span
           aria-hidden="true"
-          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-500 motion-safe:group-hover:rotate-45"
+          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-card motion-safe:group-hover:rotate-45"
         >
           <Icon name="arrowUpRight" />
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <ProjectTypeBadge type={project.type} labels={labels.types} />
-        <p className={pillStyles}>
+        <p className="pill">
           {formatDateRange(
             project.startDate,
             project.endDate,
@@ -135,18 +132,12 @@ export function ProjectCard({
           )}
         </p>
       </div>
-      <Heading className="font-display text-xl leading-tight font-black tracking-wide uppercase">
+      <Heading level={headingLevel} size="card" className="leading-tight">
         <Link
           href={routes.project(locale, project.slug)}
-          className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl motion-safe:transition-colors"
+          className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-card motion-safe:transition-colors"
         >
-          <ViewTransition
-            name={projectTitleTransitionName(project.slug)}
-            share="morph"
-            default="none"
-          >
-            <span className="inline-block">{title}</span>
-          </ViewTransition>
+          <ProjectTitleTransition slug={project.slug} title={title} />
         </Link>
       </Heading>
       {organization && (
@@ -155,16 +146,11 @@ export function ProjectCard({
       {showSummary && (
         <p className="text-muted">{localize(project.summary, locale)}</p>
       )}
-      <ul
-        aria-label={labels.card.technologiesLabel}
-        className="mt-auto flex flex-wrap gap-2 border-t border-border pt-4"
-      >
-        {project.technologies.map((technology) => (
-          <li key={technology}>
-            <Badge>{technology}</Badge>
-          </li>
-        ))}
-      </ul>
+      <TechnologyList
+        technologies={project.technologies}
+        label={labels.card.technologiesLabel}
+        className="mt-auto border-t border-border pt-4"
+      />
     </Card>
   );
 }

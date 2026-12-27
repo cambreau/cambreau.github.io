@@ -21,10 +21,7 @@ export function Card({
 }: CardProps) {
   return (
     <Element
-      className={cn(
-        "flex flex-col rounded-2xl border border-border bg-surface p-6",
-        className,
-      )}
+      className={cn("flex flex-col surface p-6", className)}
       {...props}
     />
   );
