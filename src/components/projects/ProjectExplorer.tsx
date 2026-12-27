@@ -18,8 +18,8 @@ import {
 } from "@/lib/projects";
 import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
-import { SelectField } from "@/components/ui/SelectField";
 import { riseIn } from "@/lib/motion";
+import { FilterSelect } from "./FilterSelect";
 import { projectTypeInkClasses } from "./project-type-styles";
 import { ProjectGrid } from "./ProjectGrid";
 import { ResultCount } from "./ResultCount";
@@ -161,53 +161,31 @@ export function ProjectExplorer({
 
         <div className="flex flex-wrap items-end gap-4">
           {filters.type === "professional" && options.companies.length > 0 && (
-            <SelectField
+            <FilterSelect
               label={filterLabels.companyLabel}
-              value={filters.company ?? ""}
-              onChange={(event) =>
-                applyFilters({
-                  ...filters,
-                  company: event.target.value || undefined,
-                })
-              }
-              options={[
-                { value: "", label: filterLabels.allCompanies },
-                ...options.companies.map((value) => ({ value, label: value })),
-              ]}
-              className="min-w-56"
+              allLabel={filterLabels.allCompanies}
+              values={options.companies}
+              value={filters.company}
+              onValueChange={(company) => applyFilters({ ...filters, company })}
             />
           )}
           {filters.type === "academic" && options.schools.length > 0 && (
-            <SelectField
+            <FilterSelect
               label={filterLabels.schoolLabel}
-              value={filters.school ?? ""}
-              onChange={(event) =>
-                applyFilters({
-                  ...filters,
-                  school: event.target.value || undefined,
-                })
-              }
-              options={[
-                { value: "", label: filterLabels.allSchools },
-                ...options.schools.map((value) => ({ value, label: value })),
-              ]}
-              className="min-w-56"
+              allLabel={filterLabels.allSchools}
+              values={options.schools}
+              value={filters.school}
+              onValueChange={(school) => applyFilters({ ...filters, school })}
             />
           )}
-          <SelectField
+          <FilterSelect
             label={filterLabels.technologyLabel}
-            value={filters.technology ?? ""}
-            onChange={(event) =>
-              applyFilters({
-                ...filters,
-                technology: event.target.value || undefined,
-              })
+            allLabel={filterLabels.allTechnologies}
+            values={options.technologies}
+            value={filters.technology}
+            onValueChange={(technology) =>
+              applyFilters({ ...filters, technology })
             }
-            options={[
-              { value: "", label: filterLabels.allTechnologies },
-              ...options.technologies.map((value) => ({ value, label: value })),
-            ]}
-            className="min-w-56"
           />
           {hasActiveFilters(filters) && (
             <Button variant="ghost" size="sm" onClick={() => applyFilters({})}>
