@@ -27,6 +27,9 @@ export type ExternalLinkProps = Omit<
  * - Warns screen reader users that a new tab opens: the hint is appended to
  *   the `aria-label` when one is given, otherwise rendered as visually
  *   hidden text (WCAG 3.2.5).
+ *
+ * @param props See {@link ExternalLinkProps}.
+ * @returns An `<a>` that opens in a new tab and says so to screen readers.
  */
 export function ExternalLink({
   href,

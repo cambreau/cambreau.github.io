@@ -29,6 +29,13 @@ export type SelectFieldProps = Omit<
  *
  * The browser arrow is replaced by a decorative chevron (`appearance-none`)
  * so it sits clear of the rounded edge and matches the accent color.
+ *
+ * **Accepted impurity:** the `id` linking the label to the control comes from
+ * React (`useId`), not from props. Callers would otherwise have to guarantee
+ * its uniqueness, and a duplicate would break the label for screen readers.
+ *
+ * @param props See {@link SelectFieldProps}.
+ * @returns The `<label>` and its `<select>`.
  */
 export function SelectField({
   label,

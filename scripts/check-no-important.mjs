@@ -90,6 +90,8 @@ export function findImportantUsages(source, extension) {
 /**
  * Recursively lists the scannable files of a directory.
  *
+ * **Accepted impurity:** listing files requires reading the disk.
+ *
  * @param {string} directory Directory to start from.
  * @returns {AsyncGenerator<string>} File paths.
  */
@@ -107,6 +109,10 @@ async function* walk(directory) {
 
 /**
  * CLI entry point: scans the directory and prints every occurrence.
+ *
+ * **Accepted impurity:** a command line tool has to read files and print its
+ * report. The detection itself is pure ({@link findImportantUsages}), so it is
+ * tested without touching the disk.
  *
  * @param {string} root Directory to scan.
  * @returns {Promise<number>} Process exit code.

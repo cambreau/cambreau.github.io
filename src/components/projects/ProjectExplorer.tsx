@@ -59,6 +59,15 @@ export type ProjectExplorerProps = {
  *   each change without moving focus.
  *
  * Must be rendered inside `<Suspense>` (it reads `useSearchParams`).
+ *
+ * **Accepted impurity:** the URL is the source of truth of the filters, so it
+ * has to be read (`usePathname`, `useSearchParams`) and written
+ * (`history.replaceState`, in event handlers only). Parsing, filtering and
+ * serializing are pure functions of `src/lib/projects.ts`.
+ *
+ * @param props See {@link ProjectExplorerProps}.
+ * @returns The filters, the live result count and the grid (omitted when
+ *   nothing matches).
  */
 export function ProjectExplorer({
   projects,
@@ -72,16 +81,21 @@ export function ProjectExplorer({
 
   const options = useMemo(
     () => ({
-      companies: getCompanies(projects),
-      schools: getSchools(projects),
-      technologies: getTechnologies(projects),
+      companies: getCompanies(projects, locale),
+      schools: getSchools(projects, locale),
+      technologies: getTechnologies(projects, locale),
     }),
-    [projects],
+    [projects, locale],
   );
   const filters = parseProjectFilters(searchParams, options);
   const visibleProjects = filterProjects(projects, filters);
 
-  /** Writes new filters to the URL, which re-renders the component. */
+  /**
+   * Writes new filters to the URL, which re-renders the component. This is
+   * the only side effect of the explorer.
+   *
+   * @param next Filters to write; they replace the current ones.
+   */
   const applyFilters = (next: ProjectFilters) => {
     window.history.replaceState(
       null,
@@ -90,7 +104,11 @@ export function ProjectExplorer({
     );
   };
 
-  /** Selects a type; company and school filters depend on it, so they reset. */
+  /**
+   * Selects a type; company and school filters depend on it, so they reset.
+   *
+   * @param type Type to show, or `undefined` for every type.
+   */
   const selectType = (type: ProjectType | undefined) => {
     applyFilters({ type, technology: filters.technology });
   };

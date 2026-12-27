@@ -16,6 +16,9 @@ export type ExternalButtonLinkProps = ExternalLinkProps & {
 /**
  * {@link ExternalLink} styled as a button: opens a new tab and announces it.
  * For internal navigation, use `ButtonLink`.
+ *
+ * @param props See {@link ExternalButtonLinkProps}.
+ * @returns An {@link ExternalLink} styled as a button.
  */
 export function ExternalButtonLink({
   variant,

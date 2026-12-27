@@ -28,6 +28,14 @@ export type MainNavProps = {
 /**
  * Main site navigation. Client Component because it reads the current path
  * to expose the active link with `aria-current="page"` (and style it).
+ *
+ * **Accepted impurity:** the path comes from the router (`usePathname`), not
+ * from props. Receiving it as a prop would only move the hook to the parent
+ * and turn the whole header into a Client Component. The comparison is pure
+ * ({@link isActivePath}).
+ *
+ * @param props See {@link MainNavProps}.
+ * @returns A `<nav>` with one link per item.
  */
 export function MainNav({ items, label, className }: MainNavProps) {
   const pathname = usePathname();

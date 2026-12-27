@@ -26,6 +26,9 @@ export type ResumeLinksProps = {
  * for the petrol band of the contact section. Each link declares the
  * document language (`hrefLang`) and type so assistive tech and browsers
  * know what they open.
+ *
+ * @param props See {@link ResumeLinksProps}.
+ * @returns The intro and the list of links, or `null` when there is no résumé.
  */
 export function ResumeLinks({
   resumes,

@@ -19,6 +19,8 @@ export const metadata: Metadata = {
  * page), so this page renders its own `<html>` and `<body>`. The visitor's
  * language is unknown here: the message is shown in every language, each
  * passage marked with its own `lang`.
+ *
+ * @returns A complete `<html>` document with the 404 message in every language.
  */
 export default function GlobalNotFound() {
   return (

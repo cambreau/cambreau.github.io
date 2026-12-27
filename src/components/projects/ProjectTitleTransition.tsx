@@ -12,6 +12,9 @@ export type ProjectTitleTransitionProps = {
 /**
  * Project title that morphs between its card and the project page during
  * navigation. Both places must render this component for the same slug.
+ *
+ * @param props See {@link ProjectTitleTransitionProps}.
+ * @returns The title inside a named `ViewTransition`.
  */
 export function ProjectTitleTransition({
   slug,

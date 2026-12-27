@@ -15,6 +15,14 @@ import "../globals.css";
 /** `id` of the `<main>` element, target of the skip link. */
 const MAIN_CONTENT_ID = "main-content";
 
+/**
+ * Copyright year: read once, when the static site is built.
+ *
+ * **Accepted impurity:** the current year can only come from the clock. It is
+ * read here and passed as a prop, so `Footer` stays pure.
+ */
+const BUILD_YEAR = new Date().getFullYear();
+
 /** Only the supported locales exist: any other segment is a 404. */
 export const dynamicParams = false;
 
@@ -61,6 +69,7 @@ export async function generateMetadata({
  *
  * @param props.children The page.
  * @param props.params Route params containing the locale.
+ * @returns The `<html>` document wrapping every page of the locale.
  */
 export default async function LocaleLayout({
   children,
@@ -86,6 +95,7 @@ export default async function LocaleLayout({
           siteName={profile.name}
           socialLinks={profile.socialLinks}
           topTargetId={MAIN_CONTENT_ID}
+          year={BUILD_YEAR}
         />
         <PointerSpotlight />
       </body>

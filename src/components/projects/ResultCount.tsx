@@ -14,7 +14,12 @@ export type ResultCountProps = {
   live?: boolean;
 };
 
-/** Number of projects in the list, optionally as a `role="status"` region. */
+/**
+ * Number of projects in the list, optionally as a `role="status"` region.
+ *
+ * @param props See {@link ResultCountProps}.
+ * @returns A `<p>` with the pluralized count.
+ */
 export function ResultCount({
   count,
   locale,

@@ -19,6 +19,9 @@ export type RecommendationListProps = {
  * Responsive grid of recommendation cards, rendered as a list. Cards share
  * the same height (long texts scroll inside their card). Each card rises
  * into view on scroll when the visitor allows motion.
+ *
+ * @param props See {@link RecommendationListProps}.
+ * @returns A `<ul>` with one {@link RecommendationCard} per recommendation.
  */
 export function RecommendationList({
   recommendations,

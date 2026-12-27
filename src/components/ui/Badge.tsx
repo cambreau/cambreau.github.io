@@ -24,6 +24,9 @@ const toneClasses: Record<BadgeTone, string> = {
 /**
  * Small inline label (project type, technology…). The color is decorative:
  * the text alone must carry the meaning (WCAG 1.4.1).
+ *
+ * @param props See {@link BadgeProps}.
+ * @returns A styled `<span>`.
  */
 export function Badge({ tone = "neutral", className, ...props }: BadgeProps) {
   return (

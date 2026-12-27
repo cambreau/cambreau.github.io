@@ -39,6 +39,9 @@ export type RecommendationCardProps = {
  * focus of the card, a quote mark in a tinted circle, the relationship as
  * a tinted pill and a petrol monogram avatar. A pointer-following glow (`data-spotlight`) is added on
  * hover.
+ *
+ * @param props See {@link RecommendationCardProps}.
+ * @returns The card, as a `<figure>`.
  */
 export function RecommendationCard({
   recommendation,

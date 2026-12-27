@@ -23,6 +23,9 @@ export type HeaderProps = {
  *
  * Sticky and translucent (blurred backdrop). Its view transition name keeps
  * it in place while the page content animates during navigation.
+ *
+ * @param props See {@link HeaderProps}.
+ * @returns The `<header>` element.
  */
 export function Header({ locale, dictionary, siteName }: HeaderProps) {
   const { nav, languageSwitcher } = dictionary;

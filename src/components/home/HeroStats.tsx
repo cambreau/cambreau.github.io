@@ -25,6 +25,9 @@ export type HeroStatsProps = {
  * Key figures of the portfolio as a description list. Each `dt` (label)
  * comes before its `dd` (number) in the DOM for screen readers, while
  * `flex-col-reverse` shows the number above the label.
+ *
+ * @param props See {@link HeroStatsProps}.
+ * @returns A `<dl>` with one entry per figure.
  */
 export function HeroStats({
   stats,

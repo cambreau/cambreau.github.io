@@ -18,6 +18,9 @@ export type BandProps = HTMLAttributes<HTMLElement> & {
  * Petrol surface with a decorative dot grid, echoing the résumé header.
  * Decorations placed inside with a negative `z-index` stay between the
  * background and the content.
+ *
+ * @param props See {@link BandProps}.
+ * @returns The `as` element with its decorative grid behind the children.
  */
 export function Band({
   as: Element = "div",

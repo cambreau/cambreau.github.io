@@ -14,6 +14,10 @@ export type MonogramProps = {
  *
  * Decorative (`aria-hidden`): the full name must always be written next to
  * it, so assistive technologies do not read the initials twice.
+ *
+ * @param props See {@link MonogramProps}.
+ * @returns A decorative `<span>` with the initials, hidden from assistive
+ *   technologies.
  */
 export function Monogram({ name, className }: MonogramProps) {
   return (

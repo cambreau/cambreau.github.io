@@ -17,6 +17,9 @@ export type ButtonLinkProps = ComponentProps<typeof Link> & {
 /**
  * Internal navigation link styled as a button. It stays a real `<a>`: use
  * it when the action navigates, and {@link Button} when it does not.
+ *
+ * @param props See {@link ButtonLinkProps}.
+ * @returns A Next.js `Link` styled as a button.
  */
 export function ButtonLink({
   variant,

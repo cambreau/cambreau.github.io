@@ -21,6 +21,10 @@ export type ContactLinkProps = {
 /**
  * Button-styled link to contact the portfolio owner: a `mailto:` link when
  * `profile.email` is set, otherwise the LinkedIn profile in a new tab.
+ *
+ * @param props See {@link ContactLinkProps}.
+ * @returns A `mailto:` link when the profile has an email, otherwise a link to
+ *   the LinkedIn profile.
  */
 export function ContactLink({
   children,

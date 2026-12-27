@@ -51,6 +51,7 @@ export async function generateMetadata({
  * link only when some are not shown) and a contact band.
  *
  * @param props.params Route params containing the locale.
+ * @returns The home page content.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const locale = await resolveLocale(params);
@@ -71,7 +72,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     },
     {
       id: "technologies",
-      value: getTechnologies(projects).length,
+      value: getTechnologies(projects, locale).length,
       forms: home.stats.technologies,
     },
   ].map(({ id, value, forms }) => ({

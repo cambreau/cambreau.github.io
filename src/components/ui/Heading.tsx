@@ -29,6 +29,9 @@ const sizeClasses: Record<HeadingSize, string> = {
  * Title in the résumé style. `level` carries the meaning (page outline) and
  * `size` the look, so one can change without the other. The color is
  * inherited unless `bar` is set.
+ *
+ * @param props See {@link HeadingProps}.
+ * @returns The `level` element with the styles of `size`.
  */
 export function Heading({
   level: Element = "h2",

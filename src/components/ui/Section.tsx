@@ -30,6 +30,9 @@ export type SectionProps = {
  * with a golden yellow bar on its left and a thin rule underneath. The
  * heading block rises into view on scroll (`.reveal`, only when motion is
  * allowed).
+ *
+ * @param props See {@link SectionProps}.
+ * @returns A `<section>` labelled by its heading.
  */
 export function Section({
   headingId,

@@ -33,6 +33,7 @@ export async function generateMetadata({
  * a link to the Recommendations section of the LinkedIn profile.
  *
  * @param props.params Route params containing the locale.
+ * @returns The recommendation page content.
  */
 export default async function RecommendationsPage({
   params,

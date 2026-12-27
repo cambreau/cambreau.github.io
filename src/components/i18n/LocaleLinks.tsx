@@ -16,6 +16,9 @@ export type LocaleLinksProps = {
  * Used on pages that have no locale of their own (language choice, global
  * 404). Each link is written in its target language and marked with `lang`
  * and `hrefLang` so screen readers pronounce it correctly.
+ *
+ * @param props See {@link LocaleLinksProps}.
+ * @returns A `<ul>` with one link per supported locale.
  */
 export function LocaleLinks({ className }: LocaleLinksProps) {
   return (

@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
+/** Dictionary of the default locale, used for the page metadata. */
 const dictionary = getDictionary(defaultLocale);
 
 /** Metadata of the language choice page (`/`). */
@@ -22,6 +23,7 @@ export const metadata: Metadata = {
  * with `lang="en"`.
  *
  * @param props.children The page.
+ * @returns The `<html>` document in the default locale.
  */
 export default function LanguageChoiceLayout({
   children,

@@ -14,11 +14,24 @@ const SPOTLIGHT_SELECTOR = "[data-spotlight]";
  * Server Components. Updates are throttled to one per animation frame. The
  * glow only follows the user's own movement, so it is not auto-playing
  * motion. Renders nothing.
+ *
+ * **Accepted impurity:** following the pointer requires a document listener
+ * and direct style updates. Going through React state instead would re-render
+ * on every pointer move. Everything happens in an effect that removes the
+ * listener and cancels the pending frame on unmount.
+ *
+ * @returns Always `null`: the component only runs an effect.
  */
 export function PointerSpotlight() {
   useEffect(() => {
+    /** Id of the pending animation frame, or 0 when none is scheduled. */
     let frame = 0;
 
+    /**
+     * Schedules one position update for the hovered spotlight element.
+     *
+     * @param event Pointer event, used for its target and coordinates.
+     */
     const handlePointerMove = (event: PointerEvent) => {
       if (frame || !(event.target instanceof Element)) return;
       const element = event.target.closest<HTMLElement>(SPOTLIGHT_SELECTOR);
