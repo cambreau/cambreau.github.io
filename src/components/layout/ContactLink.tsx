@@ -3,7 +3,7 @@ import {
   buttonStyles,
   type ButtonVariant,
 } from "@/components/ui/button-styles";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { profile } from "@/content/profile";
 
 /** Props of {@link ContactLink}. */
@@ -21,6 +21,10 @@ export type ContactLinkProps = {
 /**
  * Button-styled link to contact the portfolio owner: a `mailto:` link when
  * `profile.email` is set, otherwise the LinkedIn profile in a new tab.
+ *
+ * @param props See {@link ContactLinkProps}.
+ * @returns A `mailto:` link when the profile has an email, otherwise a link to
+ *   the LinkedIn profile.
  */
 export function ContactLink({
   children,
@@ -28,21 +32,24 @@ export function ContactLink({
   variant = "primary",
   className,
 }: ContactLinkProps) {
-  const classes = buttonStyles({ variant, className });
   if (profile.email) {
     return (
-      <a href={`mailto:${profile.email}`} className={classes}>
+      <a
+        href={`mailto:${profile.email}`}
+        className={buttonStyles({ variant, className })}
+      >
         {children}
       </a>
     );
   }
   return (
-    <ExternalLink
+    <ExternalButtonLink
       href={profile.linkedinUrl}
       newTabHint={newTabHint}
-      className={classes}
+      variant={variant}
+      className={className}
     >
       {children}
-    </ExternalLink>
+    </ExternalButtonLink>
   );
 }

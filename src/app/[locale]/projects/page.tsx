@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ProjectExplorer } from "@/components/projects/ProjectExplorer";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
+import { ResultCount } from "@/components/projects/ResultCount";
 import { Section } from "@/components/ui/Section";
 import { projects } from "@/content/projects";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
-import { pluralize } from "@/lib/i18n";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
 import { PageTransition } from "@/components/layout/PageTransition";
@@ -38,6 +38,7 @@ export async function generateMetadata({
  * static HTML.
  *
  * @param props.params Route params containing the locale.
+ * @returns The project list page content.
  */
 export default async function ProjectsPage({
   params,
@@ -56,9 +57,11 @@ export default async function ProjectsPage({
         <Suspense
           fallback={
             <>
-              <p className="mb-6 font-mono text-sm text-muted">
-                {pluralize(locale, projects.length, labels.results)}
-              </p>
+              <ResultCount
+                count={projects.length}
+                locale={locale}
+                forms={labels.results}
+              />
               <ProjectGrid
                 projects={projects}
                 locale={locale}

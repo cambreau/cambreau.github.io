@@ -82,9 +82,9 @@ const query = (search: string): SearchParamsReader =>
   new URLSearchParams(search);
 
 const options = {
-  companies: getCompanies(all),
-  schools: getSchools(all),
-  technologies: getTechnologies(all),
+  companies: getCompanies(all, "fr"),
+  schools: getSchools(all, "fr"),
+  technologies: getTechnologies(all, "fr"),
 };
 
 describe("isProjectType", () => {
@@ -158,9 +158,9 @@ describe("filterProjects", () => {
 
 describe("option lists", () => {
   it("lists unique values sorted alphabetically, ignoring case", () => {
-    expect(getCompanies(all)).toEqual(["Acme", "Beta"]);
-    expect(getSchools(all)).toEqual(["École A"]);
-    expect(getTechnologies(all)).toEqual([
+    expect(getCompanies(all, "fr")).toEqual(["Acme", "Beta"]);
+    expect(getSchools(all, "fr")).toEqual(["École A"]);
+    expect(getTechnologies(all, "fr")).toEqual([
       "astro",
       "Next.js",
       "PHP",

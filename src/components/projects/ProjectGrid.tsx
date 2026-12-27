@@ -1,7 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { cn } from "@/lib/cn";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 import type { Project } from "@/types/project";
 import { ProjectCard, type ProjectCardHeadingLevel } from "./ProjectCard";
 
@@ -34,6 +33,9 @@ export type ProjectGridProps = {
  * Responsive grid of project cards, rendered as a list so screen readers
  * announce the number of projects. Entrance animations only run when the
  * visitor allows motion.
+ *
+ * @param props See {@link ProjectGridProps}.
+ * @returns A `<ul>` with one {@link ProjectCard} per project.
  */
 export function ProjectGrid({
   projects,
@@ -49,12 +51,7 @@ export function ProjectGrid({
       {projects.map((project, index) => (
         <li
           key={project.slug}
-          className={cn(
-            entrance === "scroll"
-              ? "reveal"
-              : "stagger motion-safe:animate-rise",
-          )}
-          style={entrance === "load" ? staggerStyle(index) : undefined}
+          {...(entrance === "load" ? riseIn(index) : { className: "reveal" })}
         >
           <ProjectCard
             project={project}

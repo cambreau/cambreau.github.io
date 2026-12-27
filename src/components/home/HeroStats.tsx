@@ -1,5 +1,5 @@
 import { cn } from "@/lib/cn";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
 
 /** One figure shown by {@link HeroStats}. */
 export type HeroStat = {
@@ -25,6 +25,9 @@ export type HeroStatsProps = {
  * Key figures of the portfolio as a description list. Each `dt` (label)
  * comes before its `dd` (number) in the DOM for screen readers, while
  * `flex-col-reverse` shows the number above the label.
+ *
+ * @param props See {@link HeroStatsProps}.
+ * @returns A `<dl>` with one entry per figure.
  */
 export function HeroStats({
   stats,
@@ -36,8 +39,10 @@ export function HeroStats({
       {stats.map((stat, index) => (
         <div
           key={stat.id}
-          className="flex flex-col-reverse gap-1 rounded-2xl border border-border bg-surface px-6 py-5 stagger motion-safe:animate-rise"
-          style={staggerStyle(startPosition + index)}
+          {...riseIn(
+            startPosition + index,
+            "flex flex-col-reverse gap-1 surface px-6 py-5",
+          )}
         >
           <dt className="text-xs font-bold tracking-widest text-muted uppercase">
             {stat.label}

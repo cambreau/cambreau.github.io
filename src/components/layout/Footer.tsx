@@ -15,21 +15,24 @@ export type FooterProps = {
   socialLinks: SocialLink[];
   /** `id` of the element the "back to top" link moves to (without `#`). */
   topTargetId: string;
-  /** Copyright year (default: current year at build time). */
-  year?: number;
+  /** Copyright year. */
+  year: number;
 };
 
 /**
  * Site footer (`<footer>` landmark): large sign-off with the owner's name,
  * links to external profiles (a `<nav>` with its own translated name), a
  * "back to top" link and the copyright notice.
+ *
+ * @param props See {@link FooterProps}.
+ * @returns The `<footer>` element.
  */
 export function Footer({
   dictionary,
   siteName,
   socialLinks,
   topTargetId,
-  year = new Date().getFullYear(),
+  year,
 }: FooterProps) {
   const { footer, common } = dictionary;
 
@@ -37,10 +40,7 @@ export function Footer({
     <footer className="mt-24 border-t border-border bg-surface/50">
       <Container className="py-12">
         <div className="flex flex-wrap items-end justify-between gap-8">
-          <p
-            aria-hidden="true"
-            className="font-display text-4xl font-black tracking-wide uppercase sm:text-5xl"
-          >
+          <p aria-hidden="true" className="heading heading-page">
             {siteName}
             <span className="text-highlight">.</span>
           </p>

@@ -7,6 +7,9 @@ export type ContainerProps = HTMLAttributes<HTMLDivElement>;
 /**
  * Centers content horizontally with a maximum width and responsive side
  * padding. Used by the header, footer and page sections so they align.
+ *
+ * @param props See {@link ContainerProps}.
+ * @returns A centered `<div>` with a maximum width.
  */
 export function Container({ className, ...props }: ContainerProps) {
   return (

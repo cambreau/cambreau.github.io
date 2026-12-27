@@ -1,17 +1,31 @@
 import { describe, expect, it } from "vitest";
-import { isActivePath, routes, switchLocalePath, withSearch } from "./routes";
+import {
+  isActivePath,
+  routes,
+  switchLocalePath,
+  withSearch,
+  withTrailingSlash,
+} from "./routes";
 
 describe("routes", () => {
   it("builds paths with the locale and a trailing slash", () => {
     expect(routes.home("fr")).toBe("/fr/");
-    expect(routes.project("en", "mon-projet")).toBe("/en/projects/mon-projet/");
+    expect(routes.project("en", "my-project")).toBe("/en/projects/my-project/");
+  });
+});
+
+describe("withTrailingSlash", () => {
+  it("adds the slash only when it is missing", () => {
+    expect(withTrailingSlash("/fr/projects")).toBe("/fr/projects/");
+    expect(withTrailingSlash("/fr/projects/")).toBe("/fr/projects/");
+    expect(withTrailingSlash("")).toBe("/");
   });
 });
 
 describe("switchLocalePath", () => {
   it("swaps the locale and keeps the rest of the path", () => {
-    expect(switchLocalePath("/fr/projects/mon-projet/", "en")).toBe(
-      "/en/projects/mon-projet/",
+    expect(switchLocalePath("/fr/projects/my-project/", "en")).toBe(
+      "/en/projects/my-project/",
     );
   });
 

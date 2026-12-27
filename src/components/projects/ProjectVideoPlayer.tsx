@@ -26,6 +26,9 @@ export type ProjectVideoPlayerProps = {
  *   locale is on by default.
  * - A video without captions is treated as a silent demo and muted, so a
  *   narrated video must provide captions (WCAG 1.2.2).
+ *
+ * @param props See {@link ProjectVideoPlayerProps}.
+ * @returns A `<video>` with its caption tracks and a download fallback.
  */
 export function ProjectVideoPlayer({
   video,
@@ -51,10 +54,7 @@ export function ProjectVideoPlayer({
       width={video.width}
       height={video.height}
       aria-label={localize(video.title, locale)}
-      className={cn(
-        "h-auto w-full rounded-2xl border border-border bg-surface",
-        className,
-      )}
+      className={cn("h-auto w-full surface", className)}
     >
       <source src={video.src} type={video.type ?? "video/mp4"} />
       {tracks.map(({ trackLocale, src }) => (

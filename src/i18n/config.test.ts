@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLocale, matchLocale } from "./config";
+import { foreignLang, isLocale, matchLocale } from "./config";
 
 describe("isLocale", () => {
   it("recognizes supported locales", () => {
@@ -16,5 +16,12 @@ describe("matchLocale", () => {
   it("falls back to the default locale", () => {
     expect(matchLocale(["de-DE"])).toBe("fr");
     expect(matchLocale([])).toBe("fr");
+  });
+});
+
+describe("foreignLang", () => {
+  it("marks every language except the default one", () => {
+    expect(foreignLang("en")).toBe("en");
+    expect(foreignLang("fr")).toBeUndefined();
   });
 });

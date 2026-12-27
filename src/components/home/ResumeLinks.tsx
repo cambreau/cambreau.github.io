@@ -1,5 +1,4 @@
-import { buttonStyles } from "@/components/ui/button-styles";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { Icon } from "@/components/ui/Icon";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
@@ -27,6 +26,9 @@ export type ResumeLinksProps = {
  * for the petrol band of the contact section. Each link declares the
  * document language (`hrefLang`) and type so assistive tech and browsers
  * know what they open.
+ *
+ * @param props See {@link ResumeLinksProps}.
+ * @returns The intro and the list of links, or `null` when there is no résumé.
  */
 export function ResumeLinks({
   resumes,
@@ -48,21 +50,17 @@ export function ResumeLinks({
       <ul className="flex flex-wrap justify-center gap-3">
         {orderResumesByLocale(resumes, locale).map((resume) => (
           <li key={resume.href}>
-            <ExternalLink
+            <ExternalButtonLink
               href={resume.href}
               hrefLang={resume.language}
               type="application/pdf"
               newTabHint={newTabHint}
-              className={buttonStyles({
-                variant: "secondary",
-                size: "sm",
-                className:
-                  "border-band-foreground bg-transparent text-band-foreground hover:bg-band-foreground/10",
-              })}
+              variant="outlineOnBand"
+              size="sm"
             >
               <Icon name="fileText" className="size-4" />
               {labels[resume.language]}
-            </ExternalLink>
+            </ExternalButtonLink>
           </li>
         ))}
       </ul>

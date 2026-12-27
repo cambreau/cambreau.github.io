@@ -4,6 +4,7 @@ import { formatFullDate } from "@/lib/format";
 import { interpolate, localize } from "@/lib/i18n";
 import { isTranslated } from "@/lib/recommendations";
 import type { Recommendation } from "@/types/recommendation";
+import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Icon } from "@/components/ui/Icon";
@@ -38,6 +39,9 @@ export type RecommendationCardProps = {
  * focus of the card, a quote mark in a tinted circle, the relationship as
  * a tinted pill and a petrol monogram avatar. A pointer-following glow (`data-spotlight`) is added on
  * hover.
+ *
+ * @param props See {@link RecommendationCardProps}.
+ * @returns The card, as a `<figure>`.
  */
 export function RecommendationCard({
   recommendation,
@@ -59,10 +63,7 @@ export function RecommendationCard({
       data-spotlight
       className="scroll-host relative h-full gap-5 overflow-hidden hover:border-control-border motion-safe:transition-colors sm:p-8"
     >
-      <span
-        aria-hidden="true"
-        className="inline-flex size-11 items-center justify-center rounded-full bg-tint text-tint-foreground"
-      >
+      <span aria-hidden="true" className="icon-circle size-11">
         <Icon name="quote" className="size-5" />
       </span>
       <div
@@ -105,9 +106,9 @@ export function RecommendationCard({
           </ExternalLink>
           <p className="-mt-2 text-muted">{authorTitle}</p>
           <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="rounded-full bg-tint px-3 py-0.5 text-xs font-bold text-tint-foreground">
+            <Badge className="px-3 font-sans">
               {localize(recommendation.relation, locale)}
-            </span>
+            </Badge>
             <time
               dateTime={recommendation.date}
               className="font-mono text-xs text-muted"

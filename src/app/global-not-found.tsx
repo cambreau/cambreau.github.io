@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LocaleLinks } from "@/components/i18n/LocaleLinks";
-import { defaultLocale, locales } from "@/i18n/config";
+import { defaultLocale, foreignLang, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { fontVariables } from "./fonts";
 import "./globals.css";
@@ -19,6 +19,8 @@ export const metadata: Metadata = {
  * page), so this page renders its own `<html>` and `<body>`. The visitor's
  * language is unknown here: the message is shown in every language, each
  * passage marked with its own `lang`.
+ *
+ * @returns A complete `<html>` document with the 404 message in every language.
  */
 export default function GlobalNotFound() {
   return (
@@ -30,7 +32,7 @@ export default function GlobalNotFound() {
             return (
               <section
                 key={locale}
-                lang={locale === defaultLocale ? undefined : locale}
+                lang={foreignLang(locale)}
                 aria-labelledby={`not-found-${locale}`}
               >
                 {locale === defaultLocale ? (

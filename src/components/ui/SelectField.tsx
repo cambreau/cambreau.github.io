@@ -1,7 +1,6 @@
 import { useId, type SelectHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 import { Icon } from "./Icon";
-import { eyebrowStyles } from "./text-styles";
 
 /** An option of {@link SelectField}. */
 export type SelectOption = {
@@ -30,6 +29,13 @@ export type SelectFieldProps = Omit<
  *
  * The browser arrow is replaced by a decorative chevron (`appearance-none`)
  * so it sits clear of the rounded edge and matches the accent color.
+ *
+ * **Accepted impurity:** the `id` linking the label to the control comes from
+ * React (`useId`), not from props. Callers would otherwise have to guarantee
+ * its uniqueness, and a duplicate would break the label for screen readers.
+ *
+ * @param props See {@link SelectFieldProps}.
+ * @returns The `<label>` and its `<select>`.
  */
 export function SelectField({
   label,
@@ -41,7 +47,7 @@ export function SelectField({
 
   return (
     <div className={cn("flex flex-col gap-1", className)}>
-      <label htmlFor={id} className={eyebrowStyles}>
+      <label htmlFor={id} className="eyebrow">
         {label}
       </label>
       <div className="group/select relative">
@@ -58,7 +64,7 @@ export function SelectField({
         </select>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-1.5 my-auto flex size-8 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover/select:bg-accent group-hover/select:text-accent-foreground motion-safe:transition-colors"
+          className="pointer-events-none absolute inset-y-0 right-1.5 my-auto icon-circle size-8 group-hover/select:bg-accent group-hover/select:text-accent-foreground motion-safe:transition-colors"
         >
           <Icon name="chevronDown" className="size-4" />
         </span>

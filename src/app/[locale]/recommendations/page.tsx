@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { RecommendationList } from "@/components/recommendations/RecommendationList";
-import { buttonStyles } from "@/components/ui/button-styles";
-import { ExternalLink } from "@/components/ui/ExternalLink";
+import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { Section } from "@/components/ui/Section";
 import { profile } from "@/content/profile";
 import { recommendations } from "@/content/recommendations";
@@ -34,6 +33,7 @@ export async function generateMetadata({
  * a link to the Recommendations section of the LinkedIn profile.
  *
  * @param props.params Route params containing the locale.
+ * @returns The recommendation page content.
  */
 export default async function RecommendationsPage({
   params,
@@ -49,13 +49,12 @@ export default async function RecommendationsPage({
         title={labels.title}
         intro={labels.intro}
         action={
-          <ExternalLink
+          <ExternalButtonLink
             href={profile.linkedinRecommendationsUrl}
             newTabHint={common.externalLinkHint}
-            className={buttonStyles()}
           >
             {labels.seeAllOnLinkedIn}
-          </ExternalLink>
+          </ExternalButtonLink>
         }
       >
         <RecommendationList

@@ -4,6 +4,7 @@ import { useId, useRef } from "react";
 import type { Locale } from "@/i18n/config";
 import { cn } from "@/lib/cn";
 import type { ProjectVideo } from "@/types/project";
+import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectVideoPlayer } from "./ProjectVideoPlayer";
 
@@ -53,6 +54,13 @@ export type ProjectVideoDialogProps = {
  *
  * The trigger sits above the card's stretched title link (`relative z-10`)
  * so both stay clickable.
+ *
+ * **Accepted impurity:** opening a `<dialog>` as a modal and playing or
+ * pausing a video are imperative browser APIs with no declarative equivalent,
+ * hence the refs. They are only used in event handlers, never during render.
+ *
+ * @param props See {@link ProjectVideoDialogProps}.
+ * @returns The preview button and its (initially closed) `<dialog>`.
  */
 export function ProjectVideoDialog({
   video,
@@ -68,19 +76,23 @@ export function ProjectVideoDialog({
   /** True from opening until the `close` event, which follows focus return. */
   const isDialogOpenRef = useRef(false);
 
-  /** Opens the modal window. */
+  /** Opens the modal window (DOM side effect). */
   function openDialog(): void {
     isDialogOpenRef.current = true;
     dialogRef.current?.showModal();
   }
 
-  /** Pauses the video when the window closes, whatever closed it. */
+  /** Pauses the video when the window closes, whatever closed it (DOM side effect). */
   function handleClose(): void {
     isDialogOpenRef.current = false;
     dialogRef.current?.querySelector("video")?.pause();
   }
 
-  /** Plays the muted preview, unless the visitor prefers reduced motion. */
+  /**
+   * Plays the muted preview, unless the visitor prefers reduced motion (DOM
+   * side effect). The preference is read on each call, so a change applies
+   * without reloading the page.
+   */
   function startPreview(): void {
     const preview = previewRef.current;
     if (!preview) return;
@@ -94,7 +106,7 @@ export function ProjectVideoDialog({
     if (!isDialogOpenRef.current) startPreview();
   }
 
-  /** Stops the preview and rewinds it to the poster frame. */
+  /** Stops the preview and rewinds it to the start (DOM side effect). */
   function stopPreview(): void {
     const preview = previewRef.current;
     if (!preview) return;
@@ -114,7 +126,7 @@ export function ProjectVideoDialog({
         onFocus={handleFocus}
         onBlur={stopPreview}
         className={cn(
-          "group/preview relative z-10 block w-full overflow-hidden rounded-xl border border-border bg-band text-left shadow-sm hover:border-control-border hover:shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300",
+          "group/preview relative z-10 block w-full overflow-hidden rounded-xl border border-border bg-band text-left shadow-sm hover:border-control-border hover:shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-control",
           className,
         )}
       >
@@ -142,8 +154,8 @@ export function ProjectVideoDialog({
             tabIndex={-1}
             className="aspect-[16/10] w-full bg-tint object-cover object-top"
           />
-          <span className="absolute inset-0 flex items-center justify-center bg-band-ink/20 group-hover/preview:bg-transparent group-focus-visible/preview:bg-transparent motion-safe:transition-colors motion-safe:duration-300">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-band-highlight text-band-ink shadow-lg group-hover/preview:scale-0 group-hover/preview:opacity-0 group-focus-visible/preview:scale-0 group-focus-visible/preview:opacity-0 motion-safe:transition-[transform,opacity] motion-safe:duration-300">
+          <span className="absolute inset-0 flex items-center justify-center bg-band-ink/20 group-hover/preview:bg-transparent group-focus-visible/preview:bg-transparent motion-safe:transition-colors motion-safe:duration-control">
+            <span className="inline-flex size-12 items-center justify-center rounded-full bg-band-highlight text-band-ink shadow-lg group-hover/preview:scale-0 group-hover/preview:opacity-0 group-focus-visible/preview:scale-0 group-focus-visible/preview:opacity-0 motion-safe:transition-[transform,opacity] motion-safe:duration-control">
               <Icon
                 name="play"
                 className="size-5 translate-x-0.5 fill-current"
@@ -157,20 +169,17 @@ export function ProjectVideoDialog({
         aria-labelledby={titleId}
         closedby="any"
         onClose={handleClose}
-        className="m-auto w-[min(60rem,calc(100%-2rem))] max-w-none rounded-3xl bg-surface p-4 text-foreground shadow-2xl backdrop:bg-band-ink/75 open:motion-safe:animate-rise sm:p-6"
+        className="m-auto w-[min(60rem,calc(100%-2rem))] max-w-none rounded-band bg-surface p-4 text-foreground shadow-2xl backdrop:bg-band-ink/75 open:motion-safe:animate-rise sm:p-6"
       >
         <div className="mb-4 flex items-center justify-between gap-4">
-          <h2
-            id={titleId}
-            className="border-l-4 border-highlight pl-3 font-display text-lg font-black tracking-wide text-accent uppercase sm:text-xl"
-          >
+          <Heading id={titleId} size="card" bar>
             {title}
-          </h2>
+          </Heading>
           <button
             type="button"
             aria-label={labels.close}
             onClick={() => dialogRef.current?.close()}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-tint text-tint-foreground hover:bg-accent hover:text-accent-foreground motion-safe:transition-colors"
+            className="icon-circle size-11 shrink-0 hover:bg-accent hover:text-accent-foreground motion-safe:transition-colors"
           >
             <Icon name="x" />
           </button>

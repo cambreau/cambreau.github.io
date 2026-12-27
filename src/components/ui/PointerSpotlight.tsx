@@ -7,18 +7,31 @@ const SPOTLIGHT_SELECTOR = "[data-spotlight]";
 
 /**
  * Feeds the pointer position to the spotlight effect defined in
- * `globals.css`: on each pointer move, sets `--spotlight-x` and
+ * `styles/elements.css`: on each pointer move, sets `--spotlight-x` and
  * `--spotlight-y` on the hovered `[data-spotlight]` element.
  *
  * A single document listener serves every card, so the cards themselves stay
  * Server Components. Updates are throttled to one per animation frame. The
  * glow only follows the user's own movement, so it is not auto-playing
  * motion. Renders nothing.
+ *
+ * **Accepted impurity:** following the pointer requires a document listener
+ * and direct style updates. Going through React state instead would re-render
+ * on every pointer move. Everything happens in an effect that removes the
+ * listener and cancels the pending frame on unmount.
+ *
+ * @returns Always `null`: the component only runs an effect.
  */
 export function PointerSpotlight() {
   useEffect(() => {
+    /** Id of the pending animation frame, or 0 when none is scheduled. */
     let frame = 0;
 
+    /**
+     * Schedules one position update for the hovered spotlight element.
+     *
+     * @param event Pointer event, used for its target and coordinates.
+     */
     const handlePointerMove = (event: PointerEvent): void => {
       if (frame || !(event.target instanceof Element)) return;
       const element = event.target.closest<HTMLElement>(SPOTLIGHT_SELECTOR);

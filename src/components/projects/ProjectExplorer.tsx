@@ -5,7 +5,6 @@ import { useMemo } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cn } from "@/lib/cn";
-import { pluralize } from "@/lib/i18n";
 import {
   filterProjects,
   getCompanies,
@@ -19,17 +18,16 @@ import {
 } from "@/lib/projects";
 import type { Project, ProjectType } from "@/types/project";
 import { Button } from "@/components/ui/Button";
-import { SelectField } from "@/components/ui/SelectField";
-import { eyebrowStyles, pillStyles } from "@/components/ui/text-styles";
-import { staggerStyle } from "@/lib/motion";
+import { riseIn } from "@/lib/motion";
+import { FilterSelect } from "./FilterSelect";
+import { projectTypeInkClasses } from "./project-type-styles";
 import { ProjectGrid } from "./ProjectGrid";
+import { ResultCount } from "./ResultCount";
 
 /** Decorative dot color of each type filter ("all" uses the accent). */
 const typeDotClasses: Record<ProjectType | "all", string> = {
   all: "bg-accent",
-  professional: "bg-professional-ink",
-  academic: "bg-academic-ink",
-  personal: "bg-personal-ink",
+  ...projectTypeInkClasses,
 };
 
 /** Props of {@link ProjectExplorer}. */
@@ -60,6 +58,15 @@ export type ProjectExplorerProps = {
  *   each change without moving focus.
  *
  * Must be rendered inside `<Suspense>` (it reads `useSearchParams`).
+ *
+ * **Accepted impurity:** the URL is the source of truth of the filters, so it
+ * has to be read (`usePathname`, `useSearchParams`) and written
+ * (`history.replaceState`, in event handlers only). Parsing, filtering and
+ * serializing are pure functions of `src/lib/projects.ts`.
+ *
+ * @param props See {@link ProjectExplorerProps}.
+ * @returns The filters, the live result count and the grid (omitted when
+ *   nothing matches).
  */
 export function ProjectExplorer({
   projects,
@@ -73,16 +80,21 @@ export function ProjectExplorer({
 
   const options = useMemo(
     () => ({
-      companies: getCompanies(projects),
-      schools: getSchools(projects),
-      technologies: getTechnologies(projects),
+      companies: getCompanies(projects, locale),
+      schools: getSchools(projects, locale),
+      technologies: getTechnologies(projects, locale),
     }),
-    [projects],
+    [projects, locale],
   );
   const filters = parseProjectFilters(searchParams, options);
   const visibleProjects = filterProjects(projects, filters);
 
-  /** Writes new filters to the URL, which re-renders the component. */
+  /**
+   * Writes new filters to the URL, which re-renders the component. This is
+   * the only side effect of the explorer.
+   *
+   * @param next Filters to write; they replace the current ones.
+   */
   const applyFilters = (next: ProjectFilters): void => {
     window.history.replaceState(
       null,
@@ -91,7 +103,11 @@ export function ProjectExplorer({
     );
   };
 
-  /** Selects a type; company and school filters depend on it, so they reset. */
+  /**
+   * Selects a type; company and school filters depend on it, so they reset.
+   *
+   * @param type Type to show, or `undefined` for every type.
+   */
   const selectType = (type: ProjectType | undefined): void => {
     applyFilters({ type, technology: filters.technology });
   };
@@ -109,13 +125,13 @@ export function ProjectExplorer({
       <div
         role="group"
         aria-label={filterLabels.label}
-        className="mb-10 flex flex-col gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
-        style={staggerStyle(2)}
+        {...riseIn(
+          2,
+          "mb-10 flex flex-col gap-6 rounded-card accent-bar bg-tint/60 p-4 sm:p-6",
+        )}
       >
         <fieldset>
-          <legend className={cn("mb-3", eyebrowStyles)}>
-            {filterLabels.typeLegend}
-          </legend>
+          <legend className="mb-3 eyebrow">{filterLabels.typeLegend}</legend>
           <div className="flex flex-wrap gap-2">
             {typeButtons.map(({ type, label }) => {
               const isPressed = filters.type === type;
@@ -145,53 +161,31 @@ export function ProjectExplorer({
 
         <div className="flex flex-wrap items-end gap-4">
           {filters.type === "professional" && options.companies.length > 0 && (
-            <SelectField
+            <FilterSelect
               label={filterLabels.companyLabel}
-              value={filters.company ?? ""}
-              onChange={(event) =>
-                applyFilters({
-                  ...filters,
-                  company: event.target.value || undefined,
-                })
-              }
-              options={[
-                { value: "", label: filterLabels.allCompanies },
-                ...options.companies.map((value) => ({ value, label: value })),
-              ]}
-              className="min-w-56"
+              allLabel={filterLabels.allCompanies}
+              values={options.companies}
+              value={filters.company}
+              onValueChange={(company) => applyFilters({ ...filters, company })}
             />
           )}
           {filters.type === "academic" && options.schools.length > 0 && (
-            <SelectField
+            <FilterSelect
               label={filterLabels.schoolLabel}
-              value={filters.school ?? ""}
-              onChange={(event) =>
-                applyFilters({
-                  ...filters,
-                  school: event.target.value || undefined,
-                })
-              }
-              options={[
-                { value: "", label: filterLabels.allSchools },
-                ...options.schools.map((value) => ({ value, label: value })),
-              ]}
-              className="min-w-56"
+              allLabel={filterLabels.allSchools}
+              values={options.schools}
+              value={filters.school}
+              onValueChange={(school) => applyFilters({ ...filters, school })}
             />
           )}
-          <SelectField
+          <FilterSelect
             label={filterLabels.technologyLabel}
-            value={filters.technology ?? ""}
-            onChange={(event) =>
-              applyFilters({
-                ...filters,
-                technology: event.target.value || undefined,
-              })
+            allLabel={filterLabels.allTechnologies}
+            values={options.technologies}
+            value={filters.technology}
+            onValueChange={(technology) =>
+              applyFilters({ ...filters, technology })
             }
-            options={[
-              { value: "", label: filterLabels.allTechnologies },
-              ...options.technologies.map((value) => ({ value, label: value })),
-            ]}
-            className="min-w-56"
           />
           {hasActiveFilters(filters) && (
             <Button variant="ghost" size="sm" onClick={() => applyFilters({})}>
@@ -201,9 +195,12 @@ export function ProjectExplorer({
         </div>
       </div>
 
-      <p role="status" className={cn("mb-6", pillStyles)}>
-        {pluralize(locale, visibleProjects.length, labels.results)}
-      </p>
+      <ResultCount
+        count={visibleProjects.length}
+        locale={locale}
+        forms={labels.results}
+        live
+      />
 
       {visibleProjects.length > 0 && (
         <ProjectGrid

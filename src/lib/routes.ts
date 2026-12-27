@@ -38,6 +38,19 @@ export const routes = {
 } as const;
 
 /**
+ * Adds the trailing slash every URL of the site ends with, when missing.
+ *
+ * @param path Path without query string.
+ * @returns The path, always ending with `/`.
+ *
+ * @example
+ * withTrailingSlash("/fr/projects"); // "/fr/projects/"
+ */
+export function withTrailingSlash(path: string): string {
+  return path.endsWith("/") ? path : `${path}/`;
+}
+
+/**
  * Swaps the locale of a path to get the same page in another language.
  * When the path does not start with a locale, returns the target locale's
  * home page. The result always ends with `/`.
@@ -53,8 +66,7 @@ export const routes = {
 export function switchLocalePath(pathname: string, target: Locale): string {
   const [, first = "", ...rest] = pathname.split("/");
   if (!isLocale(first)) return routes.home(target);
-  const path = ["", target, ...rest].join("/");
-  return path.endsWith("/") ? path : `${path}/`;
+  return withTrailingSlash(["", target, ...rest].join("/"));
 }
 
 /**
@@ -72,10 +84,8 @@ export function isActivePath(
   href: string,
   exact = false,
 ): boolean {
-  const normalize = (path: string): string =>
-    path.endsWith("/") ? path : `${path}/`;
-  const current = normalize(pathname);
-  const target = normalize(href);
+  const current = withTrailingSlash(pathname);
+  const target = withTrailingSlash(href);
   return exact ? current === target : current.startsWith(target);
 }
 

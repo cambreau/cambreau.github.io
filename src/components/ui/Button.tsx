@@ -18,6 +18,9 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
  * `type="button"` so it never submits a form by accident.
  *
  * For a toggle (e.g. a filter), pass `aria-pressed`.
+ *
+ * @param props See {@link ButtonProps}.
+ * @returns A styled `<button>`.
  */
 export function Button({
   variant,

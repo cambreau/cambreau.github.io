@@ -9,6 +9,9 @@ export type SkipLinkProps = {
 /**
  * "Skip to main content" link (WCAG 2.4.1). Hidden until it receives
  * keyboard focus; it must be the first focusable element of the page.
+ *
+ * @param props See {@link SkipLinkProps}.
+ * @returns An `<a>` that is only visible when focused.
  */
 export function SkipLink({ targetId, label }: SkipLinkProps) {
   return (

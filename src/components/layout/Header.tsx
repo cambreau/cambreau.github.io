@@ -23,6 +23,9 @@ export type HeaderProps = {
  *
  * Sticky and translucent (blurred backdrop). Its view transition name keeps
  * it in place while the page content animates during navigation.
+ *
+ * @param props See {@link HeaderProps}.
+ * @returns The `<header>` element.
  */
 export function Header({ locale, dictionary, siteName }: HeaderProps) {
   const { nav, languageSwitcher } = dictionary;
@@ -44,7 +47,7 @@ export function Header({ locale, dictionary, siteName }: HeaderProps) {
         >
           <Monogram
             name={siteName}
-            className="size-9 text-sm motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-12"
+            className="size-9 text-sm motion-safe:transition-transform motion-safe:duration-card motion-safe:group-hover:rotate-12"
           />
           {siteName}
         </Link>
