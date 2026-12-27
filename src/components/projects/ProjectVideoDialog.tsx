@@ -65,9 +65,18 @@ export function ProjectVideoDialog({
   const titleId = useId();
 
   const previewRef = useRef<HTMLVideoElement>(null);
+  /** True from opening until the `close` event, which follows focus return. */
+  const isDialogOpenRef = useRef(false);
+
+  /** Opens the modal window. */
+  function openDialog(): void {
+    isDialogOpenRef.current = true;
+    dialogRef.current?.showModal();
+  }
 
   /** Pauses the video when the window closes, whatever closed it. */
   function handleClose(): void {
+    isDialogOpenRef.current = false;
     dialogRef.current?.querySelector("video")?.pause();
   }
 
@@ -78,6 +87,11 @@ export function ProjectVideoDialog({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // play() rejects when interrupted by a quick pointer exit: harmless.
     preview.play().catch(() => {});
+  }
+
+  /** Starts the preview on focus, except when closing the window returns it. */
+  function handleFocus(): void {
+    if (!isDialogOpenRef.current) startPreview();
   }
 
   /** Stops the preview and rewinds it to the poster frame. */
@@ -94,10 +108,10 @@ export function ProjectVideoDialog({
         type="button"
         aria-haspopup="dialog"
         aria-label={labels.triggerLabel}
-        onClick={() => dialogRef.current?.showModal()}
+        onClick={openDialog}
         onPointerEnter={startPreview}
         onPointerLeave={stopPreview}
-        onFocus={startPreview}
+        onFocus={handleFocus}
         onBlur={stopPreview}
         className={cn(
           "group/preview relative z-10 block w-full overflow-hidden rounded-xl border border-border bg-band text-left shadow-sm hover:border-control-border hover:shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300",
