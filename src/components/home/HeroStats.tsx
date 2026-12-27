@@ -36,7 +36,7 @@ export function HeroStats({
       {stats.map((stat, index) => (
         <div
           key={stat.id}
-          className="flex flex-col-reverse gap-1 rounded-2xl border border-border bg-surface px-6 py-5 stagger motion-safe:animate-rise"
+          className="flex flex-col-reverse gap-1 rounded-card border border-border bg-surface px-6 py-5 stagger motion-safe:animate-rise"
           style={staggerStyle(startPosition + index)}
         >
           <dt className="text-xs font-bold tracking-widest text-muted uppercase">

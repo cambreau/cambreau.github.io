@@ -3,7 +3,19 @@
  */
 
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+/**
+ * `twMerge` aware of the custom radius and duration tokens of
+ * `src/app/styles/theme.css`. Without this, `rounded-card` and `rounded-xl`
+ * would both be kept.
+ */
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: { radius: ["card", "band"] },
+    classGroups: { duration: [{ duration: ["control", "card"] }] },
+  },
+});
 
 /**
  * Joins class names and resolves Tailwind conflicts: the **last** class of a

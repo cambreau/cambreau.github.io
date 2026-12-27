@@ -52,7 +52,7 @@ export function ProjectVideoPlayer({
       height={video.height}
       aria-label={localize(video.title, locale)}
       className={cn(
-        "h-auto w-full rounded-2xl border border-border bg-surface",
+        "h-auto w-full rounded-card border border-border bg-surface",
         className,
       )}
     >

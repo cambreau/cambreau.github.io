@@ -44,7 +44,7 @@ export function Header({ locale, dictionary, siteName }: HeaderProps) {
         >
           <Monogram
             name={siteName}
-            className="size-9 text-sm motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-12"
+            className="size-9 text-sm motion-safe:transition-transform motion-safe:duration-card motion-safe:group-hover:rotate-12"
           />
           {siteName}
         </Link>

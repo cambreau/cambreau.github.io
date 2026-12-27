@@ -82,12 +82,12 @@ export function ProjectCard({
   return (
     <Card
       data-spotlight
-      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-500 motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] motion-safe:has-focus-visible:-translate-y-1"
+      className="group relative h-full gap-4 overflow-hidden pl-8 hover:border-control-border has-focus-visible:border-control-border motion-safe:transition-[transform,border-color,box-shadow] motion-safe:duration-card motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-[0_24px_48px_-24px_color-mix(in_oklab,var(--color-accent)_35%,transparent)] motion-safe:has-focus-visible:-translate-y-1"
     >
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-y-0 left-0 w-1.5 origin-top scale-y-[0.3] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-y-100",
+          "absolute inset-y-0 left-0 w-1.5 origin-top scale-y-[0.3] motion-safe:transition-transform motion-safe:duration-card motion-safe:group-hover:scale-y-100",
           stripeClasses[project.type],
         )}
       />
@@ -119,7 +119,7 @@ export function ProjectCard({
         </span>
         <span
           aria-hidden="true"
-          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-500 motion-safe:group-hover:rotate-45"
+          className="inline-flex size-9 items-center justify-center rounded-full bg-tint text-tint-foreground group-hover:bg-accent group-hover:text-accent-foreground motion-safe:transition-[color,background-color,transform] motion-safe:duration-card motion-safe:group-hover:rotate-45"
         >
           <Icon name="arrowUpRight" />
         </span>
@@ -138,7 +138,7 @@ export function ProjectCard({
       <Heading className="font-display text-xl leading-tight font-black tracking-wide uppercase">
         <Link
           href={routes.project(locale, project.slug)}
-          className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-2xl motion-safe:transition-colors"
+          className="rounded-sm group-hover:text-accent after:absolute after:inset-0 after:rounded-card motion-safe:transition-colors"
         >
           <ViewTransition
             name={projectTitleTransitionName(project.slug)}

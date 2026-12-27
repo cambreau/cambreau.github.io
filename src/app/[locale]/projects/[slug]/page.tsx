@@ -143,7 +143,7 @@ export default async function ProjectPage({
         </Link>
 
         <article aria-labelledby="project-title" className="mt-6">
-          <header className="relative isolate flex flex-col gap-4 overflow-hidden rounded-3xl bg-band p-6 text-band-foreground sm:p-10">
+          <header className="relative isolate flex flex-col gap-4 overflow-hidden rounded-band bg-band p-6 text-band-foreground sm:p-10">
             <span
               aria-hidden="true"
               className="absolute inset-0 -z-10 dot-grid [mask-image:radial-gradient(circle_at_100%_0%,black,transparent_60%)] text-band-foreground/60"
@@ -180,7 +180,7 @@ export default async function ProjectPage({
           </header>
 
           <dl
-            className="mt-6 grid gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
+            className="mt-6 grid gap-6 rounded-card border-l-4 border-highlight bg-tint/60 p-6 stagger motion-safe:animate-rise sm:grid-cols-2 sm:p-8"
             style={staggerStyle(2)}
           >
             {facts.map(({ term, value }) => (
@@ -209,7 +209,7 @@ export default async function ProjectPage({
               alt={localize(project.image.alt, locale)}
               width={project.image.width}
               height={project.image.height}
-              className="reveal mt-10 h-auto w-full rounded-2xl border border-border"
+              className="reveal mt-10 h-auto w-full rounded-card border border-border"
             />
           )}
 

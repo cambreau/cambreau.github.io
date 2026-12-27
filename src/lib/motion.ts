@@ -1,5 +1,5 @@
 /**
- * @file Helpers for the entrance animations defined in `globals.css`.
+ * @file Helpers for the entrance animations defined in `styles/motion.css`.
  */
 
 import type { CSSProperties } from "react";

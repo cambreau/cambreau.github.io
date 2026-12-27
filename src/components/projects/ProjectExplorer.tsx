@@ -109,7 +109,7 @@ export function ProjectExplorer({
       <div
         role="group"
         aria-label={filterLabels.label}
-        className="mb-10 flex flex-col gap-6 rounded-2xl border-l-4 border-highlight bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
+        className="mb-10 flex flex-col gap-6 rounded-card border-l-4 border-highlight bg-tint/60 p-4 stagger motion-safe:animate-rise sm:p-6"
         style={staggerStyle(2)}
       >
         <fieldset>

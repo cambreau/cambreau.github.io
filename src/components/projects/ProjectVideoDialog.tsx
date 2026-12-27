@@ -100,7 +100,7 @@ export function ProjectVideoDialog({
         onFocus={startPreview}
         onBlur={stopPreview}
         className={cn(
-          "group/preview relative z-10 block w-full overflow-hidden rounded-xl border border-border bg-band text-left shadow-sm hover:border-control-border hover:shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300",
+          "group/preview relative z-10 block w-full overflow-hidden rounded-xl border border-border bg-band text-left shadow-sm hover:border-control-border hover:shadow-md motion-safe:transition-[border-color,box-shadow] motion-safe:duration-control",
           className,
         )}
       >
@@ -128,8 +128,8 @@ export function ProjectVideoDialog({
             tabIndex={-1}
             className="aspect-[16/10] w-full bg-tint object-cover object-top"
           />
-          <span className="absolute inset-0 flex items-center justify-center bg-band-ink/20 group-hover/preview:bg-transparent group-focus-visible/preview:bg-transparent motion-safe:transition-colors motion-safe:duration-300">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-band-highlight text-band-ink shadow-lg group-hover/preview:scale-0 group-hover/preview:opacity-0 group-focus-visible/preview:scale-0 group-focus-visible/preview:opacity-0 motion-safe:transition-[transform,opacity] motion-safe:duration-300">
+          <span className="absolute inset-0 flex items-center justify-center bg-band-ink/20 group-hover/preview:bg-transparent group-focus-visible/preview:bg-transparent motion-safe:transition-colors motion-safe:duration-control">
+            <span className="inline-flex size-12 items-center justify-center rounded-full bg-band-highlight text-band-ink shadow-lg group-hover/preview:scale-0 group-hover/preview:opacity-0 group-focus-visible/preview:scale-0 group-focus-visible/preview:opacity-0 motion-safe:transition-[transform,opacity] motion-safe:duration-control">
               <Icon
                 name="play"
                 className="size-5 translate-x-0.5 fill-current"
@@ -143,7 +143,7 @@ export function ProjectVideoDialog({
         aria-labelledby={titleId}
         closedby="any"
         onClose={handleClose}
-        className="m-auto w-[min(60rem,calc(100%-2rem))] max-w-none rounded-3xl bg-surface p-4 text-foreground shadow-2xl backdrop:bg-band-ink/75 open:motion-safe:animate-rise sm:p-6"
+        className="m-auto w-[min(60rem,calc(100%-2rem))] max-w-none rounded-band bg-surface p-4 text-foreground shadow-2xl backdrop:bg-band-ink/75 open:motion-safe:animate-rise sm:p-6"
       >
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2

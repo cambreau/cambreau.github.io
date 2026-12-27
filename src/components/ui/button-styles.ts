@@ -29,7 +29,7 @@ export type ButtonStyleOptions = {
  * hover (only when motion is allowed).
  */
 const baseClasses =
-  "group/button inline-flex items-center justify-center gap-2 rounded-full font-bold disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[color,background-color,border-color,box-shadow,transform] motion-safe:duration-300 [&_svg]:motion-safe:transition-transform [&_svg]:motion-safe:duration-300 hover:[&_svg]:motion-safe:translate-x-0.5";
+  "group/button inline-flex items-center justify-center gap-2 rounded-full font-bold disabled:cursor-not-allowed disabled:opacity-60 motion-safe:transition-[color,background-color,border-color,box-shadow,transform] motion-safe:duration-control [&_svg]:motion-safe:transition-transform [&_svg]:motion-safe:duration-control hover:[&_svg]:motion-safe:translate-x-0.5";
 
 /** Classes of each variant. */
 const variantClasses: Record<ButtonVariant, string> = {

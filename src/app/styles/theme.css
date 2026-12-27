@@ -1,0 +1,120 @@
+/*
+ * Theme: every design token of the site (colors, fonts, radii, durations,
+ * easings). Components only use these tokens, never raw values.
+ */
+
+:root {
+  --background: #f6fafb;
+  --surface: #fff;
+  --foreground: #1b1f23;
+  --muted: #56616a;
+  --border: #d3dde1;
+  --control-border: #6b7a82;
+  --accent: #17566a;
+  --accent-hover: #10404f;
+  --accent-foreground: #fff;
+  --highlight: #f2b632;
+  --tint: #e6f2f5;
+  --tint-foreground: #17566a;
+  --band: #17566a;
+  --band-foreground: #fff;
+  --band-muted: #d1dde1;
+  --band-highlight: #ffd166;
+  --band-ink: #10181d;
+  --focus: #17566a;
+
+  /* Project type tags: solid petrol, plum, ochre (résumé palette). */
+  --professional-bg: #17566a;
+  --professional-fg: #fff;
+  --professional-ink: #17566a;
+  --academic-bg: #ebe3f2;
+  --academic-fg: #4a2c6e;
+  --academic-ink: #7d5aa6;
+  --personal-bg: #fbeac2;
+  --personal-fg: #5c4000;
+  --personal-ink: #b07800;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --spotlight-strength: 7%;
+    --background: #0e1b21;
+    --surface: #142830;
+    --foreground: #e8f0f2;
+    --muted: #a3b4bb;
+    --border: #23404b;
+    --control-border: #6f8790;
+    --accent: #f2b632;
+    --accent-hover: #ffd166;
+    --accent-foreground: #10181d;
+    --highlight: #f2b632;
+    --tint: #123a47;
+    --tint-foreground: #bfe3ee;
+    --band: #17566a;
+    --band-foreground: #fff;
+    --band-muted: #d1dde1;
+    --band-highlight: #ffd166;
+    --band-ink: #10181d;
+    --focus: #f2b632;
+    --professional-bg: #7cc4d8;
+    --professional-fg: #0b2a33;
+    --professional-ink: #7cc4d8;
+    --academic-bg: #35274a;
+    --academic-fg: #e2d5f2;
+    --academic-ink: #b493dc;
+    --personal-bg: #4a3a12;
+    --personal-fg: #ffe6a3;
+    --personal-ink: #f2b632;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-control-border: var(--control-border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-tint: var(--tint);
+  --color-tint-foreground: var(--tint-foreground);
+  --color-band: var(--band);
+  --color-band-foreground: var(--band-foreground);
+  --color-band-muted: var(--band-muted);
+  --color-band-highlight: var(--band-highlight);
+  --color-band-ink: var(--band-ink);
+  --color-focus: var(--focus);
+  --color-professional-bg: var(--professional-bg);
+  --color-professional-fg: var(--professional-fg);
+  --color-professional-ink: var(--professional-ink);
+  --color-academic-bg: var(--academic-bg);
+  --color-academic-fg: var(--academic-fg);
+  --color-academic-ink: var(--academic-ink);
+  --color-personal-bg: var(--personal-bg);
+  --color-personal-fg: var(--personal-fg);
+  --color-personal-ink: var(--personal-ink);
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Shape and rhythm. `rounded-card` is for cards, panels and media,
+ * `rounded-band` for large surfaces (petrol bands, dialogs); pills and
+ * controls use Tailwind's `rounded-full`. `duration-control` is for small
+ * controls, `duration-card` for larger movements.
+ *
+ * A name added here in the radius or duration scale must also be declared in
+ * `src/lib/cn.ts`, so that `cn()` can resolve conflicts.
+ */
+@theme {
+  --radius-card: 1rem;
+  --radius-band: 1.5rem;
+  --transition-duration-control: 300ms;
+  --transition-duration-card: 500ms;
+  --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-wipe: cubic-bezier(0.65, 0, 0.35, 1);
+}
