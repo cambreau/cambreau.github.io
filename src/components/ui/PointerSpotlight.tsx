@@ -32,7 +32,7 @@ export function PointerSpotlight() {
      *
      * @param event Pointer event, used for its target and coordinates.
      */
-    const handlePointerMove = (event: PointerEvent) => {
+    const handlePointerMove = (event: PointerEvent): void => {
       if (frame || !(event.target instanceof Element)) return;
       const element = event.target.closest<HTMLElement>(SPOTLIGHT_SELECTOR);
       if (!element) return;

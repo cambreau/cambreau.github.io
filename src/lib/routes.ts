@@ -14,26 +14,27 @@ export const routes = {
    * @param locale Page locale.
    * @returns Path, e.g. `/fr/`.
    */
-  home: (locale: Locale) => `/${locale}/`,
+  home: (locale: Locale): string => `/${locale}/`,
   /**
    * Project list.
    * @param locale Page locale.
    * @returns Path, e.g. `/fr/projects/`.
    */
-  projects: (locale: Locale) => `/${locale}/projects/`,
+  projects: (locale: Locale): string => `/${locale}/projects/`,
   /**
    * Project details.
    * @param locale Page locale.
    * @param slug Project identifier.
    * @returns Path, e.g. `/fr/projects/my-project/`.
    */
-  project: (locale: Locale, slug: string) => `/${locale}/projects/${slug}/`,
+  project: (locale: Locale, slug: string): string =>
+    `/${locale}/projects/${slug}/`,
   /**
    * Recommendation list.
    * @param locale Page locale.
    * @returns Path, e.g. `/fr/recommendations/`.
    */
-  recommendations: (locale: Locale) => `/${locale}/recommendations/`,
+  recommendations: (locale: Locale): string => `/${locale}/recommendations/`,
 } as const;
 
 /**

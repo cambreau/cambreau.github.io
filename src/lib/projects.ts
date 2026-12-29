@@ -259,7 +259,7 @@ export function parseProjectFilters(
    * @param allowed Accepted values.
    * @returns The value, or `undefined` when it is missing or not allowed.
    */
-  const read = (name: string, allowed: string[]) => {
+  const read = (name: string, allowed: string[]): string | undefined => {
     const value = params.get(name);
     return value && allowed.includes(value) ? value : undefined;
   };

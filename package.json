@@ -11,7 +11,7 @@
     "preview": "npx --yes serve@latest out",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "npm run lint:js && npm run lint:css && npm run lint:no-important",
-    "lint:js": "eslint",
+    "lint:js": "next typegen && eslint",
     "lint:css": "stylelint \"src/**/*.css\"",
     "lint:no-important": "node scripts/check-no-important.mjs src",
     "format": "prettier --write .",

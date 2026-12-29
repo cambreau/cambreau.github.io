@@ -10,13 +10,19 @@ import { intlLocales, type Locale } from "@/i18n/config";
  *
  * @param iso ISO date.
  * @returns The matching date at UTC midnight.
- * @throws {RangeError} When the string is not a valid ISO date.
+ * @throws {RangeError} When the string is not a valid ISO date, or is a day
+ * that does not exist (`2025-13`, `2025-02-31`).
  */
 export function parseIsoDate(iso: string): Date {
   const match = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$/.exec(iso);
   if (!match) throw new RangeError(`Invalid ISO date: "${iso}"`);
   const [, year, month = "01", day = "01"] = match;
-  return new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
+  // `Date.UTC` rolls impossible dates over (month 13 → next January).
+  if (date.toISOString().slice(0, 10) !== `${year}-${month}-${day}`) {
+    throw new RangeError(`Invalid ISO date: "${iso}"`);
+  }
+  return date;
 }
 
 /**

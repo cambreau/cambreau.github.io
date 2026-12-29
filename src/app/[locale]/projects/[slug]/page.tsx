@@ -13,6 +13,7 @@ import { ExternalButtonLink } from "@/components/ui/ExternalButtonLink";
 import { Heading } from "@/components/ui/Heading";
 import { Icon } from "@/components/ui/Icon";
 import { projects } from "@/content/projects";
+import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { resolveLocale } from "@/i18n/server";
 import { formatDateRange } from "@/lib/format";
@@ -21,7 +22,7 @@ import { riseIn } from "@/lib/motion";
 import { findProjectBySlug } from "@/lib/projects";
 import { routes } from "@/lib/routes";
 import { buildAlternates } from "@/lib/seo";
-import type { ProjectLinks } from "@/types/project";
+import type { Project, ProjectLinks } from "@/types/project";
 
 /** Only the listed projects exist: any other slug is a 404. */
 export const dynamicParams = false;
@@ -32,7 +33,7 @@ export const dynamicParams = false;
  *
  * @returns The `slug` param of every project.
  */
-export function generateStaticParams() {
+export function generateStaticParams(): Pick<Project, "slug">[] {
   return projects.map(({ slug }) => ({ slug }));
 }
 
@@ -48,7 +49,7 @@ export function generateStaticParams() {
  */
 async function resolveProject(
   params: PageProps<"/[locale]/projects/[slug]">["params"],
-) {
+): Promise<{ locale: Locale; project: Project }> {
   const locale = await resolveLocale(params);
   const project = findProjectBySlug(projects, (await params).slug);
   if (!project) notFound();

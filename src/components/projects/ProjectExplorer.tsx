@@ -95,7 +95,7 @@ export function ProjectExplorer({
    *
    * @param next Filters to write; they replace the current ones.
    */
-  const applyFilters = (next: ProjectFilters) => {
+  const applyFilters = (next: ProjectFilters): void => {
     window.history.replaceState(
       null,
       "",
@@ -108,7 +108,7 @@ export function ProjectExplorer({
    *
    * @param type Type to show, or `undefined` for every type.
    */
-  const selectType = (type: ProjectType | undefined) => {
+  const selectType = (type: ProjectType | undefined): void => {
     applyFilters({ type, technology: filters.technology });
   };
 
