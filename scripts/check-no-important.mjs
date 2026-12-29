@@ -87,8 +87,11 @@ const DASHLESS_UTILITIES = [
  */
 const VARIANTS = String.raw`(?:(?:[\w@*/-]|\[(?:[^[\]]|\[[^[\]]*\])*\]|\([^()]*\))+:)*`;
 
-/** Character of a utility, or a whole arbitrary value (`[10px]`). */
-const UTILITY_PART = String.raw`(?:[\w./%#()-]|\[[^[\]]*\])`;
+/**
+ * Character of a utility, or a whole arbitrary value (`[10px]`), which may
+ * contain one level of nested brackets (`[[full]_1fr]`).
+ */
+const UTILITY_PART = String.raw`(?:[\w./%#()-]|\[(?:[^[\]]|\[[^[\]]*\])*\])`;
 
 /** Utility name: with a dash (`mt-0`, `-mt-2`) or listed as dashless. */
 const UTILITY = `(?:-?[a-z]${UTILITY_PART}*-${UTILITY_PART}+|${DASHLESS_UTILITIES})`;

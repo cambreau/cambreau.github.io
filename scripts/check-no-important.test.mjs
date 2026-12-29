@@ -30,6 +30,8 @@ describe("findImportantUsages", () => {
     "data-[open]:mt-0!",
     "md:hover:!-mt-2",
     "w-[calc(100%-2rem)]!",
+    "!grid-cols-[[full]_1fr]",
+    "p-[theme(spacing[1])]!",
     "!hidden",
     "md:flex!",
   ])("detects %s", (token) => {
