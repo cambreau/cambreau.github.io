@@ -33,6 +33,12 @@ const SCANNED_EXTENSIONS = new Set([
 /** Directories that are never scanned. */
 const IGNORED_DIRECTORIES = new Set(["node_modules", ".next", "out", "build"]);
 
+/**
+ * Directories holding displayed text rather than classes. Dashless utilities
+ * are ordinary words there ("100% static!"), so they are not reported.
+ */
+const PROSE_DIRECTORIES = ["src/i18n/dictionaries", "src/content"];
+
 /** CSS `! important` declaration (optional whitespace, case-insensitive). */
 const CSS_IMPORTANT_PATTERN = /!\s*important/i;
 
@@ -93,16 +99,27 @@ const VARIANTS = String.raw`(?:(?:[\w@*/-]|\[(?:[^[\]]|\[[^[\]]*\])*\]|\([^()]*\
  */
 const UTILITY_PART = String.raw`(?:[\w./%#()-]|\[(?:[^[\]]|\[[^[\]]*\])*\])`;
 
-/** Utility name: with a dash (`mt-0`, `-mt-2`) or listed as dashless. */
-const UTILITY = `(?:-?[a-z]${UTILITY_PART}*-${UTILITY_PART}+|${DASHLESS_UTILITIES})`;
+/** Utility name with a dash (`mt-0`, `-mt-2`). */
+const DASHED_UTILITY = `-?[a-z]${UTILITY_PART}*-${UTILITY_PART}+`;
 
 /**
- * Token that looks like a Tailwind class with the important modifier:
+ * Builds the pattern of a Tailwind class with the important modifier:
  * optional variants, then a `!` before or after the utility.
+ *
+ * @param {string} utility Pattern source of the utility names to match.
+ * @returns {RegExp} Pattern matching a whole token.
  */
-const TAILWIND_IMPORTANT_PATTERN = new RegExp(
-  `^${VARIANTS}(?:!${UTILITY}|${UTILITY}!)$`,
+function buildImportantPattern(utility) {
+  return new RegExp(`^${VARIANTS}(?:!(?:${utility})|(?:${utility})!)$`);
+}
+
+/** Important modifier on any known utility, for files containing classes. */
+const CLASS_IMPORTANT_PATTERN = buildImportantPattern(
+  `${DASHED_UTILITY}|${DASHLESS_UTILITIES}`,
 );
+
+/** Important modifier on dashed utilities only, for displayed text. */
+const PROSE_IMPORTANT_PATTERN = buildImportantPattern(DASHED_UTILITY);
 
 /**
  * @typedef {object} ImportantUsage
@@ -148,13 +165,28 @@ function listStringLiterals(source, extension) {
 }
 
 /**
+ * Tells whether a file holds displayed text (dictionaries, content).
+ *
+ * @param {string} file File path, relative to the project root.
+ * @returns {boolean} True inside one of the prose directories.
+ */
+export function isProseFile(file) {
+  const normalized = path.normalize(file).split(path.sep).join("/");
+  return PROSE_DIRECTORIES.some((directory) =>
+    normalized.startsWith(`${directory}/`),
+  );
+}
+
+/**
  * Finds `!important` usages in a source file's content.
  *
  * @param {string} source File content.
  * @param {string} extension File extension, including the dot (e.g. `.tsx`).
+ * @param {boolean} [isProse] Whether the file holds displayed text, where
+ *   dashless utilities are not reported.
  * @returns {ImportantUsage[]} Occurrences found, in file order.
  */
-export function findImportantUsages(source, extension) {
+export function findImportantUsages(source, extension, isProse = false) {
   /** @type {ImportantUsage[]} */
   const usages = [];
 
@@ -167,9 +199,10 @@ export function findImportantUsages(source, extension) {
 
   if (extension === ".css") return usages;
 
+  const pattern = isProse ? PROSE_IMPORTANT_PATTERN : CLASS_IMPORTANT_PATTERN;
   for (const { text, start } of listStringLiterals(source, extension)) {
     for (const { 0: token, index } of text.matchAll(/\S+/g)) {
-      if (TAILWIND_IMPORTANT_PATTERN.test(token)) {
+      if (pattern.test(token)) {
         const line = source.slice(0, start + index).split("\n").length;
         usages.push({ line, match: token, kind: "tailwind" });
       }
@@ -213,7 +246,12 @@ async function main(root) {
   let total = 0;
   for await (const file of walk(root)) {
     const source = await readFile(file, "utf8");
-    for (const usage of findImportantUsages(source, path.extname(file))) {
+    const isProse = isProseFile(path.relative(process.cwd(), file));
+    for (const usage of findImportantUsages(
+      source,
+      path.extname(file),
+      isProse,
+    )) {
       total += 1;
       const label =
         usage.kind === "css" ? "!important" : 'Tailwind "!" modifier';

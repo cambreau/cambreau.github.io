@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findImportantUsages } from "./check-no-important.mjs";
+import { findImportantUsages, isProseFile } from "./check-no-important.mjs";
 
 describe("findImportantUsages", () => {
   it("detects !important in CSS", () => {
@@ -62,5 +62,27 @@ describe("findImportantUsages", () => {
       `<div className="mt-0 bg-red-500" />`,
     ].join("\n");
     expect(findImportantUsages(source, ".tsx")).toEqual([]);
+  });
+
+  it("ignores dashless utilities in displayed text only", () => {
+    const source = `const text = "This site is 100% static!";`;
+    expect(findImportantUsages(source, ".ts", true)).toEqual([]);
+    expect(findImportantUsages(source, ".ts")).toHaveLength(1);
+  });
+
+  it("still detects dashed utilities in displayed text", () => {
+    const usages = findImportantUsages(`const a = "!mt-0";`, ".ts", true);
+    expect(usages.map((usage) => usage.match)).toEqual(["!mt-0"]);
+  });
+});
+
+describe("isProseFile", () => {
+  it.each([
+    ["src/i18n/dictionaries/en.ts", true],
+    ["src/content/projects/vino.ts", true],
+    ["src/i18n/config.ts", false],
+    ["src/components/ui/Card.tsx", false],
+  ])("%s → %s", (file, expected) => {
+    expect(isProseFile(file)).toBe(expected);
   });
 });
